@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-11",
+  "checkedAt": "2026-11-17",
   "rules": {
     "hitWindowDays": 7,
     "minResolvedForRate": 5,
@@ -239,7 +239,11 @@
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-23",
-          "outcome": "pending"
+          "outcome": "hit",
+          "resolvedAt": "2026-11-17",
+          "evidenceUrl": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+          "eventId": "qwen4-max-release",
+          "note": "官方确认 2026 年 11 月 16 日正式发布，与说法日期一致。"
         },
         {
           "claim": "Gemini 4 Carbon 可能在 11 月扩大开放",

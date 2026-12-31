@@ -17,12 +17,6 @@ h1{font:800 clamp(28px,5vw,44px)/1.2 'Songti SC','STSong',serif;margin:0 0 12px}
 <h1>这一页没有出处。</h1>
 <p>你访问的地址不存在，或者已经被移动。</p>
 <p><a id="home" href="/">回到首页</a></p>
-<script>
-// GitHub Pages 项目站点部署在 /<仓库名>/ 子路径下
-if (location.hostname.endsWith('github.io')) {
-  const seg = location.pathname.split('/')[1];
-  if (seg) document.getElementById('home').href = '/' + seg + '/';
-}
-</script>
+<script src="assets/404.js"></script>
 </body>
 </html>

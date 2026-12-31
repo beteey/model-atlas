@@ -14,7 +14,14 @@ jobs:
   collect:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
+    env:
+      DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
+      ALIYUN_BASE_URL: ${{ vars.ALIYUN_BASE_URL }}
+      ALIYUN_REVIEW_MODEL: ${{ vars.ALIYUN_REVIEW_MODEL }}
+      ALIYUN_SEARCH_MODEL: ${{ vars.ALIYUN_SEARCH_MODEL }}
+      AI_REVIEW_LIMIT: '24'
+      AI_SEARCH_LIMIT: '6'
     steps:
       - uses: actions/checkout@v4
         with:
@@ -25,9 +32,18 @@ jobs:
       - run: npm test
       - id: collect
         run: npm run collect
+      - name: 阿里云联网补查
+        if: env.DASHSCOPE_API_KEY != ''
+        continue-on-error: true
+        run: npm run search
       - id: auto
         name: 核验官网已发布模型
         run: npm run auto-publish
+      - id: ai-review
+        name: AI 审核候选线索
+        run: npm run review
+      - name: 清理过期待审线索
+        run: npm run cleanup
       - name: 保存采集与核验结果
         run: |
           git config user.name 'github-actions[bot]'

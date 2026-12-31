@@ -20,6 +20,6 @@ try {
 } finally { fs.rmSync(draft, { force: true }); }
 const published = !dryRun && result.report.published > 0;
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `published=${published}\n`);
-if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n## 官网自动核验\n读取 ${result.report.checked} 条官网线索，通过 ${result.report.published} 条，已收录 ${result.report.duplicates} 条，需人工核对 ${result.report.needsReview} 条，抓取失败 ${result.report.failed} 条。未来预测和不确定信息不会自动发布。\n`);
+if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `\n## 官网自动核验\n读取 ${result.report.checked} 条官网线索，通过 ${result.report.published} 条，已收录 ${result.report.duplicates} 条，待 AI 审核 ${result.report.needsReview} 条，抓取失败 ${result.report.failed} 条。未来预测和不确定信息不会自动发布。\n`);
 const added = result.atlas.events.filter(e => !atlas.events.some(old => old.id === e.id));
 console.log(JSON.stringify({ dryRun, ...result.report, releases: added.map(e => ({ name: e.name, date: e.date, kind: e.kind, url: e.url, evidence: e.pipelineReview.quotes, dateBasis: e.pipelineReview.dateBasis })) }, null, 2));

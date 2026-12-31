@@ -4,10 +4,14 @@
 
 纯静态站点，无构建步骤。页面在 `public/`，数据在 `public/data/`。
 
+近期变更见 [CHANGELOG.md](CHANGELOG.md)，工程与审核接入规范见 [AGENTS.md](AGENTS.md)。更新日志中的「未发布」表示本地工作区变更，不代表已提交或部署。
+
 ## 本地预览
 
+脚本运行环境为 Node.js 22+，版本约定见 `.nvmrc`。
+
 ```bash
-npm run dev            # 或：python3 -m http.server -d public 8080
+npm run dev            # 禁用缓存的本地预览，端口 8080，可用 PORT 修改；或：python3 -m http.server -d public 8080
 ```
 
 打开 <http://localhost:8080>。页面通过 `fetch` 读取 JSON，直接双击 HTML 打不开数据。
@@ -17,46 +21,81 @@ npm run dev            # 或：python3 -m http.server -d public 8080
 ```
 public/
   index.html  about.html  404.html
-  assets/     style.css  app.js  about.js  favicon.svg
+  assets/     style.css  app.js  about.js  theme.js  ui.js  404.js  favicon.svg
   data/
     atlas.json      厂商、历史事件、未来线索
     watchlist.json  社区观察名单与历史说法
-    site.json       站点名称、域名、仓库地址
+    sources.json    采集入口与可核验来源范围
+    site.json       站点名称、域名、仓库地址与收录起点
   _headers         Cloudflare Pages 安全与缓存头
 scripts/
+  collect.mjs      采集候选线索
+  auto-publish.mjs 官网规则核验与入库
+  review.mjs       AI 审核命令入口（有密钥走阿里云，无则占位）
+  search.mjs       阿里云联网补查线索
+  cleanup-queue.mjs 归档过期待审线索
+  dev-server.mjs   本地预览服务
+  lib/             采集、排序、审核与证据校验逻辑
   validate.mjs     数据校验（CI 必跑）
   archive.mjs      把已核验来源提交到 Internet Archive
   check-links.mjs  检查来源链接是否失效
+  ensure-deployment.mjs 检查并补发部署
+  probe-sources.mjs     诊断采集入口
+review/
+  queue.json       候选队列与审核记录
+tests/             回归测试
+.github/workflows/ 采集、审核、检查与部署工作流
 ```
 
 ## 自动采集与审核
 
-已接入 GitHub Actions，每 30 分钟采集一次（每小时第 23 和 53 分钟，平台调度可能延迟）。先读取 `public/data/sources.json` 的公开 RSS 和官网列表，去重后进入 `review/queue.json`；随后自动核验官网明确已发布的模型，通过后写入正式数据并部署。未来计划、预测、媒体和无法确认的线索保留人工审核。失败入口会留下原因；403、登录墙和付费 X 接口不会被绕过。不需要 AI API key，当前自动通道使用确定的原文规则。
+已接入 GitHub Actions，每 30 分钟采集一次（每小时第 23 和 53 分钟，平台调度可能延迟）。采集与审核分为两阶段：
 
-自动核验只接受登记并启用的所属厂商官网原文：唯一完整模型名、同一发布语句支持的实际开放状态，以及明确事件日期，或“今日”与官网文章发表日期的对应关系。介绍、文档、准备发布、私测邀约、多个模型或日期冲突不会放行。第二次读取必须仍支持同样事实；会保存来源、摘录、日期依据、规则版本与校验记录，标明自动核验，不冒充人工阅读。
+1. **阶段一：确定性官网规则自动核验（`npm run auto-publish`）**
+   先读取 `public/data/sources.json` 的公开 RSS 和官网列表，去重后进入 `review/queue.json`；随后自动核验官网明确已发布的模型，通过后写入正式数据并部署。自动核验只接受登记并启用的所属厂商官网原文：唯一完整模型名、同一发布语句支持的实际开放状态，以及明确事件日期，或“今日”与官网文章发表日期的对应关系。介绍、文档、准备发布、私测邀约、多个模型或日期冲突不会放行。第二次读取必须仍支持同样事实；会保存来源、摘录、日期依据、规则版本与校验记录，标明自动核验。
 
-每轮最多核验 24 条官网候选、并发 3 条，优先处理未核验的新线索。暂时抓取失败约半小时后重试；证据不足的旧官网条目约一天后复查，候选或政策变化立即重新判断。人工忽略、暂缓和已发布的记录不被自动覆盖；同一模型同阶段同日期已收录时自动去重，已有记录的更正仍需人工。预测不会自动修改为历史；同一官方链接后来确认实际发布时，可新增独立历史事件。已经收录的文章后续修改、多模型同页公告和不支持的页面结构仍需人工处理。
+2. **阶段二：AI 审核管线（`npm run review`）**
+   未来计划、媒体报道以及阶段一未自动放行的候选线索进入 AI 审核通道。未配置密钥时运行在占位模式（placeholder），不会修改正式数据或伪造核验结论；配置阿里云密钥后使用真实模型审核。所有 AI 审核结果同样受硬性证据门禁约束：必须提供可核验的 HTTPS 原文摘录，并经二次读取正文 SHA-256 一致性校验和 `scripts/validate.mjs` 校验后才允许入库。
 
-在本机启动审核入口（需要 Node 22+、Git、已登录仓库维护者账户的 GitHub CLI）：
+每轮最多处理 24 条候选、并发 3 条，优先按模型发布相关性排序（具体模型发布优先，其次是未来版本与新基础模型线索，再到研究教程、公司和应用新闻）。暂时抓取失败约半小时后重试；证据不足的旧条目约一天后复查，候选或信源政策变化立即重新判断。已忽略、暂缓和已发布的记录不被自动覆盖；同一模型同阶段同日期已收录时自动去重；预测不会自动修改为历史。
+
+在本地运行或预演 AI 审核（需要 Node 22+）：
 
 ```bash
 cd /Users/xixi/Documents/Codex/model-atlas
-npm run review
+npm run review -- --dry-run   # 默认占位预演，不写回正式数据或队列
+npm run review:simulate       # 抓取原文并用本地规则模拟审核，不写回正式数据或队列
+npm run review                # 默认只输出占位报告，不写回正式数据或队列
 ```
 
-打开 <http://127.0.0.1:8787>，列表默认按模型发布相关性排序：具体模型发布优先，其次是未来版本与新基础模型线索，再到研究教程、公司和应用新闻；同类优先显示新条目，同日优先官网原文。排序只影响展示，全部候选、审核状态和自动发布门槛保持不变。待审核列表会显示未自动放行的原因。选择需要人工处理的候选，读取原文，填写模型名称、事件类型和支持它们的摘录，再点击「审核通过并发布」。未来计划没有明确日期就留空；误报可忽略，证据不足可暂缓。更新已有记录时选择「更新」，旧值、来源和修改原因都会保留。
+本地人工审核页面和服务器已移除，`npm run review` 不再启动浏览器后台。`review:apply` 保留为同一命令入口的别名，不再接收旧版人工审核请求。
 
-页面提交人工审核后，GitHub 会再读一次原文，核对正文指纹、来源归属、候选版本与审核内容。通过后提交正式数据并触发部署；页面上的「已提交」不等于已经上线，以工作流结果为准。原文发生变化或无法读取时，保留待审，需重新核对。自动检查不能判断一句话的全部语义，最终的名称、日期和事件对应关系仍由审核人核实。
+**真实 AI 审核（阿里云百炼）**：把 `.env.example` 复制为 `.env.local` 并填写 `DASHSCOPE_API_KEY`、`ALIYUN_BASE_URL`（阿里云 HTTPS 兼容地址）后，`npm run review` 会自动改用阿里云模型审核（默认 `qwen-plus`）。`ALIYUN_REVIEW_MODEL` / `ALIYUN_SEARCH_MODEL` 支持填逗号分隔的模型列表（例如 `qwen-plus,qwen-turbo,qwen-max`），也可用 `ALIYUN_REVIEW_FALLBACK_MODELS` / `ALIYUN_SEARCH_FALLBACK_MODELS` 单独配置备用模型；当某个模型遇到限额/无权限/不存在（HTTP 403、404、429）时，本轮自动切换到下一个模型并记住已耗尽的模型，遇到临时故障（5xx）仅本次尝试切换，密钥错误（401）会立即报错不切换。没有密钥时仍是占位模式；加 `--simulate` 则始终使用本地规则模拟。云端需在仓库 Secrets 配置 `DASHSCOPE_API_KEY`，在 Variables 配置 `ALIYUN_BASE_URL` 等。无论哪种模式，AI 给出的“发布”结论都必须通过原文摘录、二次读取和日期校验才会入库。
+
+**联网补查**：`npm run search`（预览用 `npm run search:preview`）让阿里云联网搜索模型（默认 `qwen4-max`，可用 `ALIYUN_SEARCH_MODEL` 更换）搜索未结案的预测线索和最近七天的新模型。搜到的链接只有落在 `sources.json` 已登记的可核验范围内才会进入待审队列，其余直接丢弃；搜索结果本身不算证据。每轮最多 `AI_SEARCH_LIMIT`（默认 3，范围 1–12）个查询，没有密钥时云端自动跳过。
+
+**队列清理**：`npm run cleanup`（预览用 `npm run cleanup:preview`）把长期无人处理的待审线索压缩成只保留链接和标题的归档记录，这样采集仍能去重，但队列文件不再无限变大。保留期按相关性分：0 分 7 天、1 分 60 天、2 分 180 天、3 分 365 天。已发布、已忽略、暂缓和重复的记录不受影响。采集工作流每轮在提交前自动执行一次。
+
+| 参数 | 当前行为 |
+| --- | --- |
+| `--dry-run` | 生成临时草稿并校验，结束后清理；不写回正式数据或队列 |
+| `--simulate` / `AI_REVIEW_SIMULATE=true` | 抓取原文、执行规则模拟；未同时指定 `--dry-run` 时，通过证据门禁的结果可写入正式数据 |
+| `--write-placeholder` | 非预演时允许写回占位结果到队列；默认不持久化纯占位结果 |
+| `AI_REVIEW_LIMIT` | AI 审核批次上限，默认 24，允许 1–120；CLI 并发固定为 3 |
+
+非预演时，有发布、拒绝、暂缓、抓取失败或门禁拦截结果才自动写回队列；一轮只有占位或跳过结果时，需显式指定 `--write-placeholder` 才保存。暂缓状态不会因重试时间到期自动重新进入审核；只有仍为 `pending` 的候选参与筛选。
+
+本地工作流配置已在采集后追加联网补查（配置了密钥才运行，`AI_SEARCH_LIMIT` 为 6）、AI 审核（无密钥时为占位模式，`AI_REVIEW_LIMIT` 为 24）与队列清理步骤。手动审核工作流的 `simulate`、`dry_run` 默认均为 `false`；若要在云端模拟预演，需同时启用两项。工作流修改提交并推送后才会生效。
 
 - [采集运行记录](https://github.com/beteey/model-atlas/actions/workflows/collect.yml)
-- [审核运行记录](https://github.com/beteey/model-atlas/actions/workflows/review.yml)
+- [AI 审核运行记录](https://github.com/beteey/model-atlas/actions/workflows/review.yml)
 - [部署运行记录](https://github.com/beteey/model-atlas/actions/workflows/deploy.yml)
 
-`review/` 不在网站发布目录中；队列和审核记录保存在 Git 仓库，仓库若公开则也可被查看，不适合保存私密信息。网络正文仅用于当前审核，不整篇写入仓库。采集和审核共用写入队列，失败的 Git 推送不会强行覆盖远端；失败后同步并重新提交。机器人提交不会自动触发另一个 push 工作流，因此审核任务会显式启动部署。
+`review/` 不在网站发布目录中；队列和审核记录保存在 Git 仓库，仓库若公开则也可被查看，不适合保存私密信息。网络正文仅用于当前审核，不整篇写入仓库。采集和审核共用写入队列，失败的 Git 推送不会强行覆盖远端。机器人提交不会自动触发另一个 push 工作流，因此审核任务会显式启动部署。
 
 本机读取来源会使用 macOS 已启用的 HTTPS 回环代理（如果有）；GitHub 定时采集直接运行在云端，电脑无需保持开启。来源网页有地区差异、动态内容或无法提取正文时，暂缓处理。
 
-手动启动完整云端流程：`gh workflow run collect.yml`。`npm run collect` 只收集本地线索；`npm run auto-publish -- --dry-run` 预演自动核验且不改正式数据，`npm run auto-publish` 才写入本地核验结果。云端提交后会对照最近成功部署的正式数据，未上线或上次部署失败时自动补发。回归检查：`npm test`。`scripts/probe-sources.mjs` 仍仅用于诊断入口。GLM 当前是单页更新日志，页内新增条目和 X 原帖暂需人工补充，不拼造独立文章链接。
+手动启动完整云端流程：`gh workflow run collect.yml`。`npm run collect` 只收集本地线索；`npm run auto-publish -- --dry-run` 预演官网规则自动核验且不改正式数据，`npm run auto-publish` 才写入本地核验结果。云端提交后会对照最近成功部署的正式数据，未上线或上次部署失败时自动补发。回归检查：`npm test`。`scripts/probe-sources.mjs` 仍仅用于诊断入口。GLM 当前是单页更新日志，页内新增条目和 X 原帖暂需手动补充，不拼造独立文章链接。
 
 ## 手动维护已有资料
 
@@ -71,7 +110,9 @@ npm run review
 
 ## 收录范围与重要节点
 
-时间线从 `site.json` 的 `epochStart`（2022-11-01，ChatGPT 上线）开始，更早的事件会被校验拦下。首页默认只显示 `"milestone": true` 的事件，切到「全部记录」才显示其余条目。自动采集的新发布默认不带这个标记，旗舰级发布需要手动补上；`milestone` 不计入核验指纹，改它不会让自动核验记录失效。
+时间线从 `site.json` 的 `epochStart`（2022-11-01）开始，更早的事件会被校验拦下。首页默认只显示 `"milestone": true` 的事件，切到「全部记录」才显示其余条目。自动采集的新发布默认不带这个标记，旗舰级发布需要手动补上；`milestone` 不计入核验指纹，改它不会让自动核验记录失效。
+
+首页支持外观切换、导航随滚动高亮、时间地图拖拽和按 `/` 聚焦搜索。发布预测仅展示未结束的线索，已发布或已取消的条目保留在数据中但不显示在预测区。发布预测默认仅显示模型标题、时间和状态，点击标题展开说明、可信等级与来源，支持键盘操作；时间地图对标签避让，已发布线索不再绘制为预期节点。
 
 ## 添加社区说法
 

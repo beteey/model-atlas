@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-11",
+  "checkedAt": "2026-11-17",
   "historyCheckedAt": "2026-11-11",
   "radarCheckedAt": "2026-11-11",
   "vendors": [
@@ -1594,6 +1594,34 @@
         },
         "method": "一手资料正文"
       }
+    },
+    {
+      "id": "qwen4-max-release",
+      "vendor": "qwen",
+      "name": "Qwen4-Max",
+      "date": "2026-11-16",
+      "kind": "正式发布 / API 上线",
+      "summary": "Qwen4-Max 正式发布，通过 QwenCloud 的 Token Plan 和 API 开放，也可在 QwenWork、QwenStudio 使用；支持原生视觉与百万 token 上下文。",
+      "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "API",
+        "智能体"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-17",
+        "verifiedAt": "2026-11-17",
+        "supports": "阿里云官方公告日期为 2026-11-16，确认 Qwen4-Max 已发布，并通过 QwenCloud 的 Token Plan 和 API 开放；较小规模的 Qwen4 开放权重模型仍是后续计划。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取阿里云官方公告正文"
+      }
     }
   ],
   "forecasts": [
@@ -1999,15 +2027,27 @@
     {
       "id": "qwen4",
       "vendor": "qwen",
-      "name": "Qwen 4",
-      "kind": "下一代基础模型",
+      "name": "Qwen4-Max",
+      "kind": "正式发布",
       "confidence": "official",
-      "evidenceLabel": "官方路线图",
-      "status": "训练中",
-      "dateLabel": "发布时间待定",
-      "dateDetail": "官方未公布上线日期；社区传闻 Qwen 4 Max 约在 11 月 16 日",
-      "summary": "阿里巴巴已确认 Qwen 4 正在训练，但没有公布上线时间。社区流传 Qwen 4 Max 在 11 月 16 日前后发布，目前只有一条汇总帖提到，没有官方或媒体佐证。",
+      "evidenceLabel": "官方发布",
+      "status": "已发布",
+      "dateLabel": "已于 11 月 16 日发布",
+      "dateDetail": "2026 年 11 月 16 日正式发布，Token Plan 与 API 已开放。",
+      "summary": "Qwen4-Max 已正式发布，原训练中线索关闭。Qwen4 系列较小规模模型的开放权重仍待后续发布。",
       "sources": [
+        {
+          "title": "Alibaba Cloud · Qwen4-Max 发布公告",
+          "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+          "sourceType": "official",
+          "publishedAt": "2026-11-16",
+          "verification": "verified",
+          "verifiedAt": "2026-11-17",
+          "method": "直接 HTTPS 读取官网正文",
+          "supports": "阿里云官方公告日期为 2026-11-16，确认 Qwen4-Max 已发布，并通过 QwenCloud 的 Token Plan 和 API 开放；较小规模的 Qwen4 开放权重模型仍是后续计划。",
+          "note": "正式版已开放；后续较小规模模型的开放权重不包含在本次事件中。",
+          "quote": "Qwen4-Max is available now on QwenCloud via the Token Plan and API."
+        },
         {
           "title": "Alibaba Cloud · 全栈 AI 路线图",
           "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-roadmap-on-full-stack-ai-strategy?_p_lc=1",
@@ -2050,9 +2090,13 @@
         {
           "date": "2026-11-10",
           "text": "补入社区传闻日期（约 11 月 16 日）。官方来源没有变化，分级维持“官方路线图”，传闻日期只写在说明里，不作为预计日期。"
+        },
+        {
+          "date": "2026-11-17",
+          "text": "读取阿里云官方公告，确认 Qwen4-Max 于 11 月 16 日正式发布并开放 API；关闭训练中预测，新增历史重要节点。"
         }
       ],
-      "checkedAt": "2026-11-10"
+      "checkedAt": "2026-11-17"
     },
     {
       "confidence": "community",

@@ -4,17 +4,22 @@
   "type": "module",
   "description": "模型纪元 · 大模型发布与有据可查的未来",
   "scripts": {
-    "dev": "npx --yes serve public -l 8080",
+    "dev": "node scripts/dev-server.mjs",
     "validate": "node scripts/validate.mjs",
     "archive": "node scripts/archive.mjs",
     "check-links": "node scripts/check-links.mjs",
     "test": "node --test tests/*.test.mjs",
     "collect": "node scripts/collect.mjs",
     "auto-publish": "node scripts/auto-publish.mjs",
-    "review": "node scripts/review-server.mjs",
-    "review:apply": "node scripts/review.mjs"
+    "review": "node scripts/review.mjs",
+    "review:simulate": "node scripts/review.mjs --simulate --dry-run",
+    "review:apply": "node scripts/review.mjs",
+    "cleanup": "node scripts/cleanup-queue.mjs",
+    "cleanup:preview": "node scripts/cleanup-queue.mjs --dry-run",
+    "search": "node scripts/search.mjs",
+    "search:preview": "node scripts/search.mjs --dry-run"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   }
 }

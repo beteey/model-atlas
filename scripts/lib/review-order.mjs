@@ -45,6 +45,11 @@ function dateKey(candidate) {
   return '';
 }
 
+/** 0–3 relevance score used for ordering and for queue cleanup; never evidence for publication. */
+export function relevanceScore(candidate, registry) {
+  return relevance(candidate, originalOfficial(candidate, registry));
+}
+
 export function sortReviewCandidates(candidates, registry) {
   return candidates.map((candidate, index) => {
     const official = originalOfficial(candidate, registry);

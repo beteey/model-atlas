@@ -10,4 +10,4 @@
   Access-Control-Allow-Origin: *
 
 /assets/*
-  Cache-Control: public, max-age=3600
+  Cache-Control: no-cache

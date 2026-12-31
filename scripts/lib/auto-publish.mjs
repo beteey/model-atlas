@@ -59,7 +59,7 @@ async function verify(candidate, source, registry, fetchText, extractRelease, no
     const confirmed = extractRelease({ html: second.text, url: second.url, source, now });
     try {
       assertExtraction(confirmed, second.text, now, epochStart);
-      if (second.url !== first.url || proofHash(result) !== proofHash(confirmed)) fail('官网正文或日期依据发生变化，需要人工核对');
+      if (second.url !== first.url || proofHash(result) !== proofHash(confirmed)) fail('官网正文或日期依据发生变化，待 AI 审核');
     } catch (error) { return { status: 'needs_review', code: 'changed_evidence', reason: error.message }; }
     return { status: 'verified', result, source, url: second.url, documentHash: hash(second.text) };
   } catch (error) {
@@ -114,7 +114,7 @@ export async function autoReviewCandidates({ queue, atlas, registry, fetchText =
     if (previous?.ruleVersion === AUTO_REVIEW_VERSION && previous.policyHash === policy && previous.candidateRevision === candidateRevision(candidate) && previous.retryAfter > at) continue;
     const source = officialSource(candidate, registry, vendors);
     if (!source) {
-      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'manual_source', reason: '非可自动核验的所属厂商官网来源，需人工核对' }, candidate) });
+      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'manual_source', reason: '非可自动核验的所属厂商官网来源，待 AI 审核' }, candidate) });
       report.needsReview++;
       continue;
     }
@@ -155,7 +155,7 @@ export async function autoReviewCandidates({ queue, atlas, registry, fetchText =
     }
     const record = makeRecord(candidate, verified, policy, now);
     if (batchDates.get(JSON.stringify([record.vendor, modelKey(record.name), record.kind])).size > 1) {
-      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'batch_date_conflict', reason: '本轮官网资料对同一模型发布时间存在冲突，需人工核对' }, candidate) });
+      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'batch_date_conflict', reason: '本轮官网资料对同一模型发布时间存在冲突，待 AI 审核' }, candidate) });
       report.needsReview++;
       continue;
     }
@@ -165,7 +165,7 @@ export async function autoReviewCandidates({ queue, atlas, registry, fetchText =
       updates.set(candidate.id, { ...candidate, status: 'duplicate', autoReview: stamp({ status: 'duplicate', recordId: same.id, reason: '同一模型发布已收录，无需重复审核' }, candidate) });
       report.duplicates++;
     } else if (matches.length || [...resultAtlas.events, ...resultAtlas.forecasts].some(e => e.id === record.id)) {
-      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'existing_conflict', reason: '与已收录事件日期冲突，保留现有记录并等待人工核对' }, candidate) });
+      updates.set(candidate.id, { ...candidate, autoReview: stamp({ status: 'needs_review', code: 'existing_conflict', reason: '与已收录事件日期冲突，保留现有记录并等待 AI 审核' }, candidate) });
       report.needsReview++;
     } else {
       validateAutomaticReceipt(record, registry);

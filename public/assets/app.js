@@ -98,10 +98,10 @@ function init({ D, W, SITE }) {
   function radar() {
     $('#rf').innerHTML = RL.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${rf === k}">${t}</button>`).join('');
     const done = (x) => DONE.includes(x.status) ? 2 : CLOSED.includes(x.status) ? 1 : 0;
-    const L = D.forecasts.filter((x) => rf === 'all' || x.confidence === rf).sort((a, b) => done(a) - done(b));
+    const L = D.forecasts.filter((x) => !DONE.includes(x.status) && (rf === 'all' || x.confidence === rf)).sort((a, b) => done(a) - done(b));
     $('#rg').innerHTML = L.length ? L.map((x, i) => {
       const state = forecastState(x), shownSources = x.sources.slice(0, SRC_PREVIEW), hidden = x.sources.length - shownSources.length;
-      return `<article class="rc${done(x) === 2 ? ' closed' : ''}" style="--c:${V[x.vendor].color};--i:${i}"><div class="meta"><span>${h(V[x.vendor].name)}</span><span>${h(state.status)}</span></div><h3>${h(x.name)} · ${h(x.kind)}</h3><div class="date">${h(state.dateLabel)}</div><div class="meter" title="可信等级">${[1, 2, 3].map((i) => `<i class="${i <= CL[x.confidence] ? 'on' : ''}"></i>`).join('')}&nbsp;${h(x.evidenceLabel)}</div><p style="margin:0">${h(x.summary)}</p>${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}<div class="src">${shownSources.map(srcLine).join('')}${hidden > 0 ? `<div class="more">另有 ${hidden} 条来源，见证据详情</div>` : ''}</div><button class="btn" data-f="${x.id}">查看证据与变更记录</button></article>`;
+      return `<article class="rc${done(x) === 2 ? ' closed' : ''}" style="--c:${V[x.vendor].color};--i:${i}"><details class="forecast-details"><summary><h3>${h(x.name)}</h3><div class="forecast-preview"><span>${h(state.dateLabel)}</span><span>${h(state.status)}</span></div></summary><div class="forecast-body"><div class="meta"><span>${h(V[x.vendor].name)} · ${h(x.kind)}</span></div><div class="meter" title="可信等级">${[1, 2, 3].map((i) => `<i class="${i <= CL[x.confidence] ? 'on' : ''}"></i>`).join('')}&nbsp;${h(x.evidenceLabel)}</div><p>${h(x.summary)}</p>${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}<div class="src">${shownSources.map(srcLine).join('')}${hidden > 0 ? `<div class="more">另有 ${hidden} 条来源，见证据详情</div>` : ''}</div><button class="btn" data-f="${h(x.id)}">查看证据与变更记录</button></div></details></article>`;
     }).join('') : '<p class="sub">这一类别暂无线索。</p>';
   }
   $('#rf').onclick = (e) => { const k = e.target.dataset.k; if (k) { rf = k; radar(); } };

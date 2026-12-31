@@ -62,13 +62,21 @@ section>h1,h2{font:800 clamp(24px,3.2vw,32px)/1.25 var(--serif);margin:0 0 8px;l
 .tools .chip[aria-pressed=true]{background:var(--card);color:var(--ink);border-color:var(--line);box-shadow:0 1px 3px rgb(13 23 38/.12)}
 
 /* ---------- 发布预测卡片 ---------- */
-.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:18px}
+.radar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:12px;align-items:start}
 .rc,.wc{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh);display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s var(--ease),border-color .25s;animation:rise .55s var(--ease) both;animation-delay:calc(var(--i,0)*45ms)}
-.rc{--c:var(--acc);padding:22px;gap:12px;overflow:hidden;background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,transparent),transparent 130px)}
+.rc{--c:var(--acc);padding:0;overflow:hidden;background-image:linear-gradient(180deg,color-mix(in srgb,var(--c) 9%,transparent),transparent 130px)}
 .rc::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--c);opacity:.85}
 .rc:hover,.wc:hover{transform:translateY(-4px);box-shadow:var(--sh-up);border-color:color-mix(in srgb,var(--c,var(--mute)) 45%,var(--line))}
 .rc.closed{opacity:.72}.rc.closed:hover{opacity:1}
 .rc h3{margin:0;font:800 20px/1.35 var(--serif)}
+.forecast-details summary{position:relative;list-style:none;cursor:pointer;padding:18px 42px 18px 18px}
+.forecast-details summary::-webkit-details-marker{display:none}
+.forecast-details summary::after{content:"";position:absolute;right:20px;top:25px;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
+.forecast-details[open] summary::after{transform:rotate(225deg)}
+.forecast-details summary:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:var(--r)}
+.forecast-preview{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;color:var(--mute);font-size:12px}
+.forecast-preview span:first-child{color:var(--ink)}
+.forecast-body{display:flex;flex-direction:column;gap:12px;margin:0 18px;padding:16px 0 18px;border-top:1px solid var(--line)}
 .rc .meta{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
 .rc .meta span:first-child{color:var(--c);font-weight:600}
 .rc .meta span:last-child{border:1px solid var(--line);border-radius:999px;padding:0 9px;font-size:12px;background:var(--card)}
