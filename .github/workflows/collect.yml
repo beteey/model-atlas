@@ -32,18 +32,34 @@ jobs:
       - run: npm test
       - id: collect
         run: npm run collect
-      - name: 阿里云联网补查
+      - id: search
+        name: 阿里云联网补查
         if: env.DASHSCOPE_API_KEY != ''
         continue-on-error: true
         run: npm run search
       - id: auto
         name: 核验官网已发布模型
+        continue-on-error: true
         run: npm run auto-publish
       - id: ai-review
         name: AI 审核候选线索
+        continue-on-error: true
         run: npm run review
-      - name: 清理过期待审线索
+      - id: cleanup
+        name: 清理过期待审线索
         run: npm run cleanup
+      - name: 汇总非致命步骤异常
+        if: steps.search.outcome == 'failure' || steps.auto.outcome == 'failure' || steps.ai-review.outcome == 'failure'
+        run: |
+          echo "::warning::部分增强步骤失败（联网补查=${{ steps.search.outcome }}，官网核验=${{ steps.auto.outcome }}，AI 审核=${{ steps.ai-review.outcome }}）；已继续执行清理并保存本轮采集结果。"
+          {
+            echo ""
+            echo "## 步骤容错提醒"
+            echo "- 联网补查：${{ steps.search.outcome }}"
+            echo "- 官网规则核验：${{ steps.auto.outcome }}"
+            echo "- AI 审核：${{ steps.ai-review.outcome }}"
+            echo "本轮采集与队列清理已继续执行并保存。"
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: 保存采集与核验结果
         run: |
           git config user.name 'github-actions[bot]'
