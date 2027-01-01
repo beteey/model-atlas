@@ -1,6 +1,6 @@
 {
   "checkedAt": "2027-01-01",
-  "historyCheckedAt": "2027-01-01",
+  "historyCheckedAt": "2027-01-02",
   "radarCheckedAt": "2027-01-01",
   "vendors": [
     {
@@ -1891,6 +1891,47 @@
         "method": "一手资料正文"
       },
       "milestone": true
+    },
+    {
+      "id": "ai-13d4a877b4efdf556cf6",
+      "vendor": "openai",
+      "name": "GPT-6 Cyber",
+      "date": "2026-11-05",
+      "kind": "正式发布",
+      "summary": "OpenAI 发布 GPT-6 Cyber，一款专注于网络安全研究的模型，能够发现并验证可利用的漏洞，同时严格遵循授权范围。在 ExploitGym 基准上得分 48.5%，较 GPT-5.6 Cyber 提升约 16 个百分点；在对齐评估中，配合部署提示词可实现 100% 不越界。该模型已在 Linux 内核中开发 948 个提权漏洞利用，并在 Firefox 中发现 81 个此前未知的高危漏洞。按 OpenAI Preparedness Framework，网络安全能力评级为 Critical。初期通过 API 和 Codex 面向经批准的 Daybreak Red 客户开放，后续将逐步扩大访问范围。",
+      "url": "https://openai.com/index/introducing-gpt-6-cyber/",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "文章日期明确为 2026-11-05，正文确认模型已通过 API 和 Codex 向批准客户正式开放使用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-14e90e72d3401ddf817f",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T17:34:28.134Z",
+        "decisionHash": "c52d855cb77686d1e55ba6d7c0bf2143aff7ac82ddb2b510f5e76e4df4f7465b",
+        "contentHash": "a283ebdcab45432b75f8d84e8e8345f1e1bf5088970f568ec063024a41584c9d",
+        "policyHash": "985e110594b25f14f4e4ec5476bf08b31502d8c27671524bf36d0ba1bb9461b0",
+        "sourceId": "openai-news",
+        "quotes": {
+          "modelName": "We're introducing GPT‑6 Cyber, a major leap in security research: more capable at finding and fixing vulnerabilities, and far more reliable staying within the boundaries researchers set.",
+          "eventType": "GPT‑6 Cyber is initially available through the API and Codex to a select group of approved Daybreak Red customers.",
+          "eventDate": "November 5, 2026"
+        },
+        "sourceUrl": "https://openai.com/index/introducing-gpt-6-cyber/",
+        "recordHash": "3b0b8dc2c53fa2fd665517fbab658186a5551b3b224129c5f92d088aa7fe6bd2"
+      }
     }
   ],
   "forecasts": [
