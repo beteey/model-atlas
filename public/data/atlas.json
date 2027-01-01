@@ -1932,6 +1932,47 @@
         "sourceUrl": "https://openai.com/index/introducing-gpt-6-cyber/",
         "recordHash": "3b0b8dc2c53fa2fd665517fbab658186a5551b3b224129c5f92d088aa7fe6bd2"
       }
+    },
+    {
+      "id": "ai-62e8bbe65c0a4aa76b92",
+      "vendor": "kimi",
+      "name": "Kimi K2.5",
+      "date": "2027-01-01",
+      "kind": "正式发布",
+      "summary": "月之暗面发布开源多模态模型 Kimi K2.5，基于 Kimi K2 在约 15T 视觉与文本混合 token 上继续预训练。该模型具备原生多模态能力，支持编码（含视觉推理）、Agent Swarm（自主编排最多 100 个子代理并行执行复杂任务）以及办公自动化等场景。已通过 Kimi.com、Kimi App、API 和 Kimi Code 全面开放使用，提供 Instant、Thinking、Agent、Agent Swarm（Beta）四种模式。",
+      "url": "https://www.kimi.com/en/blog/kimi-k2-5",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "官方公告明确宣布 Kimi K2.5 发布并已在多个平台上线可用，'Today' 对应文章发布日期 2027-01-01。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-15a49a2fc36da252cd62",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T22:58:22.467Z",
+        "decisionHash": "56f67a13d0248e2e79cfdcb58ce16bb5f72be88e4a1f2f503a4fa7802e64eef6",
+        "contentHash": "9107cd30c1c20da841ac2da984d44e085ccc42f8f7d7724a74ef29f8f86b0f5d",
+        "policyHash": "985e110594b25f14f4e4ec5476bf08b31502d8c27671524bf36d0ba1bb9461b0",
+        "sourceId": "kimi-news",
+        "quotes": {
+          "modelName": "Today, we are introducing Kimi K2.5, the most powerful open-source model to date.",
+          "eventType": "Kimi K2.5 is available via Kimi.com , the Kimi App, the API , and Kimi Code .",
+          "eventDate": "Today"
+        },
+        "sourceUrl": "https://www.kimi.com/en/blog/kimi-k2-5",
+        "recordHash": "2a76d15bc7420298525e8d245362e020d498deaae7879dcb52dbd13de395c77c"
+      }
     }
   ],
   "forecasts": [
