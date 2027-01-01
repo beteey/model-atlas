@@ -42,7 +42,9 @@
       },
       "sourceType": "official",
       "evidencePrefixes": [
-        "https://www.anthropic.com/news/"
+        "https://www.anthropic.com/news/",
+        "https://www.anthropic.com/research/",
+        "https://claude.com/"
       ],
       "autoPublish": {
         "enabled": true
@@ -125,10 +127,11 @@
       "kind": "deferred",
       "url": "https://x.ai/news",
       "status": "blocked",
-      "note": "列表页 HTTP 403；猜测的 /news/rss.xml 为 404。暂缓，不绕过。",
+      "note": "原 x.ai/news 已跳转至 spacexsi.com/news。列表抓取走社区镜像 spacexsi-community-mirror，正式核验回 spacexsi.com/news/ 官网原文。",
       "sourceType": "official",
       "evidencePrefixes": [
-        "https://x.ai/"
+        "https://x.ai/",
+        "https://spacexsi.com/news/"
       ],
       "autoPublish": {
         "enabled": true
@@ -520,6 +523,39 @@
         "https://www.alibabacloud.com/en/press-room/"
       ],
       "note": "用于联网搜索发现后的千问发布核验；不将新闻中心的其他产品视为模型发布。"
+    },
+    {
+      "id": "spacexsi-community-mirror",
+      "vendor": "xai",
+      "name": "SpaceX SI News（社区镜像）",
+      "kind": "rss",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/spacex-ai-news.xml",
+      "status": "ready",
+      "note": "图灵研究所开源镜像，跟踪 spacexsi.com/news（原 x.ai/news）。仅用于发现线索，核验仍以官网原文为准。来源：alan-turing-institute/ai-rss-feeds。",
+      "sourceType": "aggregator",
+      "evidencePrefixes": []
+    },
+    {
+      "id": "claude-news-community-mirror",
+      "vendor": "anthropic",
+      "name": "Claude News（社区镜像）",
+      "kind": "rss",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/claude-news.xml",
+      "status": "ready",
+      "note": "图灵研究所开源镜像，跟踪 claude.com/resources/articles。仅用于发现线索，核验仍以官网原文为准。来源：alan-turing-institute/ai-rss-feeds。",
+      "sourceType": "aggregator",
+      "evidencePrefixes": []
+    },
+    {
+      "id": "anthropic-research-community-mirror",
+      "vendor": "anthropic",
+      "name": "Anthropic Research（社区镜像）",
+      "kind": "rss",
+      "url": "https://raw.githubusercontent.com/alan-turing-institute/ai-rss-feeds/main/feeds/anthropic-research.xml",
+      "status": "ready",
+      "note": "图灵研究所开源镜像，跟踪 anthropic.com/research。仅用于发现线索，核验仍以官网原文为准。来源：alan-turing-institute/ai-rss-feeds。",
+      "sourceType": "aggregator",
+      "evidencePrefixes": []
     }
   ],
   "community": {
