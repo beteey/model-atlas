@@ -1786,6 +1786,170 @@
         },
         "method": "直接 HTTPS 读取阿里云官方公告正文"
       }
+    },
+    {
+      "id": "ai-5b36b26c87b43126aac6",
+      "vendor": "kimi",
+      "name": "Kimi K3.2 Flash",
+      "date": "2027-01-01",
+      "kind": "API 上线",
+      "summary": "月之暗面发布 Kimi K3.2 Flash，定位为轻量高速模型，支持 1M 上下文窗口及图像/视频输入，即日在 Kimi.com、Kimi Work、Kimi Code 和移动客户端上线，API 与权重将在数周内开放。定价为每百万输入 token $0.30、输出 $1.20。",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "官方博文明确以 Today 表述即日可用，结合 today=2027-01-01 确定日期。产品端已全面上线，API 与权重尚未开放但属后续计划，当前事件为产品/API 首次上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-0f7bbf802387fe042458",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "245b85e39acd56c70385882f5f2a5b5ec278ca5e4e629e9cbac3318d47e4d5c8",
+        "contentHash": "70745eebc53d69e8368424b99ed9fb455481b8bc3fd6d23b15b596dd8b414d28",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "kimi-news",
+        "quotes": {
+          "modelName": "Today, we're introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency.",
+          "eventType": "Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.com , and the Kimi app (the rollout may take up to 12 hours to reach all users). We'll roll out API access and open the model weights in the coming weeks.",
+          "eventDate": "Today, we're introducing Kimi K3.2 Flash"
+        },
+        "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+        "recordHash": "bfd85c06d6947ca365a84e007e2f3ec34e6938d82e0f8f7e69565014451077e1"
+      }
+    },
+    {
+      "id": "ai-113777ce0284f8d63694",
+      "vendor": "openai",
+      "name": "GPT-6",
+      "date": "2026-11-24",
+      "kind": "论文公开",
+      "summary": "OpenAI 发布预印本论文，展示 GPT-6 系列模型具备内在蛋白质设计能力：仅凭推理与通用编程工具即可设计新蛋白三维结构与氨基酸序列，无需依赖专用生物学模型。实验表明 GPT-6.2 在结合位点预测、抗体重设计等任务上接近或超越专用模型，实验室验证中多个设计显示出结合活性。",
+      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "标题明确标注 Science Publication 日期为 November 24, 2026；正文提及预印本论文标题 'GPT‑6 as a Universal Foundation Model for Protein Biology: Beyond Specialized Models'，确认该论文已公开发表。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-ac2f786b30f6d45772c4",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "71a29de0f928975340d67963a3b24de7dd01516f8001159f36618669a72dc8f4",
+        "contentHash": "4c1298ee69faf60de1bdd32aba4d25f98fc396a05b016851558f14f31b34d82d",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "openai-news",
+        "quotes": {
+          "modelName": "GPT‑6 models demonstrate intrinsic protein-design capabilities",
+          "eventType": "November 24, 2026 Science Publication",
+          "eventDate": "November 24, 2026"
+        },
+        "sourceUrl": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+        "recordHash": "0c666a5d0ade4d7d6ea2674126b0c5f7522f701a22266ec68c376c3e625c58f8"
+      }
+    },
+    {
+      "id": "ai-42b5631818791ceaaad9",
+      "vendor": "google",
+      "name": "Gemini 4 Neon",
+      "date": "2026-11-18",
+      "kind": "API 上线",
+      "summary": "Google DeepMind 发布 Gemini 4 Neon，定位为兼具前沿智能与高效执行的模型，面向复杂软件工程、知识工作与科学场景。具备 100 万 token 上下文窗口，支持四级思考深度（含 xhigh），在 Artificial Analysis Intelligence Index 得分 61、Vals Index 排名 #2、Agent Arena Index 得分 1336。定价 $3/$15 每百万输入/输出 token。已在 Gemini API、AI Studio、Gemini for business、Gemini app 及 Antigravity 等平台同步上线。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "标题行明确标注发布日期 Nov 18, 2026；正文首段介绍模型名称与定位；'rolling out today' 段落确认多平台同步开放，表明已正式上线可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-fd9bebbff7e692862dad",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "0b8b9a600a80797c4907be42cf39521efe7db143ea6644f12c20871a671b8595",
+        "contentHash": "23c962d75d3201419e9fdeaa5ec13126b27c2de21d3b95f87df04343761fb4b6",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're introducing Gemini 4 Neon — bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+          "eventType": "Gemini 4 Neon is rolling out today in the Gemini API in Google AI Studio , Gemini for business (via API and model dropdown), for paid Google AI Pro and Ultra subscribers in Google Antigravity , and for Pro and Ultra subscribers in the Gemini app .",
+          "eventDate": "Nov 18, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "55e8d2f1ae51a2f2bde91c008291bb943d7cca24170e6d354bc5a84fa1a00893"
+      }
+    },
+    {
+      "id": "ai-a01e764d3dd8e684a8e1",
+      "vendor": "google",
+      "name": "Gemini 4 Hydrogen",
+      "date": "2026-11-12",
+      "kind": "正式发布",
+      "summary": "Google 发布 Gemini 4 Hydrogen，定位为快速高效的日常编码与智能体工作流模型，支持四级思考深度（low/medium/high/xhigh），原生 100 万 token 上下文窗口，定价 $1.50/$7.50 每百万 token。已在 Gemini API、AI Studio、Gemini App、Google Search 等全面上线。同时推出 Orchestrator 多模型协作机制，可在 Carbon 与 Hydrogen 之间动态切换。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "正文标题行明确标注发布日期为 Nov 12, 2026；文末可用性段落确认模型已在全球范围内面向开发者、企业和消费者正式上线，涵盖 API、App、Search 等产品渠道。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-5b69826eead48a963c75",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "895ba6d2700e1732a492fcd2a68e989a767f63d82710cf28593d3aff7927cbc1",
+        "contentHash": "5c9596dae307eee23b3c16a645fe92d0fa90c38da1567cc7730acb73612ab42c",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're introducing Gemini 4 Hydrogen, bringing cutting-edge intelligence to everyone — with speed and efficiency for everyday coding and agentic workflows.",
+          "eventType": "Starting today, Hydrogen is rolling out globally across our developer, enterprise, and consumer surfaces",
+          "eventDate": "Nov 12, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "f17530e014cffd4c002773da7a092fecfc22c20c3c3f666d994a74c9b8acbad0"
+      }
     }
   ],
   "forecasts": [
@@ -2540,6 +2704,56 @@
         }
       ],
       "checkedAt": "2026-11-10"
+    },
+    {
+      "id": "ai-671825e9fc3ba0310b70",
+      "vendor": "google",
+      "name": "Gemini 4 Live",
+      "kind": "计划发布",
+      "confidence": "media",
+      "evidenceLabel": "媒体报道",
+      "status": "计划发布",
+      "dateLabel": "发布时间待定",
+      "dateDetail": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
+      "summary": "Google 推出 Gemini 4 Live 语音 AI 模型，响应速度比上一代快三倍，新增",
+      "checkedAt": "2027-01-01",
+      "sources": [
+        {
+          "title": "The Verge · AI",
+          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+          "sourceType": "media",
+          "verification": "verified",
+          "verifiedAt": "2027-01-01",
+          "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256",
+          "supports": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
+          "note": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
+          "quote": "Gemini 4 Live is now available in the Gemini app and Search Live, while Gemini 4 Live Translate is coming to the Google Translate app on Android and iOS."
+        }
+      ],
+      "changes": [
+        {
+          "date": "2027-01-01",
+          "text": "媒体来源（The Verge），正文确认 Gemini 4 Live 已在 Gemini app、Search Live 及 AI Studio/Gemini Live API 中可用，发布日期明确为2026年12月2日。按 media sourceType 规则只能返回 forecast。模型名称与 existing 记录不重复。"
+        }
+      ],
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-d7a4a1e1febff055c340",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "5fcb2d922aac6b817a4e303a9037826acaa2568d1311cbdbff1136c068f6a708",
+        "contentHash": "b6375ef15710f7d87912c9403088b4efa26ad5daf8cd66034fc73a067bc2a6a1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "media-verge-ai",
+        "quotes": {
+          "modelName": "Google is launching Gemini 4 Live , the latest version of its voice AI model that the company says can respond three times faster than the previous generation.",
+          "eventType": "Gemini 4 Live is now available in the Gemini app and Search Live, while Gemini 4 Live Translate is coming to the Google Translate app on Android and iOS.",
+          "eventDate": "Dec 2, 2026, 7:01 PM UTC"
+        },
+        "sourceUrl": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "recordHash": "235159586ff7689de8299aab1b20674201f17fe4d3fe980f9e220bb5a03888ed"
+      }
     }
   ]
 }

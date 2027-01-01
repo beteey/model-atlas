@@ -214,10 +214,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T03:02:50.511Z",
-        "checkedAt": "2026-12-30T03:02:50.511Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "ffbc2dfe70f6c7f89463e532c66298914a6cd56f386859c530add26264ae963e"
       }
     },
@@ -268,7 +268,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/announcements",
       "title": "Announcements",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -310,7 +310,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust",
       "title": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -654,10 +654,10 @@
         "status": "needs_review",
         "code": "unconfirmed_release",
         "reason": "正文没有直接确认该模型已开放的明确语句",
-        "retryAfter": "2026-12-28T16:18:07.461Z",
-        "checkedAt": "2026-12-27T16:18:07.461Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "788d4ee172f543b9a0a1092c45126e67f40b36b5e10c7f71eb561c38ae71237b"
       }
     },
@@ -822,7 +822,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-nvidia-ai-for-industrial-engineering",
       "title": "Mistral Advances AI for Engineering with NVIDIA",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-10-21",
       "vendor": "mistral",
       "status": "archived",
@@ -843,7 +843,7 @@
       "canonicalUrl": "https://mistral.ai/news/timestral",
       "title": "Introducing Timestral",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-10-15",
       "vendor": "mistral",
       "status": "archived",
@@ -864,7 +864,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-x-mozilla",
       "title": "Mistral and Mozilla are bringing open, private and multilingual AI to your web browser",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-09-16",
       "vendor": "mistral",
       "status": "archived",
@@ -885,7 +885,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-x-cloudera",
       "title": "Cloudera and Mistral Partner to Bring Specialized, Sovereign Intelligence to Enterprise Data",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-09-10",
       "vendor": "mistral",
       "status": "archived",
@@ -906,7 +906,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier",
       "title": "Mistral raises €3B to make sovereign, open-weight AI the technology frontier",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-09-08",
       "vendor": "mistral",
       "status": "archived",
@@ -1053,7 +1053,7 @@
       "canonicalUrl": "https://ai.meta.com/blog/introducing-muse-spark-meta-model-api",
       "title": "FEATURED",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "meta",
       "status": "pending",
@@ -1084,7 +1084,7 @@
       "canonicalUrl": "https://ai.meta.com/blog/introducing-muse-image-muse-video-msl",
       "title": "FEATURED",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "meta",
       "status": "pending",
@@ -1115,7 +1115,7 @@
       "canonicalUrl": "https://ai.meta.com/blog/tribe-v2-brain-predictive-foundation-model",
       "title": "Learn More",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "meta",
       "status": "archived",
@@ -1157,7 +1157,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/deepseek-v3-2",
       "title": "NewsDecember 1, 2025DeepSeek-V3.2: Pushing the Frontier of Open Large Language ModelsDeepSeek-V3.2 and V3.2-Speciale launch with world-leading reasoning, thinking in tool-use, and gold-medal performance in IMO, CMO, ICPC & IOI 2025.",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1188,7 +1188,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/v3-2-exp",
       "title": "NewsSeptember 29, 2025Introducing DeepSeek-V3.2-ExpDeepSeek-V3.2-Exp debuts DeepSeek Sparse Attention (DSA) for faster, more efficient training & inference on long context, with API prices cut by 50%+.",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1219,7 +1219,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/v3-1-terminus",
       "title": "NewsSeptember 22, 2025DeepSeek-V3.1 is now DeepSeek-V3.1-TerminusDeepSeek-V3.1-Terminus improves language consistency, reduces CN/EN mix-ups, and upgrades Code Agent & Search Agent performance.",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1250,7 +1250,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/deepseek-v3-1",
       "title": "DeepSeek V3.1",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1281,7 +1281,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/r1-0528",
       "title": "DeepSeek R1",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1312,7 +1312,7 @@
       "canonicalUrl": "https://www.deepseek.com/en/news/deepseek-v3",
       "title": "DeepSeek V3",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "deepseek",
       "status": "pending",
@@ -1343,7 +1343,7 @@
       "canonicalUrl": "https://qwenlm.github.io/blog/qwen3guard",
       "title": "qwen3guard",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "qwen",
       "status": "archived",
@@ -1364,7 +1364,7 @@
       "canonicalUrl": "https://qwenlm.github.io/blog/qwen-image-edit",
       "title": "qwen-image-edit",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "qwen",
       "status": "archived",
@@ -1385,7 +1385,7 @@
       "canonicalUrl": "https://qwenlm.github.io/blog/qwen-image",
       "title": "qwen-image",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "qwen",
       "status": "archived",
@@ -1406,7 +1406,7 @@
       "canonicalUrl": "https://qwenlm.github.io/blog/qwen-mt",
       "title": "qwen-mt",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "qwen",
       "status": "archived",
@@ -1427,7 +1427,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k3",
       "title": "Kimi K3",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -1458,7 +1458,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k2-6",
       "title": "Kimi K2.6",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -1489,7 +1489,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k2-5",
       "title": "Kimi K2.5",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -1508,10 +1508,10 @@
         "status": "needs_review",
         "code": "unconfirmed_date",
         "reason": "缺少与该模型发布语句绑定的唯一有效日期，或官方日期冲突",
-        "retryAfter": "2027-01-01T03:55:18.839Z",
-        "checkedAt": "2026-12-31T03:55:18.839Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "d2929d0799d0fd740dcadec50798c270d82ca3b417bf2104dbe0fd32b19b388f"
       }
     },
@@ -1520,7 +1520,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-vendor-verifier",
       "title": "Kimi Vendor Verifier",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "archived",
@@ -1541,7 +1541,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k2-thinking",
       "title": "Kimi K2 Thinking",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -1572,7 +1572,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k2",
       "title": "Kimi K2",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -1653,10 +1653,10 @@
         "status": "needs_review",
         "code": "unconfirmed_date",
         "reason": "缺少与该模型发布语句绑定的唯一有效日期，或官方日期冲突",
-        "retryAfter": "2027-01-01T03:55:18.839Z",
-        "checkedAt": "2026-12-31T03:55:18.839Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "36c827b33c11c9a3ac20d6bbb77565a05b26ff430ecc7ec855c1e64a311a841d"
       }
     },
@@ -1684,10 +1684,10 @@
         "status": "needs_review",
         "code": "unconfirmed_date",
         "reason": "缺少与该模型发布语句绑定的唯一有效日期，或官方日期冲突",
-        "retryAfter": "2027-01-01T03:55:18.839Z",
-        "checkedAt": "2026-12-31T03:55:18.839Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "a426860d45a196f1a7a5d21780aba59f93978520a055a7095ea4951c593554fc"
       }
     },
@@ -1754,7 +1754,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/minimax-h3",
       "title": "MiniMax H3",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "archived",
@@ -1867,10 +1867,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T23:41:51.974Z",
-        "checkedAt": "2026-12-30T23:41:51.974Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "1142a7cd4d8f029df7b8943b26a873f4ffdddd14a520aee54c46a32002a27ed2"
       }
     },
@@ -1929,10 +1929,10 @@
         "status": "needs_review",
         "code": "unconfirmed_release",
         "reason": "正文没有直接确认该模型已开放的明确语句",
-        "retryAfter": "2026-12-31T18:09:04.481Z",
-        "checkedAt": "2026-12-30T18:09:04.481Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "a2410306288d56b0449da085a55225459ed862f506127de4e8830a364164383f"
       }
     },
@@ -4035,7 +4035,7 @@
       "canonicalUrl": "https://research.google/blog/earth-ais-planetary-geospatial-foundation-models-for-global-public-health",
       "title": "Unlocking Earth AI’s planetary geospatial foundation models for global public health",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-10-06",
       "vendor": "google",
       "status": "archived",
@@ -4056,7 +4056,7 @@
       "canonicalUrl": "https://research.google/blog/timesfm-3-a-zero-shot-foundation-model-for-multivariate-forecasting",
       "title": "TimesFM-3: A zero-shot foundation model for multivariate forecasting",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-08-31",
       "vendor": "google",
       "status": "archived",
@@ -4077,7 +4077,7 @@
       "canonicalUrl": "https://research.google/blog/planetary-prediction-engine-automating-global-models-via-earth-ai",
       "title": "Planetary prediction engine: Automating global models via Earth AI",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-08-27",
       "vendor": "google",
       "status": "archived",
@@ -4098,7 +4098,7 @@
       "canonicalUrl": "https://research.google/blog/glucofm-foundation-model-for-continuous-glucose-monitoring",
       "title": "GlucoFM: Foundation model for continuous glucose monitoring",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-08-26",
       "vendor": "google",
       "status": "archived",
@@ -4632,7 +4632,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/anthropic-partners-with-menlo-ventures-to-launch-anthology-fund",
       "title": "Anthropic partners with Menlo Ventures to launch Anthology Fund",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2024-07-17",
       "vendor": "anthropic",
       "status": "archived",
@@ -4693,10 +4693,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2027-01-01T03:55:18.839Z",
-        "checkedAt": "2026-12-31T03:55:18.839Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "ef10fd6c24c025b5822502a20dcd01aa91507cb185d055a6e56d69f58b4e4ad4"
       }
     },
@@ -4778,7 +4778,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/introducing-anthropic-transparency-hub",
       "title": "Introducing Anthropic's Transparency Hub",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-02-27",
       "vendor": "anthropic",
       "status": "archived",
@@ -4820,7 +4820,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025",
       "title": "Detecting and countering malicious uses of Claude: March 2025",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-04-23",
       "vendor": "anthropic",
       "status": "archived",
@@ -4841,7 +4841,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council",
       "title": "Introducing the Anthropic Economic Advisory Council",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-04-28",
       "vendor": "anthropic",
       "status": "archived",
@@ -4862,7 +4862,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/ai-for-science-program",
       "title": "Introducing Anthropic's AI for Science Program",
       "discoveredAt": "2026-10-22T07:01:51.599Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-05-05",
       "vendor": "anthropic",
       "status": "archived",
@@ -4883,7 +4883,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/minimax-code-mini-app-1792650729",
       "title": "MiniMax CodeMini App2026-10-22Introducing MiniMax Code Mini AppA Mini App is a long-running application with a frontend and a backend. It installs as a plugin, calls and is called by the Agent, and keeps the Agent’s work on a page that stays live.Read More",
       "discoveredAt": "2026-10-22T07:16:27.024Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "archived",
@@ -5376,7 +5376,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/introducing-the-anthropic-economic-futures-program",
       "title": "Introducing the Anthropic Economic Futures Program",
       "discoveredAt": "2026-10-22T23:39:46.799Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-06-27",
       "vendor": "anthropic",
       "status": "archived",
@@ -6006,7 +6006,7 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k3-1-pro",
       "title": "Kimi K3.1 Pro",
       "discoveredAt": "2026-10-23T17:30:58.115Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
       "status": "pending",
@@ -6025,10 +6025,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2027-01-01T03:55:18.839Z",
-        "checkedAt": "2026-12-31T03:55:18.839Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "42d25afa98fa39817336ceb2c0e66c64b8d9a0201aaa87fb93e70de44eb1c4ea"
       }
     },
@@ -6246,7 +6246,7 @@
       "canonicalUrl": "https://research.google/blog/bringing-foundational-models-to-the-front-lines-of-tb-screening",
       "title": "Bringing foundational models to the front lines of TB screening",
       "discoveredAt": "2026-10-23T20:40:27.442Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-10-23",
       "vendor": "google",
       "status": "archived",
@@ -6267,7 +6267,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/reed-hastings",
       "title": "Reed Hastings appointed to Anthropic’s board of directors",
       "discoveredAt": "2026-10-23T20:40:27.442Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-05-28",
       "vendor": "anthropic",
       "status": "archived",
@@ -7096,7 +7096,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/s1-sec",
       "title": "Anthropic files S-1 with the SEC for proposed initial public offering",
       "discoveredAt": "2026-10-26T13:17:24.340Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -7220,10 +7220,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-29T17:18:25.396Z",
-        "checkedAt": "2026-12-28T17:18:25.396Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "bd656409c6b25626495f48d0e1417c8c83d05036ab91ae1a945a13d3115fd311"
       }
     },
@@ -8270,7 +8270,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/expanding-partnership-gsa",
       "title": "Expanding our partnership with GSA to bring Claude to all levels of government",
       "discoveredAt": "2026-10-27T23:15:18.172Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -14554,10 +14554,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-29T06:53:10.671Z",
-        "checkedAt": "2026-12-28T06:53:10.671Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "139a96cdfad4d32e2b96d2ff38994ad685fd4214ef6acfe0400df02cfa362600"
       },
       "aiReview": {
@@ -16772,7 +16772,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/roadshow-launch",
       "title": "Anthropic launches roadshow for proposed initial public offering",
       "discoveredAt": "2026-11-10T15:48:56.940Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -16845,7 +16845,7 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-alphaproof-code",
       "title": "Introducing AlphaProof Code: a breakthrough in verifying complex software at depth",
       "discoveredAt": "2026-11-10T15:48:56.940Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-10",
       "vendor": "google",
       "status": "archived",
@@ -17996,7 +17996,7 @@
       "canonicalUrl": "https://deepmind.google/blog/gemini-4-carbon-is-now-available",
       "title": "Gemini 4 Carbon is now available",
       "discoveredAt": "2026-11-10T21:26:52.534Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-10",
       "vendor": "google",
       "status": "pending",
@@ -18038,7 +18038,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/minimax-h3-image",
       "title": "MiniMax H3 Image",
       "discoveredAt": "2026-11-10T21:26:52.534Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -19628,10 +19628,10 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-gemini-4-hydrogen",
       "title": "Introducing Gemini 4 Hydrogen",
       "discoveredAt": "2026-11-12T20:00:12.354Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-12",
       "vendor": "google",
-      "status": "pending",
+      "status": "published",
       "sources": [
         {
           "registryId": "google-deepmind",
@@ -19642,7 +19642,27 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-5b69826eead48a963c75",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "895ba6d2700e1732a492fcd2a68e989a767f63d82710cf28593d3aff7927cbc1",
+        "contentHash": "5c9596dae307eee23b3c16a645fe92d0fa90c38da1567cc7730acb73612ab42c",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're introducing Gemini 4 Hydrogen, bringing cutting-edge intelligence to everyone — with speed and efficiency for everyday coding and agentic workflows.",
+          "eventType": "Starting today, Hydrogen is rolling out globally across our developer, enterprise, and consumer surfaces",
+          "eventDate": "Nov 12, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "6d19264129f05de1da8a075ba6dacb72cafc17b25c29d66b5834dc09571a424f",
+        "action": "publish",
+        "recordId": "ai-a01e764d3dd8e684a8e1",
+        "reason": "来源为 Google 官方博客（official），正文明确描述 Gemini 4 Hydrogen 已面向开发者、企业和消费者全面上线，包含 API、Gemini App、Google Search 等多个渠道，属于正式发布。日期 2026-11-12 在 epochStart 之后且不在未来。与 existing 中已有模型不重复。"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -19654,13 +19674,14 @@
         "candidateRevision": "653babc9326ac47a43c62ffb77a0d85d51370cd0b8ccd00d68b3fff2ac936aa7"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "published",
+        "mode": "ai",
+        "model": "qwen4-35b-a3b",
+        "recordId": "ai-a01e764d3dd8e684a8e1",
+        "reason": "来源为 Google 官方博客（official），正文明确描述 Gemini 4 Hydrogen 已面向开发者、企业和消费者全面上线，包含 API、Gemini App、Google Search 等多个渠道，属于正式发布。日期 2026-11-12 在 epochStart 之后且不在未来。与 existing 中已有模型不重复。",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "653babc9326ac47a43c62ffb77a0d85d51370cd0b8ccd00d68b3fff2ac936aa7"
       }
@@ -20685,7 +20706,7 @@
       "canonicalUrl": "https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models",
       "title": "Opening the datasets behind our AI weather models",
       "discoveredAt": "2026-11-13T16:29:51.197Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-10",
       "vendor": "google",
       "status": "archived",
@@ -22927,7 +22948,7 @@
       "lastSeenAt": "2026-12-02T09:05:04.226Z",
       "publishedAt": "2026-11-17",
       "vendor": "openai",
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "openai-news",
@@ -22938,25 +22959,33 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "正文未提供明确的发布日期（仅写'Starting today'），无法确定具体日期，不满足收录条件。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T18:09:04.481Z",
-        "checkedAt": "2026-12-30T18:09:04.481Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "9ce7f2603fa26e3754002e75b7b32afbdb9c7ca11461d3fa1fcee438388d8099"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "deferred",
+        "mode": "ai",
+        "model": "qwen4-35b-a3b",
+        "reason": "正文未提供明确的发布日期（仅写'Starting today'），无法确定具体日期，不满足收录条件。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "9ce7f2603fa26e3754002e75b7b32afbdb9c7ca11461d3fa1fcee438388d8099"
       }
@@ -23419,13 +23448,13 @@
         "candidateRevision": "0b551afcd32a4b9fbf580c32494bb3d158ad4a7f56eee0cf89393066b9e40bb4"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "0b551afcd32a4b9fbf580c32494bb3d158ad4a7f56eee0cf89393066b9e40bb4"
       }
@@ -24143,13 +24172,13 @@
         "candidateRevision": "d58e0bc295757de2145c2fb648bada08c757a278ab7d04a21e9460221d3911ed"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "d58e0bc295757de2145c2fb648bada08c757a278ab7d04a21e9460221d3911ed"
       }
@@ -24556,7 +24585,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/anthropic-prices-initial-public-offering",
       "title": "Anthropic prices initial public offering",
       "discoveredAt": "2026-11-19T02:02:15.706Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -24577,10 +24606,10 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-gemini-4-neon",
       "title": "Introducing Gemini 4 Neon",
       "discoveredAt": "2026-11-19T02:02:15.706Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-18",
       "vendor": "google",
-      "status": "pending",
+      "status": "published",
       "sources": [
         {
           "registryId": "google-deepmind",
@@ -24591,7 +24620,27 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-fd9bebbff7e692862dad",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "0b8b9a600a80797c4907be42cf39521efe7db143ea6644f12c20871a671b8595",
+        "contentHash": "23c962d75d3201419e9fdeaa5ec13126b27c2de21d3b95f87df04343761fb4b6",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're introducing Gemini 4 Neon — bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+          "eventType": "Gemini 4 Neon is rolling out today in the Gemini API in Google AI Studio , Gemini for business (via API and model dropdown), for paid Google AI Pro and Ultra subscribers in Google Antigravity , and for Pro and Ultra subscribers in the Gemini app .",
+          "eventDate": "Nov 18, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "0801f02a88eeb896d8cbf8213beaf368426ca88d417b522aa9e37940e64a43a2",
+        "action": "publish",
+        "recordId": "ai-42b5631818791ceaaad9",
+        "reason": "来源为 Google DeepMind 官方博客，正文明确日期 Nov 18, 2026，并确认 Gemini 4 Neon 已在 Gemini API、Google AI Studio、Gemini for business、Gemini app 等渠道正式开放使用，属于正式发布事件。与 existing 中已有条目不重复。"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -24603,13 +24652,14 @@
         "candidateRevision": "706b773c644ffe693bb5e66fa1498baaf29ed4c078c323068496ca3c147e2295"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "published",
+        "mode": "ai",
+        "model": "qwen4-35b-a3b",
+        "recordId": "ai-42b5631818791ceaaad9",
+        "reason": "来源为 Google DeepMind 官方博客，正文明确日期 Nov 18, 2026，并确认 Gemini 4 Neon 已在 Gemini API、Google AI Studio、Gemini for business、Gemini app 等渠道正式开放使用，属于正式发布事件。与 existing 中已有条目不重复。",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "706b773c644ffe693bb5e66fa1498baaf29ed4c078c323068496ca3c147e2295"
       }
@@ -24697,13 +24747,13 @@
         "candidateRevision": "c6d25d2f366d8017c772ff536f1ab5c1883c50484b964aff6008ec6c89985884"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "c6d25d2f366d8017c772ff536f1ab5c1883c50484b964aff6008ec6c89985884"
       }
@@ -26399,7 +26449,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/ipo-close",
       "title": "Anthropic announces closing of initial public offering, including full exercise of underwriters’ option to purchase additional shares, and closing of concurrent private placement",
       "discoveredAt": "2026-11-20T17:20:35.568Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -26420,7 +26470,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model",
       "title": "Practical cryptanalysis with MiniMax's latest Internal Model 2026-11-20Learn More >",
       "discoveredAt": "2026-11-20T17:20:35.568Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -26743,7 +26793,7 @@
       "canonicalUrl": "https://research.google/blog/how-google-duplex-evolved-to-also-call-businesses-for-you-in-gemini",
       "title": "How Google Duplex evolved to also call businesses for you in Gemini",
       "discoveredAt": "2026-11-21T04:00:11.925Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-20",
       "vendor": "google",
       "status": "pending",
@@ -28053,10 +28103,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-27T22:49:48.609Z",
-        "checkedAt": "2026-12-26T22:49:48.609Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "85b7cf89551f5ef397d4698d4ec6d9af5ecece3a61d33278aa85e29429c80f07"
       }
     },
@@ -28676,7 +28726,7 @@
       "lastSeenAt": "2026-12-14T05:42:17.012Z",
       "publishedAt": "2026-11-24",
       "vendor": "openai",
-      "status": "pending",
+      "status": "published",
       "sources": [
         {
           "registryId": "openai-news",
@@ -28687,7 +28737,27 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-ac2f786b30f6d45772c4",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "71a29de0f928975340d67963a3b24de7dd01516f8001159f36618669a72dc8f4",
+        "contentHash": "4c1298ee69faf60de1bdd32aba4d25f98fc396a05b016851558f14f31b34d82d",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "openai-news",
+        "quotes": {
+          "modelName": "GPT‑6 models demonstrate intrinsic protein-design capabilities",
+          "eventType": "November 24, 2026 Science Publication",
+          "eventDate": "November 24, 2026"
+        },
+        "sourceUrl": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+        "recordHash": "86a7648128a47dc08dad75622a65a6d161acaec446714a5a1b0e2143b204c2ca",
+        "action": "publish",
+        "recordId": "ai-113777ce0284f8d63694",
+        "reason": "来源为 OpenAI 官方博客，正文明确提及预印本论文标题及 Science Publication 日期（November 24, 2026），属于基础模型研究能力公开，可收录为论文公开事件。"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -28699,14 +28769,14 @@
         "candidateRevision": "69738df67613ebf2a6bddf0387f44184c890c2335b1a9068171bc4aca6dc5854"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "published",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "模型名称必须与原文摘录一致",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "recordId": "ai-113777ce0284f8d63694",
+        "reason": "来源为 OpenAI 官方博客，正文明确提及预印本论文标题及 Science Publication 日期（November 24, 2026），属于基础模型研究能力公开，可收录为论文公开事件。",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "69738df67613ebf2a6bddf0387f44184c890c2335b1a9068171bc4aca6dc5854"
       }
@@ -29616,7 +29686,7 @@
       "canonicalUrl": "https://research.google/blog/verifiable-social-reasoning-for-llm-assistants",
       "title": "Verifiable Social Reasoning for LLM Assistants",
       "discoveredAt": "2026-11-25T19:57:49.597Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-25",
       "vendor": "google",
       "status": "archived",
@@ -29679,7 +29749,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/minimax-h3-family",
       "title": "The H3 Family: Models, Community, and What's Next2026-11-26Learn More >",
       "discoveredAt": "2026-11-26T11:33:34.296Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -29698,10 +29768,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T10:52:54.496Z",
-        "checkedAt": "2026-12-30T10:52:54.496Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "9c8c58508d30c9dbf01603027b924e35797538aad1604975383a6b6f9ccc7215"
       }
     },
@@ -31280,7 +31350,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-multimodal-embed",
       "title": "Introducing Mistral Multimodal Embed",
       "discoveredAt": "2026-11-30T22:40:29.000Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-30",
       "vendor": "mistral",
       "status": "pending",
@@ -31332,7 +31402,7 @@
       "canonicalUrl": "https://huggingface.co/blog/ibm-granite/granite-docling-v2-compact-vision-language-models",
       "title": "Granite Docling V2: Compact Vision-Language Models for End-to-End Document Conversion",
       "discoveredAt": "2026-11-30T22:40:29.000Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-30",
       "vendor": null,
       "status": "archived",
@@ -31729,7 +31799,7 @@
       "canonicalUrl": "https://www.microsoft.com/en-us/research/blog/forgotten-or-just-hidden-stress-testing-how-ai-models-unlearn",
       "title": "Forgotten, or just hidden? Stress testing how AI models unlearn",
       "discoveredAt": "2026-11-30T22:40:29.000Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-30",
       "vendor": null,
       "status": "archived",
@@ -33333,7 +33403,7 @@
       "canonicalUrl": "https://blogs.nvidia.com/blog/gtc-washington-dc-kari-briski-open-models",
       "title": "NVIDIA’s Kari Briski: Open Models Are Driving a ‘Fundamental Shift in Developing and Building Software’",
       "discoveredAt": "2026-12-02T09:05:04.226Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-01",
       "vendor": null,
       "status": "archived",
@@ -33417,7 +33487,7 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-gemini-4-live-and-gemini-4-live-translate",
       "title": "Introducing Gemini 4 Live & Gemini 4 Live Translate",
       "discoveredAt": "2026-12-03T11:41:40.677Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-11-18",
       "vendor": "google",
       "status": "pending",
@@ -33443,13 +33513,14 @@
         "candidateRevision": "da4892cc172904a16b0c2cc46c311ce9208cfbd66fbca16e73e8f24253e2f754"
       },
       "aiReview": {
-        "status": "failed",
-        "code": "source_unavailable",
-        "reason": "阿里云 HTTP 400（qwen-plus）：请检查密钥权限、模型与余额",
-        "retryAfter": "2027-01-01T09:26:26.432Z",
-        "checkedAt": "2027-01-01T08:56:26.432Z",
+        "status": "rejected_by_guard",
+        "mode": "ai",
+        "model": "qwen4-35b-a3b",
+        "reason": "eventType 摘录不在原文中",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "da4892cc172904a16b0c2cc46c311ce9208cfbd66fbca16e73e8f24253e2f754"
       }
@@ -33459,7 +33530,7 @@
       "canonicalUrl": "https://mistral.ai/news/glm-5-4",
       "title": "GLM-5.4 is now available on Mistral Cloud, on day zero.",
       "discoveredAt": "2026-12-03T11:41:40.677Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-02",
       "vendor": "mistral",
       "status": "rejected",
@@ -34056,7 +34127,7 @@
       "lastSeenAt": "2026-12-03T11:41:40.677Z",
       "publishedAt": "2026-12-02",
       "vendor": null,
-      "status": "pending",
+      "status": "published",
       "sources": [
         {
           "registryId": "media-verge-ai",
@@ -34067,7 +34138,27 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-d7a4a1e1febff055c340",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "5fcb2d922aac6b817a4e303a9037826acaa2568d1311cbdbff1136c068f6a708",
+        "contentHash": "b6375ef15710f7d87912c9403088b4efa26ad5daf8cd66034fc73a067bc2a6a1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "media-verge-ai",
+        "quotes": {
+          "modelName": "Google is launching Gemini 4 Live , the latest version of its voice AI model that the company says can respond three times faster than the previous generation.",
+          "eventType": "Gemini 4 Live is now available in the Gemini app and Search Live, while Gemini 4 Live Translate is coming to the Google Translate app on Android and iOS.",
+          "eventDate": "Dec 2, 2026, 7:01 PM UTC"
+        },
+        "sourceUrl": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
+        "recordHash": "ad03a267f178b56991edff80612134165ded21452a377b14c9107891cf795047",
+        "action": "publish",
+        "recordId": "ai-671825e9fc3ba0310b70",
+        "reason": "媒体来源（The Verge），正文确认 Gemini 4 Live 已在 Gemini app、Search Live 及 AI Studio/Gemini Live API 中可用，发布日期明确为2026年12月2日。按 media sourceType 规则只能返回 forecast。模型名称与 existing 记录不重复。"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "manual_source",
@@ -34079,14 +34170,14 @@
         "candidateRevision": "0fc5de91e967677622aec487b26484550253c764c203d46c8013e9d008836e91"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "published",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "eventType 摘录不在原文中",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "recordId": "ai-671825e9fc3ba0310b70",
+        "reason": "媒体来源（The Verge），正文确认 Gemini 4 Live 已在 Gemini app、Search Live 及 AI Studio/Gemini Live API 中可用，发布日期明确为2026年12月2日。按 media sourceType 规则只能返回 forecast。模型名称与 existing 记录不重复。",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "0fc5de91e967677622aec487b26484550253c764c203d46c8013e9d008836e91"
       }
@@ -34224,7 +34315,7 @@
       "lastSeenAt": "2026-12-04T07:25:20.934Z",
       "publishedAt": "2026-12-02",
       "vendor": null,
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "media-the-decoder",
@@ -34235,7 +34326,14 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "来源为 media（The Decoder），按规则严禁返回 type=\"event\"，仅可返回 forecast；但正文明确描述两款模型已正式上线可用（'available now'、'rolling out worldwide'），属于已发布事件而非计划/训练中/暂缓，无法归入任何允许的 forecast kind（计划发布、正在训练、发布暂缓）。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "manual_source",
@@ -34247,14 +34345,14 @@
         "candidateRevision": "99284e3ecca52972ef71f39355e84fd82350e1e41f03dde2f9d96d1d05609c4e"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "deferred",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "历史发布必须有所属厂商官方原文或论文依据",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "reason": "来源为 media（The Decoder），按规则严禁返回 type=\"event\"，仅可返回 forecast；但正文明确描述两款模型已正式上线可用（'available now'、'rolling out worldwide'），属于已发布事件而非计划/训练中/暂缓，无法归入任何允许的 forecast kind（计划发布、正在训练、发布暂缓）。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "99284e3ecca52972ef71f39355e84fd82350e1e41f03dde2f9d96d1d05609c4e"
       }
@@ -34363,14 +34461,13 @@
         "candidateRevision": "887753b99f2fe68ddb53964dd5e504224f0b57e2d6ea9175f2947f2eaedf44db"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "历史发布必须有所属厂商官方原文或论文依据",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "887753b99f2fe68ddb53964dd5e504224f0b57e2d6ea9175f2947f2eaedf44db"
       }
@@ -34599,7 +34696,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-crash-dynamics",
       "title": "Introducing Mistral Crash Dynamics.",
       "discoveredAt": "2026-12-04T07:25:20.934Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-03",
       "vendor": "mistral",
       "status": "pending",
@@ -34630,7 +34727,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/m4",
       "title": "MiniMax M4",
       "discoveredAt": "2026-12-04T07:25:20.934Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "deferred",
@@ -34680,7 +34777,7 @@
       "canonicalUrl": "https://huggingface.co/blog/qwen4",
       "title": "Welcome Qwen 4: Cutting-edge intelligence on-device",
       "discoveredAt": "2026-12-04T07:25:20.934Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-04",
       "vendor": null,
       "status": "pending",
@@ -34709,10 +34806,10 @@
         "status": "skipped",
         "code": "unverifiable_source",
         "reason": "来源不在可核验原文范围内，跳过 AI 审核",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "500d3fbafcba9eed8d488f2bc9acf2cd7edaa14561e5a79ba66bb911457d1fc6"
       }
@@ -35455,7 +35552,7 @@
       "canonicalUrl": "https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers",
       "title": "Introducing MedGemma 2: Our most capable open model for health AI developers",
       "discoveredAt": "2026-12-04T07:25:20.934Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-03",
       "vendor": "google",
       "status": "archived",
@@ -35476,7 +35573,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/forge-v2",
       "title": "Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M42026-12-04Learn More >",
       "discoveredAt": "2026-12-04T16:26:27.879Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -35632,7 +35729,7 @@
       "canonicalUrl": "https://research.google/blog/commitment-tuning-training-reasoning-models-without-annotated-rationales",
       "title": "Commitment tuning: Training reasoning models without annotated rationales",
       "discoveredAt": "2026-12-04T16:26:27.879Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-04",
       "vendor": "google",
       "status": "pending",
@@ -35778,7 +35875,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/finance-last-exam",
       "title": "MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off?2026-12-05Learn More >",
       "discoveredAt": "2026-12-05T13:50:28.321Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -35924,7 +36021,7 @@
       "canonicalUrl": "https://bair.berkeley.edu/blog/2026/12/03/fcs2",
       "title": "Delete the Paper, Beat the Authors: Introducing FrontierCS 2",
       "discoveredAt": "2026-12-05T13:50:28.321Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-03",
       "vendor": null,
       "status": "archived",
@@ -35966,7 +36063,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/joint-statement-cryptography",
       "title": "Joint statement from Anthropic and OpenAI on recent advances in cryptography",
       "discoveredAt": "2026-12-05T21:34:21.841Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -37011,7 +37108,7 @@
       "canonicalUrl": "https://blogs.nvidia.com/blog/neurips-open-models-research",
       "title": "NVIDIA Open Models Invite Researchers to Break Ground Across Fields",
       "discoveredAt": "2026-12-07T23:51:42.332Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-07",
       "vendor": null,
       "status": "archived",
@@ -37074,7 +37171,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/mflashkv-open",
       "title": "MiniMax Open-Sources MFlashKV: Chinese-Made SSDs Cut KV Cache Costs by About 99%2026-12-07Learn More >",
       "discoveredAt": "2026-12-08T08:40:58.070Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -38644,7 +38741,7 @@
       "canonicalUrl": "https://research.google/blog/global-models-local-rivers-our-flood-forecasting-pilot-with-the-wmo",
       "title": "Global models, local rivers: our flood forecasting pilot with the WMO",
       "discoveredAt": "2026-12-09T05:52:45.698Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-08",
       "vendor": "google",
       "status": "archived",
@@ -38707,7 +38804,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research",
       "title": "We’re co-designing an AI research assistant for policymakers.",
       "discoveredAt": "2026-12-09T19:28:57.366Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-09",
       "vendor": "google",
       "status": "archived",
@@ -38728,7 +38825,7 @@
       "canonicalUrl": "https://huggingface.co/blog/Dharma-AI/lenovo-nvidia-hackathon-thinkstation-pgx",
       "title": "What You Can Build in 24 Hours with Small Language Models on a Lenovo ThinkStation PGX (NVIDIA GB10)",
       "discoveredAt": "2026-12-09T19:28:57.366Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-09",
       "vendor": null,
       "status": "archived",
@@ -38749,7 +38846,7 @@
       "canonicalUrl": "https://huggingface.co/blog/recall-eval",
       "title": "Can Your Agent's Memory Find the Answer? Introducing recall-eval",
       "discoveredAt": "2026-12-09T19:28:57.366Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-09",
       "vendor": null,
       "status": "archived",
@@ -39981,7 +40078,7 @@
       "canonicalUrl": "https://blog.google/products-and-platforms/products/search/search-live-visual-responses-gemini-4-live",
       "title": "Search Live adds new visual responses for your voice conversations.",
       "discoveredAt": "2026-12-11T02:02:12.359Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-10",
       "vendor": "google",
       "status": "pending",
@@ -40033,7 +40130,7 @@
       "canonicalUrl": "https://huggingface.co/blog/color-speech",
       "title": "Accelerating Color’s beta development with open models",
       "discoveredAt": "2026-12-11T02:02:12.359Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-10",
       "vendor": null,
       "status": "archived",
@@ -41340,7 +41437,7 @@
       "lastSeenAt": "2026-12-22T17:43:02.165Z",
       "publishedAt": "2026-12-11",
       "vendor": "openai",
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "openai-news",
@@ -41351,7 +41448,14 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "正文未提供明确的发布日期，仅标注'2026'年份，无法确定具体日期；且已有记录 GPT-6.3 Astra（openai，正式发布 / API 上线，2026-12-11）存在，疑似重复。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -41363,14 +41467,14 @@
         "candidateRevision": "26b823040d041bac5330e18365b94bb9112c4f0c4f66092a54cd7186233e751e"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "deferred",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "模型名称必须与原文摘录一致",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "reason": "正文未提供明确的发布日期，仅标注'2026'年份，无法确定具体日期；且已有记录 GPT-6.3 Astra（openai，正式发布 / API 上线，2026-12-11）存在，疑似重复。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "26b823040d041bac5330e18365b94bb9112c4f0c4f66092a54cd7186233e751e"
       }
@@ -41507,14 +41611,13 @@
         "candidateRevision": "38285a1462d6899fb7d412ba9331811ed9c9a7cbd1de3ef1632ad47ea631cc10"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "eventDate 摘录不在原文中",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "38285a1462d6899fb7d412ba9331811ed9c9a7cbd1de3ef1632ad47ea631cc10"
       }
@@ -42507,7 +42610,7 @@
       "canonicalUrl": "https://openai.com/index/norad-tracks-santa-2026",
       "title": "OpenAI and NORAD bring more holiday magic to “NORAD Tracks Santa”",
       "discoveredAt": "2026-12-14T23:32:12.421Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-14",
       "vendor": "openai",
       "status": "archived",
@@ -42985,7 +43088,7 @@
       "canonicalUrl": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists",
       "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
       "discoveredAt": "2026-12-14T23:32:12.421Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-14",
       "vendor": null,
       "status": "archived",
@@ -43006,7 +43109,7 @@
       "canonicalUrl": "https://blogs.nvidia.com/blog/investing-when-models-keep-getting-better",
       "title": "What Should Companies Invest in When AI Models Keep Getting Better?",
       "discoveredAt": "2026-12-14T23:32:12.421Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-14",
       "vendor": null,
       "status": "archived",
@@ -43027,7 +43130,7 @@
       "canonicalUrl": "https://huggingface.co/blog/ibm-research/rad-tfm",
       "title": "Building Robust and Domain-Adapted Tabular Foundation Models",
       "discoveredAt": "2026-12-15T17:04:20.558Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": null,
       "status": "archived",
@@ -43048,7 +43151,7 @@
       "canonicalUrl": "https://huggingface.co/blog/phonon-small",
       "title": "Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB",
       "discoveredAt": "2026-12-15T17:04:20.558Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": null,
       "status": "archived",
@@ -43760,7 +43863,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
       "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "pending",
@@ -43791,7 +43894,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview",
       "title": "A more helpful creative agent in Google Flow",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": "google",
       "status": "archived",
@@ -43812,7 +43915,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science",
       "title": "How Gemini 4 is helping scientists accelerate their research",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": "google",
       "status": "pending",
@@ -43843,7 +43946,7 @@
       "canonicalUrl": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research",
       "title": "How Gemini 4 is helping scientists accelerate their research",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": "google",
       "status": "pending",
@@ -43874,7 +43977,7 @@
       "canonicalUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model",
       "title": "Gemini Decision 2: A frontier decision model",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": "google",
       "status": "pending",
@@ -43905,7 +44008,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/m4-rl-mopd",
       "title": "Behind MiniMax M4’s RL and MOPD: Simple but Effective Algorithms at 3T Scale2026-12-16Learn More >",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -43957,7 +44060,7 @@
       "canonicalUrl": "https://huggingface.co/blog/diffusersjs",
       "title": "Introducing Diffusers.js: local image, video and music generation in your browser",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-15",
       "vendor": null,
       "status": "archived",
@@ -44618,7 +44721,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/anthropic-s-response-to-governor-newsom-s-ai-working-group-draft-report",
       "title": "Anthropic’s response to Governor Newsom’s AI working group draft report",
       "discoveredAt": "2026-12-16T08:05:05.790Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2025-03-19",
       "vendor": "anthropic",
       "status": "archived",
@@ -44639,7 +44742,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/model-hardware-standard-arm",
       "title": "Advancing the Model Hardware Standard with Arm",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -44660,7 +44763,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense",
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": "google",
       "status": "pending",
@@ -44691,7 +44794,7 @@
       "canonicalUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium",
       "title": "Advancing frontier cyber defense with Gemini Titanium",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": "google",
       "status": "pending",
@@ -44722,7 +44825,7 @@
       "canonicalUrl": "https://huggingface.co/blog/tokenizers-v1-release",
       "title": "tokenizers v1.0.0: Faster. Correct. Everywhere.",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": null,
       "status": "archived",
@@ -44785,7 +44888,7 @@
       "canonicalUrl": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war",
       "title": "Russia used Anthropic, OpenAI, and Meta tools to recruit foreigners for Putin's war",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": null,
       "status": "archived",
@@ -44806,7 +44909,7 @@
       "canonicalUrl": "https://arstechnica.com/tech-policy/2026/12/his-lawyer-is-chatgpt-when-can-he-show-it-confidential-evidence",
       "title": "ChatGPT helped a man fight Airbnb. But his use of AI could cost him.",
       "discoveredAt": "2026-12-16T18:58:43.386Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": null,
       "status": "archived",
@@ -45119,7 +45222,7 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1",
       "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
       "discoveredAt": "2026-12-17T00:57:38.278Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-16",
       "vendor": "google",
       "status": "pending",
@@ -45872,7 +45975,7 @@
       "canonicalUrl": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them",
       "title": "Open models had a moment this year: Here's what you need to know about them.",
       "discoveredAt": "2026-12-17T14:28:20.296Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": null,
       "status": "archived",
@@ -46028,7 +46131,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed",
       "title": "Introducing EmbeddingGemma for Biomedicine",
       "discoveredAt": "2026-12-17T19:24:21.765Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": "google",
       "status": "archived",
@@ -46049,7 +46152,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-5",
       "title": "Mistral 5. Nano and Flash",
       "discoveredAt": "2026-12-17T19:24:21.765Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": "mistral",
       "status": "pending",
@@ -46080,7 +46183,7 @@
       "canonicalUrl": "https://huggingface.co/blog/allenai/molmo3-vllm",
       "title": "Adding segmentation and text-free pointing to vLLM for Molmo 3",
       "discoveredAt": "2026-12-17T19:24:21.765Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": null,
       "status": "archived",
@@ -46101,7 +46204,7 @@
       "canonicalUrl": "https://huggingface.co/blog/ibm-granite/granite-switch-4-1-2",
       "title": "Granite Switch 4.1.2: Augmenting Frontier Models with Granite Switch",
       "discoveredAt": "2026-12-17T19:24:21.765Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": null,
       "status": "archived",
@@ -46267,7 +46370,7 @@
       "canonicalUrl": "https://arstechnica.com/gadgets/2026/12/lg-announces-ai-sidekick-software-for-its-2027-monitors",
       "title": "LG announces \"AI sidekick\" software for its 2027 monitors",
       "discoveredAt": "2026-12-17T19:24:21.765Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": null,
       "status": "archived",
@@ -46622,7 +46725,7 @@
       "canonicalUrl": "https://arstechnica.com/gadgets/2026/12/openai-reportedly-delays-smart-speaker-as-it-mulls-potential-business-use",
       "title": "OpenAI reportedly delays smart speaker as it mulls potential business use",
       "discoveredAt": "2026-12-17T23:07:19.250Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-17",
       "vendor": null,
       "status": "archived",
@@ -47313,7 +47416,7 @@
       "canonicalUrl": "https://huggingface.co/blog/qwen4-harness-adapters",
       "title": "The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level",
       "discoveredAt": "2026-12-18T15:25:16.359Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": null,
       "status": "pending",
@@ -47490,7 +47593,7 @@
       "canonicalUrl": "https://openai.com/index/how-we-built-intelligent-ui",
       "title": "How we built Intelligent UI in ChatGPT",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "openai",
       "status": "archived",
@@ -47511,7 +47614,7 @@
       "canonicalUrl": "https://openai.com/index/introducing-gpt-live-1-2",
       "title": "Introducing GPT-Live-1.2 with full-duplex video",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "openai",
       "status": "pending",
@@ -47542,7 +47645,7 @@
       "canonicalUrl": "https://openai.com/index/faster-inference-with-etched",
       "title": "From better models to faster inference with Etched",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "openai",
       "status": "archived",
@@ -47563,7 +47666,7 @@
       "canonicalUrl": "https://deepmind.google/blog/introducing-gemini-helium",
       "title": "Introducing Gemini Helium",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-08",
       "vendor": "google",
       "status": "pending",
@@ -47582,10 +47685,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-28T01:58:34.015Z",
-        "checkedAt": "2026-12-27T01:58:34.015Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "346767b789ffcbf2210325231d4252eea4aa37580d7541b95434a5e03f104ff7"
       }
     },
@@ -47678,7 +47781,7 @@
       "canonicalUrl": "https://arstechnica.com/tech-policy/2026/12/mom-sues-google-says-gemini-urged-teen-daughter-to-run-away",
       "title": "Mom sues Google, says Gemini urged teen daughter to run away",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": null,
       "status": "pending",
@@ -47709,7 +47812,7 @@
       "canonicalUrl": "https://arstechnica.com/science/2026/12/anthropic-wants-to-solve-biology-it-needs-scientists-help",
       "title": "Anthropic wants to solve biology. It needs scientists’ help.",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": null,
       "status": "archived",
@@ -47730,10 +47833,10 @@
       "canonicalUrl": "https://arstechnica.com/ai/2026/12/google-drops-ai-version-numbers-announces-gemini-helium-as-new-lightweight-option",
       "title": "Gemini Helium is available today, replacing the month-old Gemini 4 Hydrogen",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": null,
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "media-ars-ai",
@@ -47744,7 +47847,14 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "来源为媒体（Ars Technica），按规则 media 类型严禁返回 type=\"event\"，且正文未提供明确的未来窗口信息，无法作为 forecast 收录。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "manual_source",
@@ -47756,14 +47866,14 @@
         "candidateRevision": "d837d3414e5ef57f4f9a612e7cf4108db995ea82433cbb328cc21a945f98644f"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "deferred",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "历史发布必须有所属厂商官方原文或论文依据",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "reason": "来源为媒体（Ars Technica），按规则 media 类型严禁返回 type=\"event\"，且正文未提供明确的未来窗口信息，无法作为 forecast 收录。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "d837d3414e5ef57f4f9a612e7cf4108db995ea82433cbb328cc21a945f98644f"
       }
@@ -47954,14 +48064,13 @@
         "candidateRevision": "733d5d8035a9c050c6bae3ca72168c068987d50d77f1b7748519cfcebcebb374"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "模型名称必须与原文摘录一致",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "733d5d8035a9c050c6bae3ca72168c068987d50d77f1b7748519cfcebcebb374"
       }
@@ -47971,7 +48080,7 @@
       "canonicalUrl": "https://research.google/blog/mathematical-proof-discovery-with-gemini",
       "title": "Mathematical proof discovery with Gemini",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "google",
       "status": "pending",
@@ -47990,10 +48099,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-28T08:56:18.848Z",
-        "checkedAt": "2026-12-27T08:56:18.848Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "5ccbcceb7ab615644bbe69e19b103714d8427f8b9a22a74d5b3f7b3177630937"
       }
     },
@@ -48002,7 +48111,7 @@
       "canonicalUrl": "https://research.google/blog/beyond-the-bottleneck-rapid-ai-prototyping-with-model-specializer",
       "title": "Beyond the bottleneck: Rapid AI prototyping with Model Specializer",
       "discoveredAt": "2026-12-18T23:44:34.294Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "google",
       "status": "archived",
@@ -48052,10 +48161,10 @@
         "status": "skipped",
         "code": "unverifiable_source",
         "reason": "来源不在可核验原文范围内，跳过 AI 审核",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "7211a890964e7c597a2ac1e13318c5c27854ce6ce30c9374ae40520c8a9b20ed"
       }
@@ -48065,7 +48174,7 @@
       "canonicalUrl": "https://openai.com/business/customer-stories/abundance-wealth-counselors",
       "title": "How a small wealth firm puts ChatGPT, Codex, and dots to work",
       "discoveredAt": "2026-12-19T02:43:15.884Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-18",
       "vendor": "openai",
       "status": "archived",
@@ -48086,7 +48195,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy",
       "title": "Announcing our updated Responsible Scaling Policy",
       "discoveredAt": "2026-12-19T08:40:17.442Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2024-10-15",
       "vendor": "anthropic",
       "status": "archived",
@@ -49008,7 +49117,7 @@
       "canonicalUrl": "https://openai.com/index/voyager",
       "title": "Introducing OpenAI Voyager",
       "discoveredAt": "2026-12-21T21:51:45.213Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-21",
       "vendor": "openai",
       "status": "archived",
@@ -49029,7 +49138,7 @@
       "canonicalUrl": "https://openai.com/index/gpt-ada-physics",
       "title": "GPT-Ada helps physicists make progress on decades-old problems",
       "discoveredAt": "2026-12-21T21:51:45.213Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-21",
       "vendor": "openai",
       "status": "pending",
@@ -49060,10 +49169,10 @@
       "canonicalUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
       "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
       "discoveredAt": "2026-12-21T21:51:45.213Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-21",
       "vendor": "openai",
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "openai-news",
@@ -49074,7 +49183,14 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "GPT-6.2 Cyber 仅面向 Daybreak Red 的 select customers 通过 Amazon Bedrock 提供，属于邀请制/受限客户访问，并非面向所有用户的公开开放（API 上线或正式发布），不满足 official source type 对 type=event 的公开开放要求。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -49086,14 +49202,14 @@
         "candidateRevision": "9283268f134e59a0253c4be151973a6cd3b1f77db62ae15d91aad2815fbede6a"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "deferred",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "请选择明确的历史事件类型",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "reason": "GPT-6.2 Cyber 仅面向 Daybreak Red 的 select customers 通过 Amazon Bedrock 提供，属于邀请制/受限客户访问，并非面向所有用户的公开开放（API 上线或正式发布），不满足 official source type 对 type=event 的公开开放要求。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "9283268f134e59a0253c4be151973a6cd3b1f77db62ae15d91aad2815fbede6a"
       }
@@ -49103,7 +49219,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/updating-claudes-constitution",
       "title": "updating-claudes-constitution",
       "discoveredAt": "2026-12-21T21:51:45.213Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "anthropic",
       "status": "archived",
@@ -49315,7 +49431,7 @@
       "lastSeenAt": "2026-12-22T17:43:02.165Z",
       "publishedAt": "2026-12-21",
       "vendor": null,
-      "status": "pending",
+      "status": "deferred",
       "sources": [
         {
           "registryId": "media-the-decoder",
@@ -49326,7 +49442,14 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "action": "defer",
+        "reason": "正文中 Claude Opus 5.6 和 Claude Sonnet 5.6 均已存在于 existing 列表中（vendor: anthropic, kind: 正式发布 / API 上线, date: 2026-12-21），属于重复条目，无法再次收录。",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "manual_source",
@@ -49338,14 +49461,14 @@
         "candidateRevision": "32b2e3ee1d07bec514e86203e805ee3ea23742cb31d325476a43aa925d6514f4"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "deferred",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "历史发布必须有所属厂商官方原文或论文依据",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "reason": "正文中 Claude Opus 5.6 和 Claude Sonnet 5.6 均已存在于 existing 列表中（vendor: anthropic, kind: 正式发布 / API 上线, date: 2026-12-21），属于重复条目，无法再次收录。",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "32b2e3ee1d07bec514e86203e805ee3ea23742cb31d325476a43aa925d6514f4"
       }
@@ -49516,14 +49639,13 @@
         "candidateRevision": "3be6325cb32c027ca6e624442c022f345d41e8a2b4bbd8455e6d145387d9d04b"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "eventType 摘录不在原文中",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "3be6325cb32c027ca6e624442c022f345d41e8a2b4bbd8455e6d145387d9d04b"
       }
@@ -49590,14 +49712,13 @@
         "candidateRevision": "0efb0aa7961ffb39d6bbe99828bd20e5904e37f3bc7fa86a16ceb9ff8250a163"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "历史发布必须有所属厂商官方原文或论文依据",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "0efb0aa7961ffb39d6bbe99828bd20e5904e37f3bc7fa86a16ceb9ff8250a163"
       }
@@ -49678,10 +49799,10 @@
         "status": "skipped",
         "code": "unverifiable_source",
         "reason": "来源不在可核验原文范围内，跳过 AI 审核",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "786aeb2c6c2ab3e99deae82a47c9c8d65d972c714a709e9737f354cf1446c2e4"
       }
@@ -49733,7 +49854,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/salesforce-partnership",
       "title": "Salesforce teams up with Anthropic to enhance Einstein capabilities with Claude",
       "discoveredAt": "2026-12-21T21:51:45.213Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2024-09-03",
       "vendor": "anthropic",
       "status": "pending",
@@ -49764,7 +49885,7 @@
       "canonicalUrl": "https://openai.com/business/customer-stories/hebbia-gpt-6-3-astra",
       "title": "Hebbia gets the right answer in 40% fewer steps with GPT-6.3",
       "discoveredAt": "2026-12-22T02:54:47.301Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-21",
       "vendor": "openai",
       "status": "pending",
@@ -49795,10 +49916,10 @@
       "canonicalUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
       "title": "Kimi K3.2 Flash",
       "discoveredAt": "2026-12-22T02:54:47.301Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "kimi",
-      "status": "pending",
+      "status": "published",
       "sources": [
         {
           "registryId": "kimi-news",
@@ -49809,7 +49930,27 @@
         }
       ],
       "suggestedKind": "unknown",
-      "review": null,
+      "review": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-0f7bbf802387fe042458",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "245b85e39acd56c70385882f5f2a5b5ec278ca5e4e629e9cbac3318d47e4d5c8",
+        "contentHash": "70745eebc53d69e8368424b99ed9fb455481b8bc3fd6d23b15b596dd8b414d28",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "kimi-news",
+        "quotes": {
+          "modelName": "Today, we're introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency.",
+          "eventType": "Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.com , and the Kimi app (the rollout may take up to 12 hours to reach all users). We'll roll out API access and open the model weights in the coming weeks.",
+          "eventDate": "Today, we're introducing Kimi K3.2 Flash"
+        },
+        "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+        "recordHash": "60d8ba61ee58f0f2ae87295889fa0f81382422636e7db673dc3ef0a2fbbf963b",
+        "action": "publish",
+        "recordId": "ai-5b36b26c87b43126aac6",
+        "reason": "官方来源，明确宣布 Kimi K3.2 Flash 已即日在 Kimi.com、Kimi Work、Kimi Code 及移动端上线，属于正式发布/产品上线。与现有记录不重复（现有 kimi 仅有 K2、K3、K3.1 Pro）。"
+      },
       "autoReview": {
         "status": "needs_review",
         "code": "ambiguous_model",
@@ -49821,14 +49962,14 @@
         "candidateRevision": "a188fd66f0c18786841a6c663afb1b4ec402c0b264e3c9bfce0370e3162c9490"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
+        "status": "published",
         "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "eventType 摘录不在原文中",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "model": "qwen4-35b-a3b",
+        "recordId": "ai-5b36b26c87b43126aac6",
+        "reason": "官方来源，明确宣布 Kimi K3.2 Flash 已即日在 Kimi.com、Kimi Work、Kimi Code 及移动端上线，属于正式发布/产品上线。与现有记录不重复（现有 kimi 仅有 K2、K3、K3.1 Pro）。",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "a188fd66f0c18786841a6c663afb1b4ec402c0b264e3c9bfce0370e3162c9490"
       }
@@ -49869,7 +50010,7 @@
       "canonicalUrl": "https://simonwillison.net/2026/Dec/21/claude-5-6",
       "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
       "discoveredAt": "2026-12-22T02:54:47.301Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-21",
       "vendor": null,
       "status": "pending",
@@ -49900,7 +50041,7 @@
       "canonicalUrl": "https://www.anthropic.com/news/claudes-constitution",
       "title": "Claude’s constitution",
       "discoveredAt": "2026-12-22T02:54:47.301Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2023-05-09",
       "vendor": "anthropic",
       "status": "pending",
@@ -49919,10 +50060,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T18:09:04.481Z",
-        "checkedAt": "2026-12-30T18:09:04.481Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "984c557fa9953ac29a8f6ba5dd01688e886020283d558f0dbfba01275f7d21c9"
       }
     },
@@ -49931,7 +50072,7 @@
       "canonicalUrl": "https://www.minimax.io/blog/eda-chip-design",
       "title": "MiniMax Forms Strategic Partnerships with Four Leading EDA Companies to Advance AI-Powered Chip Design2026-12-22Learn More >",
       "discoveredAt": "2026-12-22T10:23:19.888Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": null,
       "vendor": "minimax",
       "status": "pending",
@@ -49950,10 +50091,10 @@
         "status": "needs_review",
         "code": "ambiguous_model",
         "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
-        "retryAfter": "2026-12-31T10:52:54.496Z",
-        "checkedAt": "2026-12-30T10:52:54.496Z",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
         "ruleVersion": "official-release-v1",
-        "policyHash": "05cfe8ca8aff958501e8e6916a3eac108c9d3d04ea38a03d7baccaab4f5a5eb4",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "19bea1e378f83e64781ed4d778145f637217fdd5bf8440e8c7501962c94073c7"
       }
     },
@@ -50040,14 +50181,13 @@
         "candidateRevision": "857af1ef73efd26da0d7e4af365eef26e3ab6a45e57dc6b2ff364257fb245fc5"
       },
       "aiReview": {
-        "status": "rejected_by_guard",
-        "mode": "ai",
-        "model": "qwen-plus",
-        "reason": "eventType 摘录不在原文中",
-        "retryAfter": "2027-01-02T06:45:55.387Z",
-        "checkedAt": "2027-01-01T06:45:55.387Z",
+        "status": "skipped",
+        "code": "non_publishable_source",
+        "reason": "社区或聚合来源仅作线索发现，不直接进入 AI 发布审核",
+        "retryAfter": "2027-01-02T10:34:01.789Z",
+        "checkedAt": "2027-01-01T10:34:01.789Z",
         "ruleVersion": "ai-review-placeholder-v1",
-        "reviewKey": "aliyun:qwen-plus,qwen-flash-2025-07-28,qwen4-35b-a3b:v1",
+        "reviewKey": "aliyun:qwen4-35b-a3b,qwen4-max:v1",
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "857af1ef73efd26da0d7e4af365eef26e3ab6a45e57dc6b2ff364257fb245fc5"
       }
@@ -50057,7 +50197,7 @@
       "canonicalUrl": "https://openai.com/index/opening-an-openai-office-in-canada",
       "title": "Opening an OpenAI Office in Canada",
       "discoveredAt": "2026-12-22T17:43:02.165Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": "openai",
       "status": "archived",
@@ -50078,7 +50218,7 @@
       "canonicalUrl": "https://mistral.ai/news/mistral-discovery",
       "title": "Mistral Discovery: Frontier AI in the hands of scientists",
       "discoveredAt": "2026-12-22T17:43:02.165Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": "mistral",
       "status": "pending",
@@ -50789,7 +50929,7 @@
       "canonicalUrl": "https://openai.com/index/chatgpt-financial-services-updates",
       "title": "The new ChatGPT for Financial Services gets smarter with GPT-6.3 Astra",
       "discoveredAt": "2026-12-22T22:29:58.589Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": "openai",
       "status": "pending",
@@ -50820,7 +50960,7 @@
       "canonicalUrl": "https://openai.com/index/openai-safety-cases-update",
       "title": "An update on OpenAI’s approach to safety cases",
       "discoveredAt": "2026-12-22T22:29:58.589Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": "openai",
       "status": "archived",
@@ -50914,7 +51054,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/mistral-launches-74-99-vibe-max-plan-with-5x-pro-usage",
       "title": "Mistral launches $74.99 Vibe Max plan with 5x Pro usage",
       "discoveredAt": "2026-12-22T22:29:58.589Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": null,
       "status": "pending",
@@ -50945,7 +51085,7 @@
       "canonicalUrl": "https://simonwillison.net/2026/Dec/22/llm-anthropic",
       "title": "llm-anthropic 0.32",
       "discoveredAt": "2026-12-23T02:57:28.316Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-22",
       "vendor": null,
       "status": "archived",
@@ -51574,7 +51714,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/spacexsi-testing-linear-bots-support-for-grok-bot",
       "title": "SpaceXSI testing Linear Bots support for Grok Bot",
       "discoveredAt": "2026-12-23T17:24:38.052Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-23",
       "vendor": null,
       "status": "pending",
@@ -52203,7 +52343,7 @@
       "canonicalUrl": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude",
       "title": "Popular to-do app Things now works with ChatGPT and Claude",
       "discoveredAt": "2026-12-24T16:52:20.740Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-24",
       "vendor": null,
       "status": "pending",
@@ -52369,7 +52509,7 @@
       "canonicalUrl": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents",
       "title": "In defense of OpenAI’s anti-capitalist poet AI agents",
       "discoveredAt": "2026-12-25T01:54:20.489Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-24",
       "vendor": null,
       "status": "archived",
@@ -52390,7 +52530,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/tencent-releases-open-source-hy4-1-flash-ai-model",
       "title": "Tencent releases open-source Hy4.1 flash AI model",
       "discoveredAt": "2026-12-25T01:54:20.489Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-24",
       "vendor": null,
       "status": "archived",
@@ -52414,27 +52554,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.39780",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "818f1b56d4a06f0f66ff4522625d48f3f52766820f82b1c6a5d3448b91bd0cb1"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52445,27 +52575,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.39824",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "90213dd2094a47d1974d7749defa5868fe59264a5ec687c8599f60747dc9b1c1"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52476,27 +52596,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.39856",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "7c94fd0688ab9ed79f687c469044de89b8d0c296fa5c911f8bdcd5dccf3b60dc"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52507,27 +52617,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.39937",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "e8958891949decdcb80fe3964d8d8ba74bd2de81def29155e640063c0a89c8b2"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52538,27 +52638,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40172",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "fc6a3baebe830f84ac11c29bf7ae9fd316766790db132c43f1aca5fc3e74835e"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52569,27 +52659,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40335",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "40346c9ffe11dbe4ce1eaa1aa20bc839ba093c9a9373af711526eb68695d3b67"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52600,27 +52680,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40347",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "06c1c20e50272cec19c8082d701e6c8cff2c7b424379318e2533f1181fe82bbf"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52631,27 +52701,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40372",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "9e905f20418abcfd1fc4f8afa9e8eb4825d7fc968fc3c1cfd03adeaf491fd452"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52662,27 +52722,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40391",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "7482f8602a5cdeacb6ba1a99f54778d745dbc7f944ad19589b6ebee38eb3a41b"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52693,27 +52743,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40435",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "7e01a4091a4a3e5d6f212a0c95973f151dc01b396da1540c6b34a844071baf27"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52724,27 +52764,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40453",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "5c5203907ac06c55f3fbd5b17645150a806844251916c941e4197ddf29dfebf6"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52755,27 +52785,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-ai",
-          "name": "arXiv cs.AI",
           "url": "https://arxiv.org/abs/2612.40477",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.AI"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "c72cd53e0ddc7b2cc56cafdef6188599aa0b23daec02c215d45b35248499b9e3"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52786,27 +52806,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.39947",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "9a178bde3a361f0796a93830b89ff47b812e0b0ed0de396fca8ab5e40faaabcf"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52817,27 +52827,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.39960",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "eb4fb5fce7ca467bdfbfb97c329b67b021339755ca369b15d731a6e918b1f927"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52848,27 +52848,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40022",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "654ef9cf02a1e68f8863287a6003c859b453cbdc9117aa1f30afb4b4923ef6ac"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52879,27 +52869,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40097",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "fa3946052faf5fcce0eb6373d86a571617c02d9eb0f5d0809c3e12d3a1336d57"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52910,27 +52890,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40127",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "9e9b5c242eaef90a71cbd6ce6cac9632637bf012b96cdf432d27f6ff272cdfc1"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52941,27 +52911,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40200",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "d88b6ae7f3e85517bb5b51c1b2ffb12ef42aaeafb45f3acbbcfb8c68a36e34b8"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -52972,27 +52932,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40210",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "de91852586c3b3aa0ae88ce2b071d5f1d64894586535867e30d94cb33adb711f"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53003,27 +52953,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40214",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "92f4998440b4a576b8ed84ab33f5412766856116b8c3f8b254dcec881da64507"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53034,27 +52974,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40318",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "da42628a1a6e8756104610ab4a4aa1f353b6f8328b78b6490717dbde23cecae1"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53065,27 +52995,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40359",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "503fe62f63cca9ca9d493be6b31eee198273db70d16ae185273af9e6fdcbf45c"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53096,27 +53016,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40371",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "acfc5a0ed7ea545682fb0698566d370732f31f46f5d4a7c44ac05eb636da6770"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53127,27 +53037,17 @@
       "lastSeenAt": "2026-12-26T01:49:51.403Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "arxiv-cs-cl",
-          "name": "arXiv cs.CL",
           "url": "https://arxiv.org/abs/2612.40399",
-          "sourceType": "paper",
-          "feedUrl": "https://rss.arxiv.org/rss/cs.CL"
+          "sourceType": "paper"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "aad0d4fd97a7bf0f6e7cb9592d1732709cddbbb26fbca123fe819ec90d11435a"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53158,27 +53058,17 @@
       "lastSeenAt": "2026-12-26T07:51:07.641Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
-      "status": "pending",
+      "status": "archived",
       "sources": [
         {
           "registryId": "media-the-decoder",
-          "name": "The Decoder",
           "url": "https://the-decoder.com/even-top-ai-agents-still-miss-nearly-a-third-of-everyday-tasks-new-google-deepmind-benchmark-finds",
-          "sourceType": "media",
-          "feedUrl": "https://the-decoder.com/feed/"
+          "sourceType": "media"
         }
       ],
-      "suggestedKind": "unknown",
-      "review": null,
-      "autoReview": {
-        "status": "needs_review",
-        "code": "manual_source",
-        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
-        "retryAfter": "2027-01-02T06:45:51.080Z",
-        "checkedAt": "2027-01-01T06:45:51.080Z",
-        "ruleVersion": "official-release-v1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "candidateRevision": "00345237ec16b5a99b5ae0adccc0372927bd39ca2e1e2fe05bc807075589e526"
+      "archive": {
+        "at": "2027-01-01T10:34:16.956Z",
+        "reason": "相关性 0 分，超过 7 天未被处理"
       }
     },
     {
@@ -53248,7 +53138,7 @@
       "canonicalUrl": "https://simonwillison.net/2026/Dec/25/building-datasette-plugins",
       "title": "How I build and release Datasette plugins (Datasette Advent Day 25)",
       "discoveredAt": "2026-12-25T16:38:28.435Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-25",
       "vendor": null,
       "status": "pending",
@@ -53310,7 +53200,7 @@
       "canonicalUrl": "https://simonwillison.net/2026/Dec/26/sholto-douglas",
       "title": "Quoting Sholto Douglas, Anthropic",
       "discoveredAt": "2026-12-26T07:51:07.641Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-26",
       "vendor": null,
       "status": "pending",
@@ -53527,7 +53417,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/anthropic-is-developing-playable-pages-for-claude",
       "title": "Anthropic is developing Playable pages for Claude",
       "discoveredAt": "2026-12-26T14:28:28.763Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-26",
       "vendor": null,
       "status": "pending",
@@ -53589,7 +53479,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/openai-reportedly-tests-new-sol-model-with-selected-partners",
       "title": "OpenAI reportedly tests new Sol model with selected partners",
       "discoveredAt": "2026-12-27T01:58:22.096Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "pending",
@@ -53620,7 +53510,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/google-testers-spot-gemini-4-neon-routing-and-hydrogen-fast",
       "title": "Google prepares new Gemini 4 Neon models and Hydrogen Fast",
       "discoveredAt": "2026-12-27T01:58:22.096Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "pending",
@@ -53651,7 +53541,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/grok-4-8-artificial-analysis-scores-revealed-before-launch",
       "title": "Grok 4.8 Artificial Analysis scores revealed before launch",
       "discoveredAt": "2026-12-27T08:56:15.531Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "deferred",
@@ -53701,7 +53591,7 @@
       "canonicalUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini",
       "title": "Dedicated cryptanalysis safeguards for Gemini",
       "discoveredAt": "2026-12-27T16:18:03.410Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": "google",
       "status": "pending",
@@ -53825,7 +53715,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/google-deepmind-adds-cryptanalysis-safeguards-to-gemini",
       "title": "Google adds cryptanalysis safeguards to Gemini",
       "discoveredAt": "2026-12-27T16:18:03.410Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "pending",
@@ -53856,7 +53746,7 @@
       "canonicalUrl": "https://techcrunch.com/2026/12/27/google-says-its-adding-guardrails-to-prevent-gemini-from-weakening-cryptography",
       "title": "Google says it’s adding guardrails to prevent Gemini from weakening cryptography",
       "discoveredAt": "2026-12-27T20:42:52.996Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "pending",
@@ -53918,7 +53808,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/chatgpt-is-working-on-a-built-in-spotify-music-player",
       "title": "ChatGPT is working on a built-in Spotify music player",
       "discoveredAt": "2026-12-28T00:19:10.634Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-27",
       "vendor": null,
       "status": "pending",
@@ -54073,7 +53963,7 @@
       "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview",
       "title": "Introducing Amazon Bedrock Managed Agents for OpenAI (preview)",
       "discoveredAt": "2026-12-28T17:18:21.210Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -54104,7 +53994,7 @@
       "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/design-for-fast-changing-models-managing-foundation-model-end-of-life-on-amazon-bedrock",
       "title": "Design for fast-changing models: Managing foundation model end-of-life on Amazon Bedrock",
       "discoveredAt": "2026-12-28T17:18:21.210Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -54135,7 +54025,7 @@
       "canonicalUrl": "https://techcrunch.com/2026/12/28/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots",
       "title": "Can a word-guessing game keep AI under control?",
       "discoveredAt": "2026-12-29T01:07:47.954Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -54166,7 +54056,7 @@
       "canonicalUrl": "https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027",
       "title": "When OpenAI ships your roadmap: 5 lessons for AI founders in 2027",
       "discoveredAt": "2026-12-29T01:07:47.954Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -54197,7 +54087,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/spacexsi-testing-built-in-presentation-editor-for-grok-bot",
       "title": "SpaceXSI testing built-in presentation editor for Grok Bot",
       "discoveredAt": "2026-12-29T01:07:47.954Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -54228,7 +54118,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/openai-adds-iphone-and-ipad-app-previews-to-codex-cloud",
       "title": "OpenAI adds iPhone and iPad app previews to Codex Cloud",
       "discoveredAt": "2026-12-29T01:07:47.954Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-28",
       "vendor": null,
       "status": "pending",
@@ -55003,7 +54893,7 @@
       "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1058674/claude-docs-slides-office-suite-ai-slop",
       "title": "Claude’s office suite is a logical step toward workplace slopification",
       "discoveredAt": "2026-12-29T16:48:26.594Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-29",
       "vendor": null,
       "status": "pending",
@@ -55034,7 +54924,7 @@
       "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner",
       "title": "Anthropic removes Claude feature that silently scanned your devices",
       "discoveredAt": "2026-12-29T16:48:26.594Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-29",
       "vendor": null,
       "status": "pending",
@@ -55158,7 +55048,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026",
       "title": "60 of our biggest announcements in 2026",
       "discoveredAt": "2026-12-29T22:27:28.849Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-29",
       "vendor": "google",
       "status": "pending",
@@ -55189,7 +55079,7 @@
       "canonicalUrl": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026",
       "title": "The latest AI news we announced in December 2026",
       "discoveredAt": "2026-12-29T22:27:28.849Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-29",
       "vendor": "google",
       "status": "pending",
@@ -55251,7 +55141,7 @@
       "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/no-human-no-browser-no-problem-governed-model-access-with-amazon-bedrock-agentcore",
       "title": "No human, no browser, no problem: governed model access with Amazon Bedrock AgentCore",
       "discoveredAt": "2026-12-29T22:27:28.849Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-29",
       "vendor": null,
       "status": "pending",
@@ -56026,7 +55916,7 @@
       "canonicalUrl": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
       "title": "Google’s Gemini AI code breach is being investigated by the FBI",
       "discoveredAt": "2026-12-30T18:09:00.157Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-30",
       "vendor": null,
       "status": "pending",
@@ -56057,7 +55947,7 @@
       "canonicalUrl": "https://www.theverge.com/ai-artificial-intelligence/1061417/ai-security-hugging-face-openai-anthropic",
       "title": "The year AI hacked it all",
       "discoveredAt": "2026-12-30T18:09:00.157Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-30",
       "vendor": null,
       "status": "pending",
@@ -56088,7 +55978,7 @@
       "canonicalUrl": "https://www.theverge.com/tech/1063485/google-pixel-ai-removes-camera-coach-feature",
       "title": "Google pulls yet another Pixel AI feature that it hyped at launch",
       "discoveredAt": "2026-12-30T18:09:00.157Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-30",
       "vendor": null,
       "status": "pending",
@@ -56119,7 +56009,7 @@
       "canonicalUrl": "https://the-decoder.com/elon-musks-spacexsi-reportedly-trained-grok-on-claudes-answers",
       "title": "Elon Musk's SpaceXSI reportedly trained Grok on Claude's answers",
       "discoveredAt": "2026-12-30T18:09:00.157Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-30",
       "vendor": null,
       "status": "pending",
@@ -56274,7 +56164,7 @@
       "canonicalUrl": "https://aws.amazon.com/blogs/machine-learning/dropbox-transforms-product-launch-process-with-aws-quick",
       "title": "Dropbox transforms product launch process with AWS Quick",
       "discoveredAt": "2026-12-30T18:09:00.157Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-30",
       "vendor": null,
       "status": "pending",
@@ -56305,7 +56195,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49216",
       "title": "SLMCoach: Context-Adaptive LM-Head Caching with Cross-Turn Reuse for Efficient Small Language Model Inference",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56336,7 +56226,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49257",
       "title": "Akili: Recognition of Prior Exposure Under Bounded Language Model Memory",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56367,7 +56257,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49295",
       "title": "Model-dependent effects of scientific investigation protocols on large language model agents evaluating fungal electrical patterns",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56398,7 +56288,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49305",
       "title": "On the reliability of introspective self-reports in language models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56429,7 +56319,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49335",
       "title": "Assayer: Aggressive Compilation, Conservative Release for Tool-Using LLM Agents on Edge Devices",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56460,7 +56350,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49363",
       "title": "Bridging Theory and Practice through LLM-Driven Knowledge Graph Construction",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56491,7 +56381,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49391",
       "title": "Imitating Human Mouse Movement with Diffusion Models, Action Chunking and Noise Control",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56522,7 +56412,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49431",
       "title": "Quantifying Prompt-Induced Structural Uncertainty in LLM Reasoning with Markov Models: A Case Study in Clinical Depression Detection",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56553,7 +56443,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49496",
       "title": "How Faithful Is Environment Generation? Shared Drift in LLM-Built Benchmarks",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56584,7 +56474,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49633",
       "title": "BPEByte: Reusing BPE Vocabulary Priors for Robust Patching in Hierarchical Byte-Level Language Models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56615,7 +56505,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49778",
       "title": "Cryomni: Cryo-EM Foundation Model Using Self-Supervised Learning",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56646,7 +56536,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49813",
       "title": "Tikhonov Adapters: Backpropagation-Free Adaptation of Large Language Models via Self-Distillation",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56677,7 +56567,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49266",
       "title": "CIMA: Toolkit for Circuit Investigation and Model Analysis",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56708,7 +56598,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49349",
       "title": "How Questions Shape the Formation and Use of Inferences in Large Language Models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56739,7 +56629,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49352",
       "title": "Derail, Then Repair: How a Chat Template Inflates Reported RL Gains in Math Language Models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56770,7 +56660,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49387",
       "title": "Reducing Answer Changes Caused by Irrelevant Patient Demographics in Clinical Language Models with MedParity",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56801,7 +56691,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49388",
       "title": "How Language Models Reconcile Grammatical Diversity with Shared Human Meaning",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56832,7 +56722,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49495",
       "title": "Verified and Learned State Writing for Few-Step Flow-Map Language Models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56863,7 +56753,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49539",
       "title": "GeneScholar: an LLM-driven gene summarization tool for biomedical research",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56894,7 +56784,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49560",
       "title": "Predicting Japanese Reading Behavior with 105 N-gram Models and Four Neural Language Models: Training Data, Perplexity, and Reading Stage",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56925,7 +56815,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49645",
       "title": "Values Drift, Stories Converge: Value Reconstruction and Convergence in Recursive LLM Story Adaptation",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56956,7 +56846,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49664",
       "title": "Models Need Degrees: Teaching a Small Medical Language Model a Job's Skills Before the Job",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -56987,7 +56877,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49682",
       "title": "Matched-Yield Comparisons of Small Language Models and Copy Scripts for Checkable Telemetry Anomaly Explanations",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -57018,7 +56908,7 @@
       "canonicalUrl": "https://arxiv.org/abs/2612.49832",
       "title": "Evaluation of Cooking Utensil Reasoning in Large Language Models",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -57049,7 +56939,7 @@
       "canonicalUrl": "https://the-decoder.com/claude-made-a-biology-problem-more-complicated-than-it-needed-to-be-critics-say",
       "title": "Claude made a biology problem more complicated than it needed to be, critics say",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-31",
       "vendor": null,
       "status": "pending",
@@ -57080,7 +56970,7 @@
       "canonicalUrl": "https://the-decoder.com/anthropic-fends-off-hackers-as-ceo-dario-amodei-pledges-to-make-security-its-top-priority",
       "title": "Anthropic fends off hackers as CEO Dario Amodei pledges to make security its \"top priority\"",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-31",
       "vendor": null,
       "status": "pending",
@@ -57111,7 +57001,7 @@
       "canonicalUrl": "https://www.testingcatalog.com/spacexsi-launches-grok-5-in-closed-beta-and-ultra-users",
       "title": "SpaceXSI launches Grok 5 in closed beta and Ultra users",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-31",
       "vendor": null,
       "status": "rejected",
@@ -57160,7 +57050,7 @@
       "canonicalUrl": "https://simonwillison.net/2026/Dec/31/grok-5-river-1",
       "title": "Grok 5 and River-1-Base",
       "discoveredAt": "2027-01-01T06:41:07.964Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2026-12-31",
       "vendor": null,
       "status": "pending",
@@ -57191,7 +57081,7 @@
       "canonicalUrl": "https://the-decoder.com/anthropic-discloses-a-second-claude-data-leak-involving-fraud-detection-vendor-sift",
       "title": "Anthropic discloses a second Claude data leak involving fraud detection vendor Sift",
       "discoveredAt": "2027-01-01T08:56:16.431Z",
-      "lastSeenAt": "2027-01-01T08:56:16.431Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
       "publishedAt": "2027-01-01",
       "vendor": null,
       "status": "pending",
@@ -57216,555 +57106,261 @@
         "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
         "candidateRevision": "3f6d8cf106d0b0297b1150596efd442b97e8c70af9861c2dbcd577c978f78b36"
       }
+    },
+    {
+      "id": "candidate-f496946944a8f02a0dc9",
+      "canonicalUrl": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs",
+      "title": "OpenAI's desktop app kept sending local code to its servers despite privacy opt-outs",
+      "discoveredAt": "2027-01-01T10:31:00.005Z",
+      "lastSeenAt": "2027-01-01T10:31:00.005Z",
+      "publishedAt": "2027-01-01",
+      "vendor": null,
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "media-the-decoder",
+          "name": "The Decoder",
+          "url": "https://the-decoder.com/openais-desktop-app-kept-sending-local-code-to-its-servers-despite-privacy-opt-outs",
+          "sourceType": "media",
+          "feedUrl": "https://the-decoder.com/feed/"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "autoReview": {
+        "status": "needs_review",
+        "code": "manual_source",
+        "reason": "非可自动核验的所属厂商官网来源，待 AI 审核",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "aa73fca171dea54bf541ad13d5f3308385a8e159c0039b86bd1df9ca936301e0"
+      }
+    },
+    {
+      "id": "candidate-93e9efba216a968a8339",
+      "canonicalUrl": "https://api-docs.deepseek.com/news/news260910",
+      "title": "https://api-docs.deepseek.com/news/news260910/",
+      "discoveredAt": "2027-01-01T10:31:42.849Z",
+      "lastSeenAt": "2027-01-01T10:31:42.849Z",
+      "publishedAt": null,
+      "vendor": "deepseek",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "deepseek-api-docs-news",
+          "url": "https://api-docs.deepseek.com/news/news260910",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:31:42.849Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "unconfirmed_release",
+        "reason": "正文没有直接确认该模型已开放的明确语句",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "c010d2bfd6184203ac32ad35fd83920fe53dbcf0f2fd0b12b11dc7f0a20a1849"
+      }
+    },
+    {
+      "id": "candidate-f6243db8f5221e9ff7d0",
+      "canonicalUrl": "https://api-docs.deepseek.com/news/news261214",
+      "title": "https://api-docs.deepseek.com/news/news261214/",
+      "discoveredAt": "2027-01-01T10:31:42.849Z",
+      "lastSeenAt": "2027-01-01T10:31:42.849Z",
+      "publishedAt": null,
+      "vendor": "deepseek",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "deepseek-api-docs-news",
+          "url": "https://api-docs.deepseek.com/news/news261214",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:31:42.849Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "ambiguous_model",
+        "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "4f6577160fed2f7a5b5dbc52b495217c5a09fde09c4cc4bb23571e3b9e63deb4"
+      }
+    },
+    {
+      "id": "candidate-c0948e70c4f5d841804e",
+      "canonicalUrl": "https://api-docs.deepseek.com/news/news260424",
+      "title": "https://api-docs.deepseek.com/news/news260424/",
+      "discoveredAt": "2027-01-01T10:31:42.849Z",
+      "lastSeenAt": "2027-01-01T10:31:42.849Z",
+      "publishedAt": null,
+      "vendor": "deepseek",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "deepseek-api-docs-news",
+          "url": "https://api-docs.deepseek.com/news/news260424",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:31:42.849Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "unconfirmed_release",
+        "reason": "正文没有直接确认该模型已开放的明确语句",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "763f7b127b1b1246036f5f6d6877554273b1a73093aad976bf79d5d2deae59bb"
+      }
+    },
+    {
+      "id": "candidate-fe54be560bf95e2c3b31",
+      "canonicalUrl": "https://api-docs.deepseek.com/news/news260813",
+      "title": "https://api-docs.deepseek.com/news/news260813/",
+      "discoveredAt": "2027-01-01T10:31:42.849Z",
+      "lastSeenAt": "2027-01-01T10:31:42.849Z",
+      "publishedAt": null,
+      "vendor": "deepseek",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "deepseek-api-docs-news",
+          "url": "https://api-docs.deepseek.com/news/news260813",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:31:42.849Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "ambiguous_model",
+        "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "926b39116c7ba6e6c2a08c4449547c9d5d39297b17f78c5295de21a0e65eae65"
+      }
+    },
+    {
+      "id": "candidate-8d6665ab69ee0937415c",
+      "canonicalUrl": "https://api-docs.deepseek.com/news/news261017",
+      "title": "https://api-docs.deepseek.com/news/news261017/",
+      "discoveredAt": "2027-01-01T10:31:42.849Z",
+      "lastSeenAt": "2027-01-01T10:31:42.849Z",
+      "publishedAt": null,
+      "vendor": "deepseek",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "deepseek-api-docs-news",
+          "url": "https://api-docs.deepseek.com/news/news261017",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:31:42.849Z"
+      }
+    },
+    {
+      "id": "candidate-54d412c8975d9cc405e9",
+      "canonicalUrl": "https://www.anthropic.com/news/models",
+      "title": "https://www.anthropic.com/news/models",
+      "discoveredAt": "2027-01-01T10:32:26.239Z",
+      "lastSeenAt": "2027-01-01T10:32:26.239Z",
+      "publishedAt": null,
+      "vendor": "anthropic",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "anthropic-news",
+          "url": "https://www.anthropic.com/news/models",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:32:26.239Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "ambiguous_model",
+        "reason": "官网标题未明确唯一、完整且带版本的本厂商通用模型",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "788c180f4f2729f8943336b3d9855aad1a965b95e448d705cd93a9dec1c4ba67"
+      }
+    },
+    {
+      "id": "candidate-fdd9745edc3aad4e2c44",
+      "canonicalUrl": "https://www.anthropic.com/news/redeploying-fable-5",
+      "title": "https://www.anthropic.com/news/redeploying-fable-5",
+      "discoveredAt": "2027-01-01T10:32:26.239Z",
+      "lastSeenAt": "2027-01-01T10:32:26.239Z",
+      "publishedAt": null,
+      "vendor": "anthropic",
+      "status": "pending",
+      "sources": [
+        {
+          "registryId": "anthropic-news",
+          "url": "https://www.anthropic.com/news/redeploying-fable-5",
+          "sourceType": "official"
+        }
+      ],
+      "suggestedKind": "unknown",
+      "review": null,
+      "discovery": {
+        "method": "aliyun-web-search",
+        "at": "2027-01-01T10:32:26.239Z"
+      },
+      "autoReview": {
+        "status": "needs_review",
+        "code": "unconfirmed_release",
+        "reason": "正文没有直接确认该模型已开放的明确语句",
+        "retryAfter": "2027-01-02T10:33:57.090Z",
+        "checkedAt": "2027-01-01T10:33:57.090Z",
+        "ruleVersion": "official-release-v1",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "candidateRevision": "f1e71665729dc133d3255c06331f7be82f793635c2f80eb8d9ce36fdecc12462"
+      }
     }
   ],
   "runs": [
-    {
-      "startedAt": "2026-11-28T12:27:11.602Z",
-      "added": 2,
-      "merged": 170,
-      "skippedExisting": 7,
-      "filtered": 1587,
-      "failed": 5,
-      "empty": 5,
-      "sources": [
-        {
-          "id": "openai-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 1428,
-          "filtered": 662,
-          "collected": 12
-        },
-        {
-          "id": "anthropic-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 27,
-          "filtered": 16,
-          "collected": 11
-        },
-        {
-          "id": "google-keyword-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 6,
-          "collected": 12
-        },
-        {
-          "id": "google-deepmind",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 48,
-          "collected": 12
-        },
-        {
-          "id": "mistral-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 94,
-          "filtered": 38,
-          "collected": 12
-        },
-        {
-          "id": "meta-ai-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 6,
-          "collected": 4
-        },
-        {
-          "id": "xai-news",
-          "status": "skipped",
-          "reason": "not_collectable",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "deepseek-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 8,
-          "filtered": 0,
-          "collected": 8
-        },
-        {
-          "id": "deepseek-api-docs-news",
-          "status": "failed",
-          "httpStatus": 404,
-          "error": "HTTP 404",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "qwen-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 5,
-          "filtered": 1,
-          "collected": 4
-        },
-        {
-          "id": "kimi-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 17,
-          "filtered": 6,
-          "collected": 11
-        },
-        {
-          "id": "glm-release-notes",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "single_page_changelog",
-          "embeddedEntries": 8,
-          "note": "日期仅为同页章节；没有独立文章 URL，需另行设计条目级版本跟踪。",
-          "collected": 0
-        },
-        {
-          "id": "minimax-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 18,
-          "filtered": 1,
-          "collected": 12
-        },
-        {
-          "id": "huggingface-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 919,
-          "filtered": 561,
-          "collected": 12
-        },
-        {
-          "id": "arxiv-cs-ai",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "arxiv-cs-cl",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "github-blog-ai-ml",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "unsafe_dns: non-public DNS address",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "media-verge-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 9,
-          "collected": 1
-        },
-        {
-          "id": "media-techcrunch-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 16,
-          "collected": 4
-        },
-        {
-          "id": "media-ars-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 17,
-          "collected": 3
-        },
-        {
-          "id": "media-mit-tr-ai",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "unsafe_dns: non-public DNS address",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "media-the-decoder",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 3,
-          "collected": 7
-        },
-        {
-          "id": "community-testingcatalog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 31,
-          "collected": 12
-        },
-        {
-          "id": "commentary-simonw",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 30,
-          "filtered": 22,
-          "collected": 8
-        },
-        {
-          "id": "commentary-import-ai",
-          "status": "failed",
-          "httpStatus": 403,
-          "error": "HTTP 403",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "commentary-latent-space",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "source_redirect_rejected: outside registered origin",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "research-bair",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "google-research",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 81,
-          "collected": 12
-        },
-        {
-          "id": "ms-research",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 10,
-          "reason": "no_relevant_candidates",
-          "collected": 0
-        },
-        {
-          "id": "nvidia-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 18,
-          "filtered": 17,
-          "collected": 1
-        },
-        {
-          "id": "aws-ml-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 11,
-          "collected": 9
-        },
-        {
-          "id": "anthropic-community-mirror",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 88,
-          "filtered": 25,
-          "collected": 12
-        }
-      ]
-    },
-    {
-      "startedAt": "2026-11-28T20:36:58.698Z",
-      "added": 4,
-      "merged": 175,
-      "skippedExisting": 7,
-      "filtered": 1600,
-      "failed": 4,
-      "empty": 5,
-      "sources": [
-        {
-          "id": "openai-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 1428,
-          "filtered": 662,
-          "collected": 12
-        },
-        {
-          "id": "anthropic-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 27,
-          "filtered": 16,
-          "collected": 11
-        },
-        {
-          "id": "google-keyword-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 6,
-          "collected": 12
-        },
-        {
-          "id": "google-deepmind",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 48,
-          "collected": 12
-        },
-        {
-          "id": "mistral-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 94,
-          "filtered": 38,
-          "collected": 12
-        },
-        {
-          "id": "meta-ai-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 6,
-          "collected": 4
-        },
-        {
-          "id": "xai-news",
-          "status": "skipped",
-          "reason": "not_collectable",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "deepseek-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 8,
-          "filtered": 0,
-          "collected": 8
-        },
-        {
-          "id": "deepseek-api-docs-news",
-          "status": "failed",
-          "httpStatus": 404,
-          "error": "HTTP 404",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "qwen-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 5,
-          "filtered": 1,
-          "collected": 4
-        },
-        {
-          "id": "kimi-news",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 17,
-          "filtered": 6,
-          "collected": 11
-        },
-        {
-          "id": "glm-release-notes",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "single_page_changelog",
-          "embeddedEntries": 8,
-          "note": "日期仅为同页章节；没有独立文章 URL，需另行设计条目级版本跟踪。",
-          "collected": 0
-        },
-        {
-          "id": "minimax-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 18,
-          "filtered": 1,
-          "collected": 12
-        },
-        {
-          "id": "huggingface-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 919,
-          "filtered": 561,
-          "collected": 12
-        },
-        {
-          "id": "arxiv-cs-ai",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "arxiv-cs-cl",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "github-blog-ai-ml",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "unsafe_dns: non-public DNS address",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "media-verge-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 9,
-          "collected": 1
-        },
-        {
-          "id": "media-techcrunch-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 14,
-          "collected": 6
-        },
-        {
-          "id": "media-ars-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 17,
-          "collected": 3
-        },
-        {
-          "id": "media-mit-tr-ai",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "unsafe_dns: non-public DNS address",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "media-the-decoder",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 4,
-          "collected": 6
-        },
-        {
-          "id": "community-testingcatalog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 31,
-          "collected": 12
-        },
-        {
-          "id": "commentary-simonw",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 30,
-          "filtered": 21,
-          "collected": 9
-        },
-        {
-          "id": "commentary-import-ai",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 15,
-          "collected": 5
-        },
-        {
-          "id": "commentary-latent-space",
-          "status": "failed",
-          "httpStatus": null,
-          "error": "source_redirect_rejected: outside registered origin",
-          "filtered": 0,
-          "collected": 0
-        },
-        {
-          "id": "research-bair",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 0,
-          "filtered": 0,
-          "reason": "no_article_entries",
-          "collected": 0
-        },
-        {
-          "id": "google-research",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 100,
-          "filtered": 81,
-          "collected": 12
-        },
-        {
-          "id": "ms-research",
-          "status": "empty",
-          "httpStatus": 200,
-          "discovered": 10,
-          "filtered": 10,
-          "reason": "no_relevant_candidates",
-          "collected": 0
-        },
-        {
-          "id": "nvidia-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 18,
-          "filtered": 17,
-          "collected": 1
-        },
-        {
-          "id": "aws-ml-blog",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 20,
-          "filtered": 11,
-          "collected": 9
-        },
-        {
-          "id": "anthropic-community-mirror",
-          "status": "ok",
-          "httpStatus": 200,
-          "discovered": 88,
-          "filtered": 25,
-          "collected": 12
-        }
-      ]
-    },
     {
       "startedAt": "2026-11-29T01:41:35.762Z",
       "added": 1,
@@ -84243,6 +83839,314 @@
           "reason": "not_collectable",
           "filtered": 0,
           "collected": 0
+        }
+      ]
+    },
+    {
+      "startedAt": "2027-01-01T10:31:00.005Z",
+      "added": 1,
+      "merged": 193,
+      "skippedExisting": 7,
+      "filtered": 1462,
+      "failed": 5,
+      "empty": 1,
+      "sources": [
+        {
+          "id": "openai-news",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 1490,
+          "filtered": 701,
+          "collected": 12
+        },
+        {
+          "id": "anthropic-news",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 28,
+          "filtered": 17,
+          "collected": 11
+        },
+        {
+          "id": "google-keyword-ai",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 20,
+          "filtered": 12,
+          "collected": 8
+        },
+        {
+          "id": "google-deepmind",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 100,
+          "filtered": 46,
+          "collected": 12
+        },
+        {
+          "id": "mistral-news",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 101,
+          "filtered": 40,
+          "collected": 12
+        },
+        {
+          "id": "meta-ai-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 10,
+          "filtered": 6,
+          "collected": 4
+        },
+        {
+          "id": "xai-news",
+          "status": "skipped",
+          "reason": "not_collectable",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "deepseek-news",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 8,
+          "filtered": 0,
+          "collected": 8
+        },
+        {
+          "id": "deepseek-api-docs-news",
+          "status": "failed",
+          "httpStatus": 404,
+          "error": "HTTP 404",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "qwen-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 5,
+          "filtered": 1,
+          "collected": 4
+        },
+        {
+          "id": "kimi-news",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 11,
+          "filtered": 3,
+          "collected": 8
+        },
+        {
+          "id": "glm-release-notes",
+          "status": "empty",
+          "httpStatus": 200,
+          "discovered": 0,
+          "filtered": 0,
+          "reason": "single_page_changelog",
+          "embeddedEntries": 8,
+          "note": "日期仅为同页章节；没有独立文章 URL，需另行设计条目级版本跟踪。",
+          "collected": 0
+        },
+        {
+          "id": "minimax-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 24,
+          "filtered": 1,
+          "collected": 12
+        },
+        {
+          "id": "huggingface-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 100,
+          "filtered": 56,
+          "collected": 12
+        },
+        {
+          "id": "arxiv-cs-ai",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 334,
+          "filtered": 212,
+          "collected": 12
+        },
+        {
+          "id": "arxiv-cs-cl",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 210,
+          "filtered": 129,
+          "collected": 12
+        },
+        {
+          "id": "github-blog-ai-ml",
+          "status": "failed",
+          "httpStatus": null,
+          "error": "source_redirect_rejected: outside registered origin",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "media-verge-ai",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 10,
+          "filtered": 5,
+          "collected": 5
+        },
+        {
+          "id": "media-techcrunch-ai",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 20,
+          "filtered": 15,
+          "collected": 5
+        },
+        {
+          "id": "media-ars-ai",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 20,
+          "filtered": 12,
+          "collected": 8
+        },
+        {
+          "id": "media-mit-tr-ai",
+          "status": "failed",
+          "httpStatus": null,
+          "error": "unsafe_dns: non-public DNS address",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "media-the-decoder",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 10,
+          "filtered": 5,
+          "collected": 5
+        },
+        {
+          "id": "community-testingcatalog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 100,
+          "filtered": 19,
+          "collected": 12
+        },
+        {
+          "id": "commentary-simonw",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 30,
+          "filtered": 25,
+          "collected": 5
+        },
+        {
+          "id": "commentary-import-ai",
+          "status": "failed",
+          "httpStatus": 403,
+          "error": "HTTP 403",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "commentary-latent-space",
+          "status": "failed",
+          "httpStatus": null,
+          "error": "source_redirect_rejected: outside registered origin",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "research-bair",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 10,
+          "filtered": 9,
+          "collected": 1
+        },
+        {
+          "id": "google-research",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 100,
+          "filtered": 80,
+          "collected": 12
+        },
+        {
+          "id": "ms-research",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 10,
+          "filtered": 8,
+          "collected": 2
+        },
+        {
+          "id": "nvidia-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 18,
+          "filtered": 15,
+          "collected": 3
+        },
+        {
+          "id": "aws-ml-blog",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 20,
+          "filtered": 16,
+          "collected": 4
+        },
+        {
+          "id": "anthropic-community-mirror",
+          "status": "ok",
+          "httpStatus": 200,
+          "discovered": 75,
+          "filtered": 29,
+          "collected": 12
+        },
+        {
+          "id": "qwen-current-blog",
+          "status": "skipped",
+          "reason": "not_collectable",
+          "filtered": 0,
+          "collected": 0
+        },
+        {
+          "id": "alibaba-press-qwen",
+          "status": "skipped",
+          "reason": "not_collectable",
+          "filtered": 0,
+          "collected": 0
+        }
+      ]
+    },
+    {
+      "method": "aliyun-web-search",
+      "startedAt": "2027-01-01T10:33:56.292Z",
+      "reports": [
+        {
+          "query": "DeepSeek V4.1 Pro 最新官方发布公告 发布日期 截至 2027-01-01",
+          "status": "ok",
+          "added": 5,
+          "duplicate": 2,
+          "unregistered": 41
+        },
+        {
+          "query": "Claude Fable 5.5 最新官方发布公告 发布日期 截至 2027-01-01",
+          "status": "ok",
+          "added": 2,
+          "duplicate": 1,
+          "unregistered": 89
+        },
+        {
+          "query": "截至 2027-01-01 最近七天大语言模型新发布 官方公告 OpenAI Anthropic Google Qwen DeepSeek Kimi GLM",
+          "status": "failed",
+          "reason": "阿里云请求失败或超时，请检查网络与接入地址"
         }
       ]
     }
