@@ -83,33 +83,6 @@
   ],
   "events": [
     {
-      "id": "dsv41-flash-1214",
-      "vendor": "deepseek",
-      "name": "DeepSeek-V4.1-Flash-1214",
-      "date": "2026-12-14",
-      "kind": "正式发布 / API 上线",
-      "summary": "DeepSeek V4.1 Flash 更新至 1214 版本，强化长程 Agent 执行与并行工具调用，Web、App 与 API 同步上线。",
-      "url": "https://api-docs.deepseek.com/updates/",
-      "sourceType": "official",
-      "tags": [
-        "API",
-        "智能体"
-      ],
-      "milestone": false,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2027-01-01",
-        "verifiedAt": "2027-01-01",
-        "supports": "DeepSeek 官方更新日志（2026-12-14）确认 DeepSeek-V4.1-Flash-1214 已在 Web、App 与 API 上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "直接 HTTPS 读取 DeepSeek 官方更新日志"
-      }
-    },
-    {
       "id": "grok5-beta",
       "vendor": "xai",
       "name": "Grok 5 Beta",
@@ -134,6 +107,29 @@
           "eventType": true
         },
         "method": "直接 HTTPS 读取 x.ai 跳转后的官网公告正文"
+      }
+    },
+    {
+      "id": "ai-5b36b26c87b43126aac6",
+      "vendor": "kimi",
+      "name": "Kimi K3.2 Flash",
+      "date": "2026-12-22",
+      "kind": "正式发布",
+      "summary": "月之暗面发布轻量高速模型 Kimi K3.2 Flash，支持 1M 上下文及图像、视频输入，已上线 Kimi.com、Kimi Work、Kimi Code 和移动客户端；API 与权重将在数周内开放。",
+      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "Kimi 官方博客（datePublished: 2026-12-22）确认 Kimi K3.2 Flash 已在产品端全面开放；API 与开放权重为后续计划。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 Kimi 官方公告正文"
       }
     },
     {
@@ -192,6 +188,33 @@
       }
     },
     {
+      "id": "dsv41-flash-1214",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "date": "2026-12-14",
+      "kind": "正式发布 / API 上线",
+      "summary": "DeepSeek V4.1 Flash 更新至 1214 版本，强化长程 Agent 执行与并行工具调用，Web、App 与 API 同步上线。",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "sourceType": "official",
+      "tags": [
+        "API",
+        "智能体"
+      ],
+      "milestone": false,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "DeepSeek 官方更新日志（2026-12-14）确认 DeepSeek-V4.1-Flash-1214 已在 Web、App 与 API 上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 DeepSeek 官方更新日志"
+      }
+    },
+    {
       "id": "gpt63-astra",
       "vendor": "openai",
       "name": "GPT-6.3 Astra",
@@ -217,6 +240,47 @@
           "eventType": true
         },
         "method": "直接 HTTPS 读取 OpenAI 官方公告正文与 RSS"
+      }
+    },
+    {
+      "id": "ai-42b5631818791ceaaad9",
+      "vendor": "google",
+      "name": "Gemini 4 Neon",
+      "date": "2026-11-18",
+      "kind": "API 上线",
+      "summary": "Google DeepMind 发布 Gemini 4 Neon，定位为兼具前沿智能与高效执行的模型，面向复杂软件工程、知识工作与科学场景。具备 100 万 token 上下文窗口，支持四级思考深度（含 xhigh），在 Artificial Analysis Intelligence Index 得分 61、Vals Index 排名 #2、Agent Arena Index 得分 1336。定价 $3/$15 每百万输入/输出 token。已在 Gemini API、AI Studio、Gemini for business、Gemini app 及 Antigravity 等平台同步上线。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "标题行明确标注发布日期 Nov 18, 2026；正文首段介绍模型名称与定位；'rolling out today' 段落确认多平台同步开放，表明已正式上线可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-fd9bebbff7e692862dad",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "0b8b9a600a80797c4907be42cf39521efe7db143ea6644f12c20871a671b8595",
+        "contentHash": "23c962d75d3201419e9fdeaa5ec13126b27c2de21d3b95f87df04343761fb4b6",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're introducing Gemini 4 Neon — bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+          "eventType": "Gemini 4 Neon is rolling out today in the Gemini API in Google AI Studio , Gemini for business (via API and model dropdown), for paid Google AI Pro and Ultra subscribers in Google Antigravity , and for Pro and Ultra subscribers in the Gemini app .",
+          "eventDate": "Nov 18, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "55e8d2f1ae51a2f2bde91c008291bb943d7cca24170e6d354bc5a84fa1a00893"
       }
     },
     {
@@ -247,1015 +311,92 @@
       }
     },
     {
-      "id": "chatgpt",
-      "vendor": "openai",
-      "name": "ChatGPT",
-      "date": "2022-11-30",
-      "kind": "研究预览",
-      "summary": "面向公众开放对话式 AI 研究预览，让自然语言交互进入日常工作。",
-      "url": "https://openai.com/index/chatgpt/",
-      "sourceType": "official",
-      "tags": [
-        "对话",
-        "公众预览"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "OpenAI 原文日期为 2022-11-30，介绍 ChatGPT，并说明免费研究预览；支持研究预览上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gpt4",
-      "vendor": "openai",
-      "name": "GPT-4",
-      "date": "2023-03-14",
-      "kind": "首次发布",
-      "summary": "推进复杂推理和多模态理解；能力公布与各输入方式开放并非同一事件。",
-      "url": "https://openai.com/index/gpt-4/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "多模态"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "OpenAI 原文日期为 2023-03-14，标题为 GPT-4，页面明确这是 2023 年介绍 GPT-4 的文章，并列出 ChatGPT Plus 和 API 入口；支持首次发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gpt4o",
-      "vendor": "openai",
-      "name": "GPT-4o",
-      "date": "2024-05-13",
-      "kind": "首次发布",
-      "summary": "将文本、视觉与音频能力纳入同一模型，探索更自然的人机交互。",
-      "url": "https://openai.com/index/hello-gpt-4o/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "语音"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "OpenAI 原文日期为 2024-05-13，明确宣布 GPT-4o；支持首次发布，不把各模态后续分批开放统一算作当日上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "o1",
-      "vendor": "openai",
-      "name": "o1-preview",
-      "date": "2024-09-12",
-      "kind": "公开预览",
-      "summary": "引入在作答前花更多时间思考的推理系列。",
-      "url": "https://openai.com/index/introducing-openai-o1-preview/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "思考"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "OpenAI 原文日期为 2024-09-12，明确 o1-preview 作为预览在 ChatGPT 与 API 发布；支持公开预览事件。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "sol61",
-      "vendor": "openai",
-      "name": "GPT-6.1 Sol",
-      "date": "2026-09-29",
-      "kind": "API / 产品上线",
-      "summary": "面向编程、计算机操作和专业工作升级 Sol 系列。",
-      "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "计算机操作"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "模型原文明确 GPT-6.1 Sol 当日在 ChatGPT、Work、Codex 和 API 可用；模型页未清晰呈现独立发布日期。另实读官方 DevDay 2026 Recap，正文日期为 2026-09-29，并在 GPT-6.1 Sol 章节宣布模型及 API/付费计划可用。两篇一手正文共同支持名称、日期与上线事件。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "extraSources": [
-        {
-          "title": "OpenAI DevDay 2026 回顾 · 日期补证",
-          "url": "https://openai.com/index/devday-2026-recap/",
-          "note": "9 月 29 日官方回顾宣布 GPT-6.1 Sol，并说明 API 与付费计划可用。",
-          "sourceType": "official"
-        }
-      ],
-      "milestone": true
-    },
-    {
-      "id": "claude3",
-      "vendor": "anthropic",
-      "name": "Claude 3",
-      "date": "2024-03-04",
-      "kind": "系列首宣",
-      "summary": "宣布 Opus、Sonnet、Haiku 系列。当天上线 Opus 与 Sonnet，Haiku 随后开放。",
-      "url": "https://www.anthropic.com/news/claude-3-family",
-      "sourceType": "official",
-      "tags": [
-        "模型家族",
-        "视觉理解"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Anthropic 原文日期为 2024-03-04，宣布 Claude 3 系列；支持系列首宣。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "claude4",
-      "vendor": "anthropic",
-      "name": "Claude 4",
-      "date": "2025-05-22",
-      "kind": "API / 产品上线",
-      "summary": "Opus 4 与 Sonnet 4 加强编码、推理及工具使用能力。",
-      "url": "https://www.anthropic.com/news/claude-4",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "工具使用"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Anthropic 原文日期为 2025-05-22，介绍 Claude Opus 4 与 Claude Sonnet 4，并列明产品/API 可用范围；支持 API 与产品上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "opus55",
-      "vendor": "anthropic",
-      "name": "Claude Opus 5.5",
-      "date": "2026-09-22",
-      "kind": "API / 产品上线",
-      "summary": "提升复杂专业任务表现，并降低运行成本。",
-      "url": "https://www.anthropic.com/claude-opus-5-5",
-      "sourceType": "official",
-      "tags": [
-        "专业工作",
-        "推理"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Anthropic 原文日期为 2026-09-22，介绍 Claude Opus 5.5；Availability 段说明所有平台可用并给出 claude-opus-5-5 API 模型名；支持名称、日期和 API/产品上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方正文交叉复核"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gemini15",
-      "vendor": "google",
-      "name": "Gemini 1.5 Pro",
-      "date": "2024-02-15",
-      "kind": "有限预览",
-      "summary": "以长上下文与多模态理解为主要进展。",
-      "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
-      "sourceType": "official",
-      "tags": [
-        "长上下文",
-        "多模态"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Google 原文日期为 2024-02-15，介绍 Gemini 1.5 Pro，说明开发者可登记有限测试；支持有限预览事件。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gemini25",
-      "vendor": "google",
-      "name": "Gemini 2.5 Pro",
-      "date": "2025-03-25",
-      "kind": "实验版上线",
-      "summary": "2.5 Pro Experimental 在作答前进行推理，扩展复杂问题解决能力。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "实验版"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Google 原文日期为 2025-03-25，称首个 Gemini 2.5 模型为实验版本，并列出 AI Studio 与 Gemini Advanced 试用；支持实验版上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gemini4-announce",
-      "vendor": "google",
-      "name": "Gemini 4 Argon",
-      "date": "2026-09-30",
-      "kind": "首次宣布 / 限量开放",
-      "summary": "首先向部分合作伙伴开放；本条与 10 月 13 日广泛开放独立记录。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "限量开放"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Google 9 月 30 日官方原文宣布 Gemini 4 Argon，先向 Fairwind 项目的可信网络防御伙伴开放，支持首次宣布 / 限量开放。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方正文交叉复核",
-        "note": "本轮已将误引的 10 月 13 日广泛开放文章更正为 9 月 30 日首宣原文。"
-      },
-      "milestone": true
-    },
-    {
-      "id": "gemini4",
-      "vendor": "google",
-      "name": "Gemini 4 Argon",
-      "date": "2026-10-13",
-      "kind": "广泛开放 / API 上线",
-      "summary": "向开发者、企业及符合条件的订阅用户开放。首次宣布日期与广泛开放日期分开收录。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "API"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Google 原文日期为 2026-10-13，正文称 Gemini 4 Argon 当日向开发者和企业 API 广泛开放，并介绍符合条件的订阅者访问；支持广泛开放/API 上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方正文交叉复核"
-      }
-    },
-    {
-      "id": "dsv3",
-      "vendor": "deepseek",
-      "name": "DeepSeek-V3",
-      "date": "2024-12-26",
-      "kind": "API / 权重发布",
-      "summary": "扩展混合专家模型的通用能力与运行效率。",
-      "url": "https://api-docs.deepseek.com/news/news1226/",
-      "sourceType": "official",
-      "tags": [
-        "MoE",
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "DeepSeek 官方新闻页明确 DeepSeek-V3 2024/12/26 发布条目，正文提供模型权重/论文链接与 API 使用信息；支持 API 与权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "dsr1",
-      "vendor": "deepseek",
-      "name": "DeepSeek-R1",
-      "date": "2025-01-20",
-      "kind": "API / 权重发布",
-      "summary": "将强化学习驱动的推理能力带入开放模型生态。",
-      "url": "https://api-docs.deepseek.com/news/news250120/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "DeepSeek 官方新闻页明确 DeepSeek-R1 2025/01/20 发布条目，正文提供开源模型及 deepseek-reasoner API 信息；支持 API 与权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "dsv41",
-      "vendor": "deepseek",
-      "name": "DeepSeek-V4.1-Flash",
-      "date": "2026-09-10",
-      "kind": "API 上线",
-      "summary": "新架构加入原生视觉理解，并优化推理效率。",
-      "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
-      "sourceType": "official",
-      "tags": [
-        "视觉理解",
-        "推理"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "DeepSeek 官方原文日期为 2026-09-10，明确 DeepSeek-V4.1-Flash 已在 DeepSeek API 上线并具备原生多模态支持；支持名称、日期与 API 上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方正文交叉复核"
-      }
-    },
-    {
-      "id": "qwen25",
+      "id": "qwen4-max-release",
       "vendor": "qwen",
-      "name": "Qwen2.5",
-      "date": "2024-09-19",
-      "kind": "权重发布",
-      "summary": "覆盖多种规模的通用、代码及数学模型。",
-      "url": "https://qwenlm.github.io/blog/qwen2.5/",
-      "sourceType": "official",
-      "tags": [
-        "多语言",
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Qwen 官方博客日期为 2024-09-19，介绍 Qwen2.5 系列并提供开放模型权重信息；支持权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "qwen3",
-      "vendor": "qwen",
-      "name": "Qwen3",
-      "date": "2025-04-29",
-      "kind": "权重发布",
-      "summary": "统一思考与非思考模式，覆盖稠密及混合专家模型。",
-      "url": "https://qwenlm.github.io/blog/qwen3/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "MoE"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Qwen 官方博客日期为 2025-04-29，介绍 Qwen3 系列并提供开放权重信息；支持权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "qwen38",
-      "vendor": "qwen",
-      "name": "Qwen3.8-Max",
-      "date": "2026-08-03",
-      "kind": "API 上线",
-      "summary": "此前收录的 Qwen3.8-Max 线索。本轮未能读取发布正文，模型名称、日期和开放范围均待复核。",
-      "url": "https://qwen.ai/blog?id=qwen3.8",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "长任务"
-      ],
-      "audit": {
-        "status": "blocked",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": null,
-        "supports": "直接 HTTPS 请求返回 200，但去除脚本后仅有 Qwen 标题，正文约 5 字符；web.open 同一直接 URL 返回 0 行。当前未读取到发布正文，不能核验 Qwen3.8-Max 名称、2026-08-03 日期或 API 上线事件。",
-        "support": {
-          "modelName": false,
-          "eventDate": false,
-          "eventType": false
-        },
-        "method": "官方正文交叉复核",
-        "note": "本轮只能读取到官网页面外壳，无法核对模型名称、2026 年 8 月 3 日日期或 API 上线状态。该条暂不计入已核验记录。"
-      },
-      "milestone": true
-    },
-    {
-      "id": "kimik2",
-      "vendor": "kimi",
-      "name": "Kimi K2",
-      "date": "2025-07-11",
-      "kind": "API 预览上线",
-      "summary": "开放 kimi-k2-0711-preview，发展编码与工具使用能力。",
-      "url": "https://platform.kimi.ai/blog/posts/changelog",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "工具使用"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Kimi 官方 API 更新日志含 July 11, 2025 条目，说明 Kimi K2 正式发布，并列出 kimi-k2-0711-preview；支持 API 预览上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "kimik3",
-      "vendor": "kimi",
-      "name": "Kimi K3",
-      "date": "2026-07-17",
-      "kind": "API / 产品上线",
-      "summary": "原生视觉、百万 token 上下文与长程任务能力。",
-      "url": "https://www.kimi.com/news/kimi-k3",
+      "name": "Qwen4-Max",
+      "date": "2026-11-16",
+      "kind": "正式发布 / API 上线",
+      "summary": "Qwen4-Max 正式发布，通过 QwenCloud 的 Token Plan 和 API 开放，也可在 QwenWork、QwenStudio 使用；支持原生视觉与百万 token 上下文。",
+      "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
       "sourceType": "official",
       "tags": [
         "多模态",
-        "长上下文"
+        "API",
+        "智能体"
       ],
+      "milestone": true,
       "audit": {
         "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Kimi 官方正文标注更新于 2026-07-17，介绍 Kimi K3，称即日起可通过 Kimi App、桌面端、Kimi Code 与 Kimi API 使用；文中将权重开放安排在 7 月 27 日，故支持产品/API 上线而非当日权重开放。",
+        "checkedAt": "2026-11-17",
+        "verifiedAt": "2026-11-17",
+        "supports": "阿里云官方公告日期为 2026-11-16，确认 Qwen4-Max 已发布，并通过 QwenCloud 的 Token Plan 和 API 开放；较小规模的 Qwen4 开放权重模型仍是后续计划。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "kimik3-weights",
-      "vendor": "kimi",
-      "name": "Kimi K3",
-      "date": "2026-07-27",
-      "kind": "权重开放",
-      "summary": "Kimi K3 发布权重；与此前 API 和产品上线分开记录。",
-      "url": "https://www.kimi.com/news/kimi-k3-open-source",
-      "sourceType": "official",
-      "tags": [
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Kimi 官方正文标注更新于 2026-07-27，并称当日发布 Kimi K3 模型权重、技术报告和训练基础设施；支持权重开放。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
+        "method": "直接 HTTPS 读取阿里云官方公告正文"
       }
     },
     {
-      "id": "glm45",
-      "vendor": "glm",
-      "name": "GLM-4.5",
-      "date": "2025-07-28",
-      "kind": "模型 / 权重发布",
-      "summary": "将推理、编码及 Agent 能力整合进混合专家模型。来源为 Z.ai 发布的新闻稿。",
-      "url": "https://www.prnewswire.com/news-releases/zai-releases-glm-4-5--setting-new-standards-for-ai-performance-and-accessibility-while-improving-affordability-302514803.html",
-      "sourceType": "press_release",
-      "tags": [
-        "Agent",
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "PRNewswire 页面明确由 Z.ai 提供，发布日期为 2025-07-28 12:55 ET，宣布 GLM-4.5 及开放模型；属于厂商发布的新闻稿，支持模型/权重发布，不是独立媒体报道。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "glm46",
-      "vendor": "glm",
-      "name": "GLM-4.6",
-      "date": "2025-09-30",
-      "kind": "模型上线",
-      "summary": "扩大上下文窗口，提升编程与复杂 Agent 任务能力。",
-      "url": "https://docs.z.ai/release-notes/new-released",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "Agent"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Z.ai 官方更新日志含 2025-09-30 GLM-4.6 条目，正文说明已上线 GLM-4.6；支持模型上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "glm53",
-      "vendor": "glm",
-      "name": "GLM-5.3-Flash",
-      "date": "2026-08-26",
-      "kind": "模型上线",
-      "summary": "原生视觉支持代码、浏览器及图形界面的反馈循环。",
-      "url": "https://docs.z.ai/release-notes/new-released",
-      "sourceType": "official",
-      "tags": [
-        "视觉理解",
-        "Agent"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Z.ai 官方更新日志含 2026-08-26 GLM-5.3-Flash 条目，并描述视觉 GUI、混合注意力及办公流程能力；支持该日期的模型上线条目，不据此扩展为权重开放事件。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "grok2",
-      "vendor": "xai",
-      "name": "Grok-2",
-      "date": "2024-08-13",
-      "kind": "Beta 上线",
-      "summary": "提升文本、视觉理解及结合 X 信息的问答能力。",
-      "url": "https://x.ai/news/grok-2",
-      "sourceType": "official",
-      "tags": [
-        "视觉理解",
-        "问答"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "xAI 官方原文日期为 2024-08-13，标题及正文明确 Grok-2 Beta/早期预览；支持 Beta 上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "grok47",
-      "vendor": "xai",
-      "name": "Grok 4.7",
-      "date": "2026-09-21",
-      "kind": "模型上线",
-      "summary": "强化长任务、编码、知识工作与结果自检。",
-      "url": "https://x.ai/news/grok-4-7",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "长任务"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "xAI 官方原文日期为 2026-09-21，介绍 Grok 4.7；Pricing and availability 段称当日在 Cursor、Grok Build 与 Grok API 可用；支持模型上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "llama3",
-      "vendor": "meta",
-      "name": "Llama 3",
-      "date": "2024-04-18",
-      "kind": "权重发布",
-      "summary": "发布 8B 与 70B 模型，推进开放权重基础模型生态。",
-      "url": "https://ai.meta.com/blog/meta-llama-3",
-      "sourceType": "official",
-      "tags": [
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Meta 官方原文日期为 2024-04-18，介绍开放的 Llama 3 8B 与 70B 模型及获取方式；支持权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "muse",
-      "vendor": "meta",
-      "name": "Muse Spark",
-      "date": "2026-04-08",
-      "kind": "产品上线 / API 私测",
-      "summary": "原生多模态推理，支持工具使用与多 Agent 协作。",
-      "url": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "Agent"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Meta 官方原文日期为 2026-04-08，介绍 Muse Spark，并说明当日在 meta.ai 与 Meta AI App 可用、部分用户可参与私有 API 预览；支持产品上线/API 私测。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "minimax01",
-      "vendor": "minimax",
-      "name": "MiniMax-01",
-      "date": "2025-01-15",
-      "kind": "权重发布",
-      "summary": "发布 Text-01 与 VL-01，探索 Lightning Attention 长上下文。",
-      "url": "https://huggingface.co/blog/MiniMax-AI/minimax01",
-      "sourceType": "vendor_community",
-      "tags": [
-        "长上下文",
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Hugging Face 上 MiniMax-AI 厂商账号文章标注 Published on 2025-01-15，正文介绍 MiniMax-01 并说明模型开源；支持权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "minimax3",
-      "vendor": "minimax",
-      "name": "MiniMax M3",
-      "date": "2026-06-01",
-      "kind": "API / 产品上线",
-      "summary": "MiniMax M3 面向编程与智能体任务，官方英文发布文章说明 API 与产品已开放。日期按英文主文记录。",
-      "url": "https://www.minimax.io/blog/minimax-m3",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "长上下文"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "MiniMax 英文官方主文日期为 2026 年 6 月 1 日，介绍 MiniMax M3，列出 MiniMax Code、Token Plan 与 API，并明确 M3 API 已可用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "mistral7b",
-      "vendor": "mistral",
-      "name": "Mistral 7B",
-      "date": "2023-09-27",
-      "kind": "权重发布",
-      "summary": "以 Apache 2.0 许可发布小规模语言模型。",
-      "url": "https://mistral.ai/news/announcing-mistral-7b/",
-      "sourceType": "official",
-      "tags": [
-        "开放权重"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Mistral 官方原文日期为 2023-09-27，宣布发布 Mistral 7B，并提供 Apache 2.0 模型获取信息；支持权重发布。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "mistrallarge",
-      "vendor": "mistral",
-      "name": "Mistral Large",
-      "date": "2024-02-26",
-      "kind": "API 上线",
-      "summary": "推进多语言推理与函数调用能力。",
-      "url": "https://mistral.ai/news/mistral-large/",
-      "sourceType": "official",
-      "tags": [
-        "多语言",
-        "工具使用"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Mistral 官方原文日期为 2024-02-26，介绍 Mistral Large，并说明当日可通过 La Plateforme 与 Azure API 使用；支持 API 上线。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      }
-    },
-    {
-      "id": "mistral4",
-      "vendor": "mistral",
-      "name": "Mistral Large 4",
-      "date": "2026-10-06",
-      "kind": "公开预览 / API 上线",
-      "summary": "原生多模态模型进入预览，开放权重属于尚未完成的后续计划。",
-      "url": "https://mistral.ai/news/mistral-large-4/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "公开预览"
-      ],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": "2026-10-18",
-        "supports": "Mistral 官方原文日期为 2026-10-06，介绍 Mistral Large 4，称当日开放公开预览和预览 API；权重开放仍安排在月底，故支持公开预览/API 上线而非当日权重开放。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "官方原文 / 论文正文"
-      },
-      "milestone": true
-    },
-    {
-      "id": "auto-e6f4ecf2d6f879605285",
-      "vendor": "minimax",
-      "name": "MiniMax M3.1 Flash",
-      "date": "2026-10-19",
+      "id": "ai-a01e764d3dd8e684a8e1",
+      "vendor": "google",
+      "name": "Gemini 4 Hydrogen",
+      "date": "2026-11-12",
       "kind": "正式发布",
-      "summary": "MiniMax M3.1 Flash 正式发布；官网原文明确确认，日期为 2026-10-19。",
-      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "summary": "Google 发布 Gemini 4 Hydrogen，定位为快速高效的日常编码与智能体工作流模型，支持四级思考深度（low/medium/high/xhigh），原生 100 万 token 上下文窗口，定价 $1.50/$7.50 每百万 token。已在 Gemini API、AI Studio、Gemini App、Google Search 等全面上线。同时推出 Orchestrator 多模型协作机制，可在 Carbon 与 Hydrogen 之间动态切换。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
       "sourceType": "official",
       "tags": [],
       "audit": {
         "status": "verified",
-        "checkedAt": "2026-10-22",
-        "verifiedAt": "2026-10-22",
-        "supports": "Today, we officially roll out MiniMax M3.1 Flash . 日期依据：2026-10-19T00:00:00.000Z",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "正文标题行明确标注发布日期为 Nov 12, 2026；文末可用性段落确认模型已在全球范围内面向开发者、企业和消费者正式上线，涵盖 API、App、Search 等产品渠道。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "官网规则自动核验（official-release-v1）：核对模型、开放类型与实际日期；两次读取原文确认一致。"
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
       },
       "pipelineReview": {
-        "mode": "automatic",
-        "by": "model-atlas-auto",
-        "at": "2026-10-22T12:42:01.005Z",
-        "candidateId": "candidate-b984a5c544e6313764dd",
-        "candidateRevision": "b6b35db60504cd773bb89a73dd4f3fffedabc0667c4f44119079cb203b1a6c44",
-        "policyHash": "ac06734098e74a3b6fa56fd078e0f73ccec9d0ff10168e4b1affc901a2002c5e",
-        "ruleVersion": "official-release-v1",
-        "sourceId": "minimax-blog",
-        "sourceUrl": "https://www.minimax.io/blog/minimax-m31f",
-        "contentHash": "d56dc7f236e9dd589dde5a33325d2de319ae2f868d3aea25de8bbe686527488d",
-        "documentHash": "8669a569630ba9a8e63c735342b6dba03870401c71e68135a375b075025b3f22",
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-5b69826eead48a963c75",
+        "by": "model-atlas-ai",
+        "at": "2027-01-01T10:34:01.789Z",
+        "decisionHash": "895ba6d2700e1732a492fcd2a68e989a767f63d82710cf28593d3aff7927cbc1",
+        "contentHash": "5c9596dae307eee23b3c16a645fe92d0fa90c38da1567cc7730acb73612ab42c",
+        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
+        "sourceId": "google-deepmind",
         "quotes": {
-          "modelName": "MiniMax M3.1 Flash",
-          "eventType": "Today, we officially roll out MiniMax M3.1 Flash .",
-          "eventDate": "2026-10-19T00:00:00.000Z"
+          "modelName": "Today, we're introducing Gemini 4 Hydrogen, bringing cutting-edge intelligence to everyone — with speed and efficiency for everyday coding and agentic workflows.",
+          "eventType": "Starting today, Hydrogen is rolling out globally across our developer, enterprise, and consumer surfaces",
+          "eventDate": "Nov 12, 2026"
         },
-        "dateBasis": {
-          "type": "article_date_today",
-          "value": "2026-10-19",
-          "quote": "2026-10-19T00:00:00.000Z",
-          "field": "JSON-LD Article datePublished matched by headline"
-        },
-        "title": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
-        "recordHash": "008bb81d7b2393f9dcbc04fa608902923d867d44fc498fc0fee00b7df9300976"
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+        "recordHash": "f17530e014cffd4c002773da7a092fecfc22c20c3c3f666d994a74c9b8acbad0"
       }
     },
     {
-      "id": "claude2",
-      "vendor": "anthropic",
-      "name": "Claude 2",
-      "date": "2023-07-11",
-      "kind": "API / 产品上线",
-      "summary": "第二代 Claude，输入上下文扩展到 10 万 token，并通过 API 与 claude.ai 测试版开放。",
-      "url": "https://www.anthropic.com/news/claude-2",
-      "sourceType": "official",
-      "tags": [
-        "长上下文",
-        "对话"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官网文章发布于 2023-07-11，原文“We are pleased to announce Claude 2, our new model.”，并说明可通过 API 与 claude.ai beta 使用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "llama2",
-      "vendor": "meta",
-      "name": "Llama 2",
-      "date": "2023-07-18",
-      "kind": "权重发布",
-      "summary": "Meta 与微软合作发布 Llama 2，预训练与对话微调版本的权重可免费用于研究和商用。",
-      "url": "https://ai.meta.com/blog/llama-2/",
-      "sourceType": "official",
-      "tags": [
-        "开放权重"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官网文章日期为 2023-07-18，原文“Today, we're introducing the availability of Llama 2”，并说明权重可供研究与商业使用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "gemini1",
+      "id": "gemini4-carbon-open",
       "vendor": "google",
-      "name": "Gemini 1.0",
-      "date": "2023-12-06",
-      "kind": "首次发布",
-      "summary": "首个 Gemini 系列，分 Ultra、Pro、Nano 三档，原生多模态；Pro 自 12 月 13 日起向开发者开放。",
-      "url": "https://blog.google/technology/ai/google-gemini-ai/",
+      "name": "Gemini 4 Carbon",
+      "date": "2026-11-10",
+      "kind": "广泛开放 / API 上线",
+      "summary": "限量预览两周后向开发者、企业和消费者开放：付费开发者可通过 API 使用，Google AI Ultra 订阅用户陆续可用，价格与 Argon 相同。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
       "sourceType": "official",
       "tags": [
-        "多模态",
-        "模型家族"
+        "API",
+        "网络安全"
       ],
-      "milestone": true,
       "audit": {
         "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "Google 官方博客日期为 2023-12-06，原文“Gemini 1.0 is now rolling out across a range of products and platforms”；Pro 的 API 自 12 月 13 日开放，Ultra 当时仅称即将向部分客户提供。",
+        "checkedAt": "2026-11-11",
+        "verifiedAt": "2026-11-11",
+        "supports": "Google 官方博客日期为 2026-11-10，原文“Today, we’re making Gemini 4 Carbon available to developers, enterprises, scientists, and consumers.”，并说明经 AI Studio API 向所有付费开发者与企业开放、向 Google AI Ultra 订阅用户陆续推出。",
         "support": {
           "modelName": true,
           "eventDate": true,
@@ -1265,52 +406,24 @@
       }
     },
     {
-      "id": "claude35-sonnet",
+      "id": "fable52",
       "vendor": "anthropic",
-      "name": "Claude 3.5 Sonnet",
-      "date": "2024-06-21",
+      "name": "Claude Fable 5.2",
+      "date": "2026-11-09",
       "kind": "API / 产品上线",
-      "summary": "Claude 3.5 家族的首个模型，在多项评测上超过 Claude 3 Opus，免费用户也可使用。",
-      "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+      "summary": "Fable 系列升级，同时发布仅向核验机构开放的 Mythos 5.2；API 价格为每百万 token 8 / 40 美元。",
+      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
       "sourceType": "official",
       "tags": [
         "编程",
-        "视觉理解"
+        "推理"
       ],
       "milestone": true,
       "audit": {
         "status": "verified",
         "checkedAt": "2026-11-10",
         "verifiedAt": "2026-11-10",
-        "supports": "官网文章显示日期为 2024-06-21，原文“Today, we're launching Claude 3.5 Sonnet”，并说明在 Claude.ai、API、Amazon Bedrock 与 Vertex AI 可用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文",
-        "note": "日期按官网页面显示记录；不少第三方时间线按美国当地时间记为 6 月 20 日。"
-      }
-    },
-    {
-      "id": "gemini2-flash",
-      "vendor": "google",
-      "name": "Gemini 2.0 Flash",
-      "date": "2024-12-11",
-      "kind": "实验版上线",
-      "summary": "Gemini 2.0 家族的首个模型，支持多模态输出与原生工具调用，以实验版向全部开发者开放。",
-      "url": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
-      "sourceType": "official",
-      "tags": [
-        "多模态",
-        "Agent"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "Google 官方博客日期为 2024-12-11，原文“Today, we are releasing the first model in the Gemini 2.0 family of models: an experimental version of Gemini 2.0 Flash.”；正式可用当时称将于次年 1 月跟进。",
+        "supports": "官网文章日期为 2026-11-09，原文“Claude Fable 5.2 is available today on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.”",
         "support": {
           "modelName": true,
           "eventDate": true,
@@ -1318,340 +431,6 @@
         },
         "method": "一手资料正文"
       }
-    },
-    {
-      "id": "grok3",
-      "vendor": "xai",
-      "name": "Grok 3",
-      "date": "2025-02-19",
-      "kind": "Beta 上线",
-      "summary": "带推理模式（Think）的 Grok 3 向 X Premium 订阅用户和 Grok.com 开放，API 当时尚未上线。",
-      "url": "https://x.ai/news/grok-3",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "搜索"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "xAI 官网文章日期为 2025-02-19，原文“Grok 3 is now available to 𝕏 Premium and Premium+ users on 𝕏 and Grok.com.”；API 写明“未来几周”提供。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文",
-        "note": "日期按官网文章记录；第三方时间线多把直播发布记在 2 月 17 日。"
-      }
-    },
-    {
-      "id": "claude37-sonnet",
-      "vendor": "anthropic",
-      "name": "Claude 3.7 Sonnet",
-      "date": "2025-02-24",
-      "kind": "API / 产品上线",
-      "summary": "首个混合推理模型，可在普通与扩展思考模式间切换；同一公告推出 Claude Code 研究预览。",
-      "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "编程"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官网文章日期为 2025-02-24，原文“Today, we're announcing Claude 3.7 Sonnet, our most intelligent model to date and the first hybrid reasoning model on the market.”，并说明各订阅档与 API 当日可用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "grok4",
-      "vendor": "xai",
-      "name": "Grok 4",
-      "date": "2025-07-09",
-      "kind": "API / 产品上线",
-      "summary": "Grok 4 带原生工具调用与实时搜索，同时推出并行推理的 Grok 4 Heavy。",
-      "url": "https://x.ai/news/grok-4",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "工具使用"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "xAI 官网文章日期为 2025-07-09，原文说明 Grok 4“is available now to SuperGrok and Premium+ subscribers, as well as through the xAI API”。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "gpt5",
-      "vendor": "openai",
-      "name": "GPT-5",
-      "date": "2025-08-07",
-      "kind": "API / 产品上线",
-      "summary": "把快速回答与深度推理合并为一个统一系统，向包括免费用户在内的所有 ChatGPT 用户开放。",
-      "url": "https://openai.com/index/introducing-gpt-5/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "统一模型"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "OpenAI 官网文章日期为 2025-08-07，正文宣布推出 GPT-5，并说明向所有用户开放、Pro 用户可用 GPT-5 Pro。本次读取的是官网中文版页面。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "gemini3",
-      "vendor": "google",
-      "name": "Gemini 3",
-      "date": "2025-11-18",
-      "kind": "预览上线",
-      "summary": "Gemini 3 Pro 以预览形式在 Gemini 应用、搜索 AI 模式、AI Studio 与 Vertex AI 同步上线。",
-      "url": "https://blog.google/products/gemini/gemini-3/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "多模态"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "Google 官方博客日期为 2025-11-18，原文“Today we're taking another big step on the path toward AGI and releasing Gemini 3.”；Gemini 3 Pro 标注为 preview。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "opus45",
-      "vendor": "anthropic",
-      "name": "Claude Opus 4.5",
-      "date": "2025-11-24",
-      "kind": "API / 产品上线",
-      "summary": "Opus 档新旗舰，面向编程、Agent 与计算机操作，API 价格降至每百万 token 5 / 25 美元。",
-      "url": "https://www.anthropic.com/news/claude-opus-4-5",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "Agent"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官网文章日期为 2025-11-24，原文“Our newest model, Claude Opus 4.5, is available today.”，并说明在应用、API 与三大云平台当日可用。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "glm5",
-      "vendor": "glm",
-      "name": "GLM-5",
-      "date": "2026-02-12",
-      "kind": "模型上线",
-      "summary": "面向复杂系统工程与长程 Agent 任务的新一代 GLM。",
-      "url": "https://docs.z.ai/release-notes/new-released",
-      "sourceType": "official",
-      "tags": [
-        "编程",
-        "Agent"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "Z.ai 官方更新日志在 2026-02-12 条目下收录 GLM-5，原文称其“Designed for complex system engineering and long-range Agent tasks”。该条目未单独说明 API 或权重的开放方式。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "mythos-preview",
-      "vendor": "anthropic",
-      "name": "Claude Mythos Preview",
-      "date": "2026-04-07",
-      "kind": "限量研究预览",
-      "summary": "随 Project Glasswing 向合作伙伴限量提供、用于防御性网络安全的前沿模型，官方明确不计划全面开放。",
-      "url": "https://www.anthropic.com/glasswing",
-      "sourceType": "official",
-      "tags": [
-        "网络安全",
-        "限量开放"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "Project Glasswing 页面在 2026-04-07 条目下写明合作伙伴“will receive access to Claude Mythos Preview”，并称“We do not plan to make Claude Mythos Preview generally available.”",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "gpt55",
-      "vendor": "openai",
-      "name": "GPT-5.5",
-      "date": "2026-04-23",
-      "kind": "产品上线",
-      "summary": "强调自主完成多阶段任务，当日起向 ChatGPT 与 Codex 的付费用户开放，API 稍后上线。",
-      "url": "https://openai.com/index/introducing-gpt-5-5/",
-      "sourceType": "official",
-      "tags": [
-        "Agent",
-        "计算机操作"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "OpenAI 官网文章日期为 2026-04-23，正文宣布正式发布 GPT-5.5，即日起面向 Plus、Pro、Business、Enterprise 用户陆续开放；API 写明“近期上线”。本次读取的是官网中文版页面。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "dsv4",
-      "vendor": "deepseek",
-      "name": "DeepSeek-V4 Preview",
-      "date": "2026-04-24",
-      "kind": "API / 权重发布",
-      "summary": "V4-Pro 与 V4-Flash 同时上线 API 并开放权重，上下文 100 万 token。",
-      "url": "https://www.deepseek.com/en/news/v4-preview/",
-      "sourceType": "official",
-      "tags": [
-        "开放权重",
-        "长上下文"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "DeepSeek 官网文章日期为 2026-04-24，原文“DeepSeek-V4 Preview is officially live & open-sourced!”，并说明 API 当日可用、权重发布在 Hugging Face。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      }
-    },
-    {
-      "id": "fable5",
-      "vendor": "anthropic",
-      "name": "Claude Fable 5",
-      "date": "2026-06-09",
-      "kind": "API / 产品上线",
-      "summary": "首个面向公众的 Mythos 级模型；同底座、防护更少的 Mythos 5 只向 Project Glasswing 伙伴提供。",
-      "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
-      "sourceType": "official",
-      "tags": [
-        "Mythos 级",
-        "专业工作"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官网文章发布于 2026-06-09，原文“Today we're launching Claude Fable 5: a Mythos-class model that we've made safe for general use.”。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文",
-        "note": "同一页面的更新记录显示：6 月 12 日暂停访问，7 月 1 日恢复。"
-      }
-    },
-    {
-      "id": "gpt6-astra",
-      "vendor": "openai",
-      "name": "GPT-6 Astra",
-      "date": "2026-09-03",
-      "kind": "限量推出 / 逐步开放",
-      "summary": "GPT-6 系列的首个模型，先向部分组织推出，随后数日内向 ChatGPT 付费用户与 API 开放。",
-      "url": "https://openai.com/index/gpt-6-astra/",
-      "sourceType": "official",
-      "tags": [
-        "推理",
-        "计算机操作"
-      ],
-      "milestone": true,
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2026-11-10",
-        "verifiedAt": "2026-11-10",
-        "supports": "官方发布页正文宣布推出 GPT-6 Astra，并说明“即日起面向部分组织逐步推出”、未来几天向付费用户与 API 开放；发布页本身不显示日期。同日的官方安全概述标注 2026-09-03，并写“今天，我们正式发布 GPT-6 Astra”。两篇一手正文共同支持名称、日期与事件类型。本次读取的是官网中文版页面。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "一手资料正文"
-      },
-      "extraSources": [
-        {
-          "title": "OpenAI · 安全概述：GPT-6 Astra · 日期补证",
-          "url": "https://openai.com/index/safety-overview-gpt-6-astra/",
-          "note": "页面日期 2026-09-03，正文写明当天发布 GPT-6 Astra。",
-          "sourceType": "official"
-        }
-      ]
     },
     {
       "id": "mistral4-weights",
@@ -1707,249 +486,1411 @@
       }
     },
     {
-      "id": "fable52",
-      "vendor": "anthropic",
-      "name": "Claude Fable 5.2",
-      "date": "2026-11-09",
+      "id": "auto-e6f4ecf2d6f879605285",
+      "vendor": "minimax",
+      "name": "MiniMax M3.1 Flash",
+      "date": "2026-10-19",
+      "kind": "正式发布",
+      "summary": "MiniMax M3.1 Flash 正式发布；官网原文明确确认，日期为 2026-10-19。",
+      "url": "https://www.minimax.io/blog/minimax-m31f",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-22",
+        "verifiedAt": "2026-10-22",
+        "supports": "Today, we officially roll out MiniMax M3.1 Flash . 日期依据：2026-10-19T00:00:00.000Z",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官网规则自动核验（official-release-v1）：核对模型、开放类型与实际日期；两次读取原文确认一致。"
+      },
+      "pipelineReview": {
+        "mode": "automatic",
+        "by": "model-atlas-auto",
+        "at": "2026-10-22T12:42:01.005Z",
+        "candidateId": "candidate-b984a5c544e6313764dd",
+        "candidateRevision": "b6b35db60504cd773bb89a73dd4f3fffedabc0667c4f44119079cb203b1a6c44",
+        "policyHash": "ac06734098e74a3b6fa56fd078e0f73ccec9d0ff10168e4b1affc901a2002c5e",
+        "ruleVersion": "official-release-v1",
+        "sourceId": "minimax-blog",
+        "sourceUrl": "https://www.minimax.io/blog/minimax-m31f",
+        "contentHash": "d56dc7f236e9dd589dde5a33325d2de319ae2f868d3aea25de8bbe686527488d",
+        "documentHash": "8669a569630ba9a8e63c735342b6dba03870401c71e68135a375b075025b3f22",
+        "quotes": {
+          "modelName": "MiniMax M3.1 Flash",
+          "eventType": "Today, we officially roll out MiniMax M3.1 Flash .",
+          "eventDate": "2026-10-19T00:00:00.000Z"
+        },
+        "dateBasis": {
+          "type": "article_date_today",
+          "value": "2026-10-19",
+          "quote": "2026-10-19T00:00:00.000Z",
+          "field": "JSON-LD Article datePublished matched by headline"
+        },
+        "title": "MiniMax M3.1 Flash: Redefining Agent Performance and Cost",
+        "recordHash": "008bb81d7b2393f9dcbc04fa608902923d867d44fc498fc0fee00b7df9300976"
+      }
+    },
+    {
+      "id": "gemini4",
+      "vendor": "google",
+      "name": "Gemini 4 Argon",
+      "date": "2026-10-13",
+      "kind": "广泛开放 / API 上线",
+      "summary": "向开发者、企业及符合条件的订阅用户开放。首次宣布日期与广泛开放日期分开收录。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "API"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Google 原文日期为 2026-10-13，正文称 Gemini 4 Argon 当日向开发者和企业 API 广泛开放，并介绍符合条件的订阅者访问；支持广泛开放/API 上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方正文交叉复核"
+      }
+    },
+    {
+      "id": "mistral4",
+      "vendor": "mistral",
+      "name": "Mistral Large 4",
+      "date": "2026-10-06",
+      "kind": "公开预览 / API 上线",
+      "summary": "原生多模态模型进入预览，开放权重属于尚未完成的后续计划。",
+      "url": "https://mistral.ai/news/mistral-large-4/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "公开预览"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Mistral 官方原文日期为 2026-10-06，介绍 Mistral Large 4，称当日开放公开预览和预览 API；权重开放仍安排在月底，故支持公开预览/API 上线而非当日权重开放。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "gemini4-announce",
+      "vendor": "google",
+      "name": "Gemini 4 Argon",
+      "date": "2026-09-30",
+      "kind": "首次宣布 / 限量开放",
+      "summary": "首先向部分合作伙伴开放；本条与 10 月 13 日广泛开放独立记录。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "限量开放"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Google 9 月 30 日官方原文宣布 Gemini 4 Argon，先向 Fairwind 项目的可信网络防御伙伴开放，支持首次宣布 / 限量开放。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方正文交叉复核",
+        "note": "本轮已将误引的 10 月 13 日广泛开放文章更正为 9 月 30 日首宣原文。"
+      },
+      "milestone": true
+    },
+    {
+      "id": "sol61",
+      "vendor": "openai",
+      "name": "GPT-6.1 Sol",
+      "date": "2026-09-29",
       "kind": "API / 产品上线",
-      "summary": "Fable 系列升级，同时发布仅向核验机构开放的 Mythos 5.2；API 价格为每百万 token 8 / 40 美元。",
-      "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "summary": "面向编程、计算机操作和专业工作升级 Sol 系列。",
+      "url": "https://openai.com/index/introducing-gpt-6-1-sol/",
       "sourceType": "official",
       "tags": [
         "编程",
+        "计算机操作"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "模型原文明确 GPT-6.1 Sol 当日在 ChatGPT、Work、Codex 和 API 可用；模型页未清晰呈现独立发布日期。另实读官方 DevDay 2026 Recap，正文日期为 2026-09-29，并在 GPT-6.1 Sol 章节宣布模型及 API/付费计划可用。两篇一手正文共同支持名称、日期与上线事件。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      },
+      "extraSources": [
+        {
+          "title": "OpenAI DevDay 2026 回顾 · 日期补证",
+          "url": "https://openai.com/index/devday-2026-recap/",
+          "note": "9 月 29 日官方回顾宣布 GPT-6.1 Sol，并说明 API 与付费计划可用。",
+          "sourceType": "official"
+        }
+      ],
+      "milestone": true
+    },
+    {
+      "id": "opus55",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5.5",
+      "date": "2026-09-22",
+      "kind": "API / 产品上线",
+      "summary": "提升复杂专业任务表现，并降低运行成本。",
+      "url": "https://www.anthropic.com/claude-opus-5-5",
+      "sourceType": "official",
+      "tags": [
+        "专业工作",
         "推理"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Anthropic 原文日期为 2026-09-22，介绍 Claude Opus 5.5；Availability 段说明所有平台可用并给出 claude-opus-5-5 API 模型名；支持名称、日期和 API/产品上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方正文交叉复核"
+      },
+      "milestone": true
+    },
+    {
+      "id": "grok47",
+      "vendor": "xai",
+      "name": "Grok 4.7",
+      "date": "2026-09-21",
+      "kind": "模型上线",
+      "summary": "强化长任务、编码、知识工作与结果自检。",
+      "url": "https://x.ai/news/grok-4-7",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "长任务"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "xAI 官方原文日期为 2026-09-21，介绍 Grok 4.7；Pricing and availability 段称当日在 Cursor、Grok Build 与 Grok API 可用；支持模型上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "dsv41",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4.1-Flash",
+      "date": "2026-09-10",
+      "kind": "API 上线",
+      "summary": "新架构加入原生视觉理解，并优化推理效率。",
+      "url": "https://www.deepseek.com/en/news/deepseek-v4-1-flash/",
+      "sourceType": "official",
+      "tags": [
+        "视觉理解",
+        "推理"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "DeepSeek 官方原文日期为 2026-09-10，明确 DeepSeek-V4.1-Flash 已在 DeepSeek API 上线并具备原生多模态支持；支持名称、日期与 API 上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方正文交叉复核"
+      }
+    },
+    {
+      "id": "gpt6-astra",
+      "vendor": "openai",
+      "name": "GPT-6 Astra",
+      "date": "2026-09-03",
+      "kind": "限量推出 / 逐步开放",
+      "summary": "GPT-6 系列的首个模型，先向部分组织推出，随后数日内向 ChatGPT 付费用户与 API 开放。",
+      "url": "https://openai.com/index/gpt-6-astra/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "计算机操作"
       ],
       "milestone": true,
       "audit": {
         "status": "verified",
         "checkedAt": "2026-11-10",
         "verifiedAt": "2026-11-10",
-        "supports": "官网文章日期为 2026-11-09，原文“Claude Fable 5.2 is available today on all platforms, including Amazon Web Services, Google Cloud, and Microsoft Azure.”",
+        "supports": "官方发布页正文宣布推出 GPT-6 Astra，并说明“即日起面向部分组织逐步推出”、未来几天向付费用户与 API 开放；发布页本身不显示日期。同日的官方安全概述标注 2026-09-03，并写“今天，我们正式发布 GPT-6 Astra”。两篇一手正文共同支持名称、日期与事件类型。本次读取的是官网中文版页面。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
         "method": "一手资料正文"
-      }
+      },
+      "extraSources": [
+        {
+          "title": "OpenAI · 安全概述：GPT-6 Astra · 日期补证",
+          "url": "https://openai.com/index/safety-overview-gpt-6-astra/",
+          "note": "页面日期 2026-09-03，正文写明当天发布 GPT-6 Astra。",
+          "sourceType": "official"
+        }
+      ]
     },
     {
-      "id": "gemini4-carbon-open",
-      "vendor": "google",
-      "name": "Gemini 4 Carbon",
-      "date": "2026-11-10",
-      "kind": "广泛开放 / API 上线",
-      "summary": "限量预览两周后向开发者、企业和消费者开放：付费开发者可通过 API 使用，Google AI Ultra 订阅用户陆续可用，价格与 Argon 相同。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-carbon-now-available/",
+      "id": "glm53",
+      "vendor": "glm",
+      "name": "GLM-5.3-Flash",
+      "date": "2026-08-26",
+      "kind": "模型上线",
+      "summary": "原生视觉支持代码、浏览器及图形界面的反馈循环。",
+      "url": "https://docs.z.ai/release-notes/new-released",
       "sourceType": "official",
       "tags": [
-        "API",
-        "网络安全"
+        "视觉理解",
+        "Agent"
       ],
       "audit": {
         "status": "verified",
-        "checkedAt": "2026-11-11",
-        "verifiedAt": "2026-11-11",
-        "supports": "Google 官方博客日期为 2026-11-10，原文“Today, we’re making Gemini 4 Carbon available to developers, enterprises, scientists, and consumers.”，并说明经 AI Studio API 向所有付费开发者与企业开放、向 Google AI Ultra 订阅用户陆续推出。",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Z.ai 官方更新日志含 2026-08-26 GLM-5.3-Flash 条目，并描述视觉 GUI、混合注意力及办公流程能力；支持该日期的模型上线条目，不据此扩展为权重开放事件。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "一手资料正文"
+        "method": "官方原文 / 论文正文"
       }
     },
     {
-      "id": "qwen4-max-release",
+      "id": "qwen38",
       "vendor": "qwen",
-      "name": "Qwen4-Max",
-      "date": "2026-11-16",
-      "kind": "正式发布 / API 上线",
-      "summary": "Qwen4-Max 正式发布，通过 QwenCloud 的 Token Plan 和 API 开放，也可在 QwenWork、QwenStudio 使用；支持原生视觉与百万 token 上下文。",
-      "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen4-max?_p_lc=1",
+      "name": "Qwen3.8-Max",
+      "date": "2026-08-03",
+      "kind": "API 上线",
+      "summary": "此前收录的 Qwen3.8-Max 线索。本轮未能读取发布正文，模型名称、日期和开放范围均待复核。",
+      "url": "https://qwen.ai/blog?id=qwen3.8",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "长任务"
+      ],
+      "audit": {
+        "status": "blocked",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": null,
+        "supports": "直接请求返回页面外壳，正文约 5 字符，暂未读取到发布正文，无法核验名称、日期或上线状态。",
+        "support": {
+          "modelName": false,
+          "eventDate": false,
+          "eventType": false
+        },
+        "method": "官方正文交叉复核",
+        "note": "本轮只能读取到官网页面外壳，无法核对模型名称、2026 年 8 月 3 日日期或 API 上线状态。该条暂不计入已核验记录。"
+      },
+      "milestone": true
+    },
+    {
+      "id": "kimik3-weights",
+      "vendor": "kimi",
+      "name": "Kimi K3",
+      "date": "2026-07-27",
+      "kind": "权重开放",
+      "summary": "Kimi K3 发布权重；与此前 API 和产品上线分开记录。",
+      "url": "https://www.kimi.com/news/kimi-k3-open-source",
+      "sourceType": "official",
+      "tags": [
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Kimi 官方正文标注更新于 2026-07-27，并称当日发布 Kimi K3 模型权重、技术报告和训练基础设施；支持权重开放。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      }
+    },
+    {
+      "id": "kimik3",
+      "vendor": "kimi",
+      "name": "Kimi K3",
+      "date": "2026-07-17",
+      "kind": "API / 产品上线",
+      "summary": "原生视觉、百万 token 上下文与长程任务能力。",
+      "url": "https://www.kimi.com/news/kimi-k3",
       "sourceType": "official",
       "tags": [
         "多模态",
-        "API",
-        "智能体"
+        "长上下文"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Kimi 官方正文标注更新于 2026-07-17，介绍 Kimi K3，称即日起可通过 Kimi App、桌面端、Kimi Code 与 Kimi API 使用；文中将权重开放安排在 7 月 27 日，故支持产品/API 上线而非当日权重开放。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "fable5",
+      "vendor": "anthropic",
+      "name": "Claude Fable 5",
+      "date": "2026-06-09",
+      "kind": "API / 产品上线",
+      "summary": "首个面向公众的 Mythos 级模型；同底座、防护更少的 Mythos 5 只向 Project Glasswing 伙伴提供。",
+      "url": "https://www.anthropic.com/news/claude-fable-5-mythos-5",
+      "sourceType": "official",
+      "tags": [
+        "Mythos 级",
+        "专业工作"
       ],
       "milestone": true,
       "audit": {
         "status": "verified",
-        "checkedAt": "2026-11-17",
-        "verifiedAt": "2026-11-17",
-        "supports": "阿里云官方公告日期为 2026-11-16，确认 Qwen4-Max 已发布，并通过 QwenCloud 的 Token Plan 和 API 开放；较小规模的 Qwen4 开放权重模型仍是后续计划。",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章发布于 2026-06-09，原文“Today we're launching Claude Fable 5: a Mythos-class model that we've made safe for general use.”。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "直接 HTTPS 读取阿里云官方公告正文"
+        "method": "一手资料正文",
+        "note": "同一页面的更新记录显示：6 月 12 日暂停访问，7 月 1 日恢复。"
       }
     },
     {
-      "id": "ai-5b36b26c87b43126aac6",
-      "vendor": "kimi",
-      "name": "Kimi K3.2 Flash",
-      "date": "2027-01-01",
-      "kind": "API 上线",
-      "summary": "月之暗面发布 Kimi K3.2 Flash，定位为轻量高速模型，支持 1M 上下文窗口及图像/视频输入，即日在 Kimi.com、Kimi Work、Kimi Code 和移动客户端上线，API 与权重将在数周内开放。定价为每百万输入 token $0.30、输出 $1.20。",
-      "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+      "id": "minimax3",
+      "vendor": "minimax",
+      "name": "MiniMax M3",
+      "date": "2026-06-01",
+      "kind": "API / 产品上线",
+      "summary": "MiniMax M3 面向编程与智能体任务，官方英文发布文章说明 API 与产品已开放。日期按英文主文记录。",
+      "url": "https://www.minimax.io/blog/minimax-m3",
       "sourceType": "official",
-      "tags": [],
+      "tags": [
+        "多模态",
+        "长上下文"
+      ],
       "audit": {
         "status": "verified",
-        "checkedAt": "2027-01-01",
-        "verifiedAt": "2027-01-01",
-        "supports": "官方博文明确以 Today 表述即日可用，结合 today=2027-01-01 确定日期。产品端已全面上线，API 与权重尚未开放但属后续计划，当前事件为产品/API 首次上线。",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "MiniMax 英文官方主文日期为 2026 年 6 月 1 日，介绍 MiniMax M3，列出 MiniMax Code、Token Plan 与 API，并明确 M3 API 已可用。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+        "method": "官方原文 / 论文正文"
       },
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-0f7bbf802387fe042458",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T10:34:01.789Z",
-        "decisionHash": "245b85e39acd56c70385882f5f2a5b5ec278ca5e4e629e9cbac3318d47e4d5c8",
-        "contentHash": "70745eebc53d69e8368424b99ed9fb455481b8bc3fd6d23b15b596dd8b414d28",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "sourceId": "kimi-news",
-        "quotes": {
-          "modelName": "Today, we're introducing Kimi K3.2 Flash , our first attempt to build a smaller model with a focus on speed and cost efficiency.",
-          "eventType": "Kimi K3.2 Flash is available today in Kimi Work , Kimi Code , Kimi.com , and the Kimi app (the rollout may take up to 12 hours to reach all users). We'll roll out API access and open the model weights in the coming weeks.",
-          "eventDate": "Today, we're introducing Kimi K3.2 Flash"
+      "milestone": true
+    },
+    {
+      "id": "dsv4",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4 Preview",
+      "date": "2026-04-24",
+      "kind": "API / 权重发布",
+      "summary": "V4-Pro 与 V4-Flash 同时上线 API 并开放权重，上下文 100 万 token。",
+      "url": "https://www.deepseek.com/en/news/v4-preview/",
+      "sourceType": "official",
+      "tags": [
+        "开放权重",
+        "长上下文"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "DeepSeek 官网文章日期为 2026-04-24，原文“DeepSeek-V4 Preview is officially live & open-sourced!”，并说明 API 当日可用、权重发布在 Hugging Face。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
         },
-        "sourceUrl": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
-        "recordHash": "bfd85c06d6947ca365a84e007e2f3ec34e6938d82e0f8f7e69565014451077e1"
+        "method": "一手资料正文"
       }
     },
     {
-      "id": "ai-113777ce0284f8d63694",
+      "id": "gpt55",
       "vendor": "openai",
-      "name": "GPT-6",
-      "date": "2026-11-24",
-      "kind": "论文公开",
-      "summary": "OpenAI 发布预印本论文，展示 GPT-6 系列模型具备内在蛋白质设计能力：仅凭推理与通用编程工具即可设计新蛋白三维结构与氨基酸序列，无需依赖专用生物学模型。实验表明 GPT-6.2 在结合位点预测、抗体重设计等任务上接近或超越专用模型，实验室验证中多个设计显示出结合活性。",
-      "url": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
+      "name": "GPT-5.5",
+      "date": "2026-04-23",
+      "kind": "产品上线",
+      "summary": "强调自主完成多阶段任务，当日起向 ChatGPT 与 Codex 的付费用户开放，API 稍后上线。",
+      "url": "https://openai.com/index/introducing-gpt-5-5/",
       "sourceType": "official",
-      "tags": [],
+      "tags": [
+        "Agent",
+        "计算机操作"
+      ],
+      "milestone": true,
       "audit": {
         "status": "verified",
-        "checkedAt": "2027-01-01",
-        "verifiedAt": "2027-01-01",
-        "supports": "标题明确标注 Science Publication 日期为 November 24, 2026；正文提及预印本论文标题 'GPT‑6 as a Universal Foundation Model for Protein Biology: Beyond Specialized Models'，确认该论文已公开发表。",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "OpenAI 官网文章日期为 2026-04-23，正文宣布正式发布 GPT-5.5，即日起面向 Plus、Pro、Business、Enterprise 用户陆续开放；API 写明“近期上线”。本次读取的是官网中文版页面。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
-      },
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-ac2f786b30f6d45772c4",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T10:34:01.789Z",
-        "decisionHash": "71a29de0f928975340d67963a3b24de7dd01516f8001159f36618669a72dc8f4",
-        "contentHash": "4c1298ee69faf60de1bdd32aba4d25f98fc396a05b016851558f14f31b34d82d",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "sourceId": "openai-news",
-        "quotes": {
-          "modelName": "GPT‑6 models demonstrate intrinsic protein-design capabilities",
-          "eventType": "November 24, 2026 Science Publication",
-          "eventDate": "November 24, 2026"
-        },
-        "sourceUrl": "https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/",
-        "recordHash": "0c666a5d0ade4d7d6ea2674126b0c5f7522f701a22266ec68c376c3e625c58f8"
+        "method": "一手资料正文"
       }
     },
     {
-      "id": "ai-42b5631818791ceaaad9",
+      "id": "muse",
+      "vendor": "meta",
+      "name": "Muse Spark",
+      "date": "2026-04-08",
+      "kind": "产品上线 / API 私测",
+      "summary": "原生多模态推理，支持工具使用与多 Agent 协作。",
+      "url": "https://ai.meta.com/blog/introducing-muse-spark-msl/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "Agent"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Meta 官方原文日期为 2026-04-08，介绍 Muse Spark，并说明当日在 meta.ai 与 Meta AI App 可用、部分用户可参与私有 API 预览；支持产品上线/API 私测。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "mythos-preview",
+      "vendor": "anthropic",
+      "name": "Claude Mythos Preview",
+      "date": "2026-04-07",
+      "kind": "限量研究预览",
+      "summary": "随 Project Glasswing 向合作伙伴限量提供、用于防御性网络安全的前沿模型，官方明确不计划全面开放。",
+      "url": "https://www.anthropic.com/glasswing",
+      "sourceType": "official",
+      "tags": [
+        "网络安全",
+        "限量开放"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "Project Glasswing 页面在 2026-04-07 条目下写明合作伙伴“will receive access to Claude Mythos Preview”，并称“We do not plan to make Claude Mythos Preview generally available.”",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "glm5",
+      "vendor": "glm",
+      "name": "GLM-5",
+      "date": "2026-02-12",
+      "kind": "模型上线",
+      "summary": "面向复杂系统工程与长程 Agent 任务的新一代 GLM。",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "Agent"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "Z.ai 官方更新日志在 2026-02-12 条目下收录 GLM-5，原文称其“Designed for complex system engineering and long-range Agent tasks”。该条目未单独说明 API 或权重的开放方式。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "opus45",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.5",
+      "date": "2025-11-24",
+      "kind": "API / 产品上线",
+      "summary": "Opus 档新旗舰，面向编程、Agent 与计算机操作，API 价格降至每百万 token 5 / 25 美元。",
+      "url": "https://www.anthropic.com/news/claude-opus-4-5",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "Agent"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章日期为 2025-11-24，原文“Our newest model, Claude Opus 4.5, is available today.”，并说明在应用、API 与三大云平台当日可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "gemini3",
       "vendor": "google",
-      "name": "Gemini 4 Neon",
-      "date": "2026-11-18",
+      "name": "Gemini 3",
+      "date": "2025-11-18",
+      "kind": "预览上线",
+      "summary": "Gemini 3 Pro 以预览形式在 Gemini 应用、搜索 AI 模式、AI Studio 与 Vertex AI 同步上线。",
+      "url": "https://blog.google/products/gemini/gemini-3/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "多模态"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "Google 官方博客日期为 2025-11-18，原文“Today we're taking another big step on the path toward AGI and releasing Gemini 3.”；Gemini 3 Pro 标注为 preview。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "glm46",
+      "vendor": "glm",
+      "name": "GLM-4.6",
+      "date": "2025-09-30",
+      "kind": "模型上线",
+      "summary": "扩大上下文窗口，提升编程与复杂 Agent 任务能力。",
+      "url": "https://docs.z.ai/release-notes/new-released",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "Agent"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Z.ai 官方更新日志含 2025-09-30 GLM-4.6 条目，正文说明已上线 GLM-4.6；支持模型上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      }
+    },
+    {
+      "id": "gpt5",
+      "vendor": "openai",
+      "name": "GPT-5",
+      "date": "2025-08-07",
+      "kind": "API / 产品上线",
+      "summary": "把快速回答与深度推理合并为一个统一系统，向包括免费用户在内的所有 ChatGPT 用户开放。",
+      "url": "https://openai.com/index/introducing-gpt-5/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "统一模型"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "OpenAI 官网文章日期为 2025-08-07，正文宣布推出 GPT-5，并说明向所有用户开放、Pro 用户可用 GPT-5 Pro。本次读取的是官网中文版页面。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "glm45",
+      "vendor": "glm",
+      "name": "GLM-4.5",
+      "date": "2025-07-28",
+      "kind": "模型 / 权重发布",
+      "summary": "将推理、编码及 Agent 能力整合进混合专家模型。来源为 Z.ai 发布的新闻稿。",
+      "url": "https://www.prnewswire.com/news-releases/zai-releases-glm-4-5--setting-new-standards-for-ai-performance-and-accessibility-while-improving-affordability-302514803.html",
+      "sourceType": "press_release",
+      "tags": [
+        "Agent",
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "PRNewswire 页面明确由 Z.ai 提供，发布日期为 2025-07-28 12:55 ET，宣布 GLM-4.5 及开放模型；属于厂商发布的新闻稿，支持模型/权重发布，不是独立媒体报道。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "kimik2",
+      "vendor": "kimi",
+      "name": "Kimi K2",
+      "date": "2025-07-11",
+      "kind": "API 预览上线",
+      "summary": "开放 kimi-k2-0711-preview，发展编码与工具使用能力。",
+      "url": "https://platform.kimi.ai/blog/posts/changelog",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Kimi 官方 API 更新日志含 July 11, 2025 条目，说明 Kimi K2 正式发布，并列出 kimi-k2-0711-preview；支持 API 预览上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "grok4",
+      "vendor": "xai",
+      "name": "Grok 4",
+      "date": "2025-07-09",
+      "kind": "API / 产品上线",
+      "summary": "Grok 4 带原生工具调用与实时搜索，同时推出并行推理的 Grok 4 Heavy。",
+      "url": "https://x.ai/news/grok-4",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "工具使用"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "xAI 官网文章日期为 2025-07-09，原文说明 Grok 4“is available now to SuperGrok and Premium+ subscribers, as well as through the xAI API”。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "claude4",
+      "vendor": "anthropic",
+      "name": "Claude 4",
+      "date": "2025-05-22",
+      "kind": "API / 产品上线",
+      "summary": "Opus 4 与 Sonnet 4 加强编码、推理及工具使用能力。",
+      "url": "https://www.anthropic.com/news/claude-4",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "工具使用"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Anthropic 原文日期为 2025-05-22，介绍 Claude Opus 4 与 Claude Sonnet 4，并列明产品/API 可用范围；支持 API 与产品上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "qwen3",
+      "vendor": "qwen",
+      "name": "Qwen3",
+      "date": "2025-04-29",
+      "kind": "权重发布",
+      "summary": "统一思考与非思考模式，覆盖稠密及混合专家模型。",
+      "url": "https://qwenlm.github.io/blog/qwen3/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "MoE"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Qwen 官方博客日期为 2025-04-29，介绍 Qwen3 系列并提供开放权重信息；支持权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "gemini25",
+      "vendor": "google",
+      "name": "Gemini 2.5 Pro",
+      "date": "2025-03-25",
+      "kind": "实验版上线",
+      "summary": "2.5 Pro Experimental 在作答前进行推理，扩展复杂问题解决能力。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-model-thinking-updates-march-2025/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "实验版"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Google 原文日期为 2025-03-25，称首个 Gemini 2.5 模型为实验版本，并列出 AI Studio 与 Gemini Advanced 试用；支持实验版上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "claude37-sonnet",
+      "vendor": "anthropic",
+      "name": "Claude 3.7 Sonnet",
+      "date": "2025-02-24",
+      "kind": "API / 产品上线",
+      "summary": "首个混合推理模型，可在普通与扩展思考模式间切换；同一公告推出 Claude Code 研究预览。",
+      "url": "https://www.anthropic.com/news/claude-3-7-sonnet",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "编程"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章日期为 2025-02-24，原文“Today, we're announcing Claude 3.7 Sonnet, our most intelligent model to date and the first hybrid reasoning model on the market.”，并说明各订阅档与 API 当日可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "grok3",
+      "vendor": "xai",
+      "name": "Grok 3",
+      "date": "2025-02-19",
+      "kind": "Beta 上线",
+      "summary": "带推理模式（Think）的 Grok 3 向 X Premium 订阅用户和 Grok.com 开放，API 当时尚未上线。",
+      "url": "https://x.ai/news/grok-3",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "搜索"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "xAI 官网文章日期为 2025-02-19，原文“Grok 3 is now available to 𝕏 Premium and Premium+ users on 𝕏 and Grok.com.”；API 写明“未来几周”提供。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文",
+        "note": "日期按官网文章记录；第三方时间线多把直播发布记在 2 月 17 日。"
+      }
+    },
+    {
+      "id": "dsr1",
+      "vendor": "deepseek",
+      "name": "DeepSeek-R1",
+      "date": "2025-01-20",
+      "kind": "API / 权重发布",
+      "summary": "将强化学习驱动的推理能力带入开放模型生态。",
+      "url": "https://api-docs.deepseek.com/news/news250120/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "DeepSeek 官方新闻页明确 DeepSeek-R1 2025/01/20 发布条目，正文提供开源模型及 deepseek-reasoner API 信息；支持 API 与权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "minimax01",
+      "vendor": "minimax",
+      "name": "MiniMax-01",
+      "date": "2025-01-15",
+      "kind": "权重发布",
+      "summary": "发布 Text-01 与 VL-01，探索 Lightning Attention 长上下文。",
+      "url": "https://huggingface.co/blog/MiniMax-AI/minimax01",
+      "sourceType": "vendor_community",
+      "tags": [
+        "长上下文",
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Hugging Face 上 MiniMax-AI 厂商账号文章标注 Published on 2025-01-15，正文介绍 MiniMax-01 并说明模型开源；支持权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      }
+    },
+    {
+      "id": "dsv3",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V3",
+      "date": "2024-12-26",
+      "kind": "API / 权重发布",
+      "summary": "扩展混合专家模型的通用能力与运行效率。",
+      "url": "https://api-docs.deepseek.com/news/news1226/",
+      "sourceType": "official",
+      "tags": [
+        "MoE",
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "DeepSeek 官方新闻页明确 DeepSeek-V3 2024/12/26 发布条目，正文提供模型权重/论文链接与 API 使用信息；支持 API 与权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "gemini2-flash",
+      "vendor": "google",
+      "name": "Gemini 2.0 Flash",
+      "date": "2024-12-11",
+      "kind": "实验版上线",
+      "summary": "Gemini 2.0 家族的首个模型，支持多模态输出与原生工具调用，以实验版向全部开发者开放。",
+      "url": "https://blog.google/technology/google-deepmind/google-gemini-ai-update-december-2024/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "Agent"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "Google 官方博客日期为 2024-12-11，原文“Today, we are releasing the first model in the Gemini 2.0 family of models: an experimental version of Gemini 2.0 Flash.”；正式可用当时称将于次年 1 月跟进。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "qwen25",
+      "vendor": "qwen",
+      "name": "Qwen2.5",
+      "date": "2024-09-19",
+      "kind": "权重发布",
+      "summary": "覆盖多种规模的通用、代码及数学模型。",
+      "url": "https://qwenlm.github.io/blog/qwen2.5/",
+      "sourceType": "official",
+      "tags": [
+        "多语言",
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Qwen 官方博客日期为 2024-09-19，介绍 Qwen2.5 系列并提供开放模型权重信息；支持权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      }
+    },
+    {
+      "id": "o1",
+      "vendor": "openai",
+      "name": "o1-preview",
+      "date": "2024-09-12",
+      "kind": "公开预览",
+      "summary": "引入在作答前花更多时间思考的推理系列。",
+      "url": "https://openai.com/index/introducing-openai-o1-preview/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "思考"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "OpenAI 原文日期为 2024-09-12，明确 o1-preview 作为预览在 ChatGPT 与 API 发布；支持公开预览事件。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "grok2",
+      "vendor": "xai",
+      "name": "Grok-2",
+      "date": "2024-08-13",
+      "kind": "Beta 上线",
+      "summary": "提升文本、视觉理解及结合 X 信息的问答能力。",
+      "url": "https://x.ai/news/grok-2",
+      "sourceType": "official",
+      "tags": [
+        "视觉理解",
+        "问答"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "xAI 官方原文日期为 2024-08-13，标题及正文明确 Grok-2 Beta/早期预览；支持 Beta 上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      }
+    },
+    {
+      "id": "claude35-sonnet",
+      "vendor": "anthropic",
+      "name": "Claude 3.5 Sonnet",
+      "date": "2024-06-21",
+      "kind": "API / 产品上线",
+      "summary": "Claude 3.5 家族的首个模型，在多项评测上超过 Claude 3 Opus，免费用户也可使用。",
+      "url": "https://www.anthropic.com/news/claude-3-5-sonnet",
+      "sourceType": "official",
+      "tags": [
+        "编程",
+        "视觉理解"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章显示日期为 2024-06-21，原文“Today, we're launching Claude 3.5 Sonnet”，并说明在 Claude.ai、API、Amazon Bedrock 与 Vertex AI 可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文",
+        "note": "日期按官网页面显示记录；不少第三方时间线按美国当地时间记为 6 月 20 日。"
+      }
+    },
+    {
+      "id": "gpt4o",
+      "vendor": "openai",
+      "name": "GPT-4o",
+      "date": "2024-05-13",
+      "kind": "首次发布",
+      "summary": "将文本、视觉与音频能力纳入同一模型，探索更自然的人机交互。",
+      "url": "https://openai.com/index/hello-gpt-4o/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "语音"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "OpenAI 原文日期为 2024-05-13，明确宣布 GPT-4o；支持首次发布，不把各模态后续分批开放统一算作当日上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "llama3",
+      "vendor": "meta",
+      "name": "Llama 3",
+      "date": "2024-04-18",
+      "kind": "权重发布",
+      "summary": "发布 8B 与 70B 模型，推进开放权重基础模型生态。",
+      "url": "https://ai.meta.com/blog/meta-llama-3",
+      "sourceType": "official",
+      "tags": [
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Meta 官方原文日期为 2024-04-18，介绍开放的 Llama 3 8B 与 70B 模型及获取方式；支持权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "claude3",
+      "vendor": "anthropic",
+      "name": "Claude 3",
+      "date": "2024-03-04",
+      "kind": "系列首宣",
+      "summary": "宣布 Opus、Sonnet、Haiku 系列。当天上线 Opus 与 Sonnet，Haiku 随后开放。",
+      "url": "https://www.anthropic.com/news/claude-3-family",
+      "sourceType": "official",
+      "tags": [
+        "模型家族",
+        "视觉理解"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Anthropic 原文日期为 2024-03-04，宣布 Claude 3 系列；支持系列首宣。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "mistrallarge",
+      "vendor": "mistral",
+      "name": "Mistral Large",
+      "date": "2024-02-26",
       "kind": "API 上线",
-      "summary": "Google DeepMind 发布 Gemini 4 Neon，定位为兼具前沿智能与高效执行的模型，面向复杂软件工程、知识工作与科学场景。具备 100 万 token 上下文窗口，支持四级思考深度（含 xhigh），在 Artificial Analysis Intelligence Index 得分 61、Vals Index 排名 #2、Agent Arena Index 得分 1336。定价 $3/$15 每百万输入/输出 token。已在 Gemini API、AI Studio、Gemini for business、Gemini app 及 Antigravity 等平台同步上线。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "summary": "推进多语言推理与函数调用能力。",
+      "url": "https://mistral.ai/news/mistral-large/",
       "sourceType": "official",
-      "tags": [],
+      "tags": [
+        "多语言",
+        "工具使用"
+      ],
       "audit": {
         "status": "verified",
-        "checkedAt": "2027-01-01",
-        "verifiedAt": "2027-01-01",
-        "supports": "标题行明确标注发布日期 Nov 18, 2026；正文首段介绍模型名称与定位；'rolling out today' 段落确认多平台同步开放，表明已正式上线可用。",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Mistral 官方原文日期为 2024-02-26，介绍 Mistral Large，并说明当日可通过 La Plateforme 与 Azure API 使用；支持 API 上线。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
-      },
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-fd9bebbff7e692862dad",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T10:34:01.789Z",
-        "decisionHash": "0b8b9a600a80797c4907be42cf39521efe7db143ea6644f12c20871a671b8595",
-        "contentHash": "23c962d75d3201419e9fdeaa5ec13126b27c2de21d3b95f87df04343761fb4b6",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "sourceId": "google-deepmind",
-        "quotes": {
-          "modelName": "Today, we're introducing Gemini 4 Neon — bringing frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
-          "eventType": "Gemini 4 Neon is rolling out today in the Gemini API in Google AI Studio , Gemini for business (via API and model dropdown), for paid Google AI Pro and Ultra subscribers in Google Antigravity , and for Pro and Ultra subscribers in the Gemini app .",
-          "eventDate": "Nov 18, 2026"
-        },
-        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
-        "recordHash": "55e8d2f1ae51a2f2bde91c008291bb943d7cca24170e6d354bc5a84fa1a00893"
+        "method": "官方原文 / 论文正文"
       }
     },
     {
-      "id": "ai-a01e764d3dd8e684a8e1",
+      "id": "gemini15",
       "vendor": "google",
-      "name": "Gemini 4 Hydrogen",
-      "date": "2026-11-12",
-      "kind": "正式发布",
-      "summary": "Google 发布 Gemini 4 Hydrogen，定位为快速高效的日常编码与智能体工作流模型，支持四级思考深度（low/medium/high/xhigh），原生 100 万 token 上下文窗口，定价 $1.50/$7.50 每百万 token。已在 Gemini API、AI Studio、Gemini App、Google Search 等全面上线。同时推出 Orchestrator 多模型协作机制，可在 Carbon 与 Hydrogen 之间动态切换。",
-      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
+      "name": "Gemini 1.5 Pro",
+      "date": "2024-02-15",
+      "kind": "有限预览",
+      "summary": "以长上下文与多模态理解为主要进展。",
+      "url": "https://blog.google/innovation-and-ai/products/google-gemini-next-generation-model-february-2024/",
       "sourceType": "official",
-      "tags": [],
+      "tags": [
+        "长上下文",
+        "多模态"
+      ],
       "audit": {
         "status": "verified",
-        "checkedAt": "2027-01-01",
-        "verifiedAt": "2027-01-01",
-        "supports": "正文标题行明确标注发布日期为 Nov 12, 2026；文末可用性段落确认模型已在全球范围内面向开发者、企业和消费者正式上线，涵盖 API、App、Search 等产品渠道。",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Google 原文日期为 2024-02-15，介绍 Gemini 1.5 Pro，说明开发者可登记有限测试；支持有限预览事件。",
         "support": {
           "modelName": true,
           "eventDate": true,
           "eventType": true
         },
-        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+        "method": "官方原文 / 论文正文"
       },
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-5b69826eead48a963c75",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T10:34:01.789Z",
-        "decisionHash": "895ba6d2700e1732a492fcd2a68e989a767f63d82710cf28593d3aff7927cbc1",
-        "contentHash": "5c9596dae307eee23b3c16a645fe92d0fa90c38da1567cc7730acb73612ab42c",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "sourceId": "google-deepmind",
-        "quotes": {
-          "modelName": "Today, we're introducing Gemini 4 Hydrogen, bringing cutting-edge intelligence to everyone — with speed and efficiency for everyday coding and agentic workflows.",
-          "eventType": "Starting today, Hydrogen is rolling out globally across our developer, enterprise, and consumer surfaces",
-          "eventDate": "Nov 12, 2026"
+      "milestone": true
+    },
+    {
+      "id": "gemini1",
+      "vendor": "google",
+      "name": "Gemini 1.0",
+      "date": "2023-12-06",
+      "kind": "首次发布",
+      "summary": "首个 Gemini 系列，分 Ultra、Pro、Nano 三档，原生多模态；Pro 自 12 月 13 日起向开发者开放。",
+      "url": "https://blog.google/technology/ai/google-gemini-ai/",
+      "sourceType": "official",
+      "tags": [
+        "多模态",
+        "模型家族"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "Google 官方博客日期为 2023-12-06，原文“Gemini 1.0 is now rolling out across a range of products and platforms”；Pro 的 API 自 12 月 13 日开放，Ultra 当时仅称即将向部分客户提供。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
         },
-        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/?utm_source=deepmind.google&utm_medium=referral&utm_campaign=gdm&utm_content=",
-        "recordHash": "f17530e014cffd4c002773da7a092fecfc22c20c3c3f666d994a74c9b8acbad0"
+        "method": "一手资料正文"
       }
+    },
+    {
+      "id": "mistral7b",
+      "vendor": "mistral",
+      "name": "Mistral 7B",
+      "date": "2023-09-27",
+      "kind": "权重发布",
+      "summary": "以 Apache 2.0 许可发布小规模语言模型。",
+      "url": "https://mistral.ai/news/announcing-mistral-7b/",
+      "sourceType": "official",
+      "tags": [
+        "开放权重"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "Mistral 官方原文日期为 2023-09-27，宣布发布 Mistral 7B，并提供 Apache 2.0 模型获取信息；支持权重发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "官方原文 / 论文正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "llama2",
+      "vendor": "meta",
+      "name": "Llama 2",
+      "date": "2023-07-18",
+      "kind": "权重发布",
+      "summary": "Meta 与微软合作发布 Llama 2，预训练与对话微调版本的权重可免费用于研究和商用。",
+      "url": "https://ai.meta.com/blog/llama-2/",
+      "sourceType": "official",
+      "tags": [
+        "开放权重"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章日期为 2023-07-18，原文“Today, we're introducing the availability of Llama 2”，并说明权重可供研究与商业使用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "claude2",
+      "vendor": "anthropic",
+      "name": "Claude 2",
+      "date": "2023-07-11",
+      "kind": "API / 产品上线",
+      "summary": "第二代 Claude，输入上下文扩展到 10 万 token，并通过 API 与 claude.ai 测试版开放。",
+      "url": "https://www.anthropic.com/news/claude-2",
+      "sourceType": "official",
+      "tags": [
+        "长上下文",
+        "对话"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-11-10",
+        "verifiedAt": "2026-11-10",
+        "supports": "官网文章发布于 2023-07-11，原文“We are pleased to announce Claude 2, our new model.”，并说明可通过 API 与 claude.ai beta 使用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      }
+    },
+    {
+      "id": "gpt4",
+      "vendor": "openai",
+      "name": "GPT-4",
+      "date": "2023-03-14",
+      "kind": "首次发布",
+      "summary": "推进复杂推理和多模态理解；能力公布与各输入方式开放并非同一事件。",
+      "url": "https://openai.com/index/gpt-4/",
+      "sourceType": "official",
+      "tags": [
+        "推理",
+        "多模态"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "OpenAI 原文日期为 2023-03-14，标题为 GPT-4，页面明确这是 2023 年介绍 GPT-4 的文章，并列出 ChatGPT Plus 和 API 入口；支持首次发布。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      },
+      "milestone": true
+    },
+    {
+      "id": "chatgpt",
+      "vendor": "openai",
+      "name": "ChatGPT",
+      "date": "2022-11-30",
+      "kind": "研究预览",
+      "summary": "面向公众开放对话式 AI 研究预览，让自然语言交互进入日常工作。",
+      "url": "https://openai.com/index/chatgpt/",
+      "sourceType": "official",
+      "tags": [
+        "对话",
+        "公众预览"
+      ],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2026-10-18",
+        "verifiedAt": "2026-10-18",
+        "supports": "OpenAI 原文日期为 2022-11-30，介绍 ChatGPT，并说明免费研究预览；支持研究预览上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "一手资料正文"
+      },
+      "milestone": true
     }
   ],
   "forecasts": [
@@ -2704,56 +2645,6 @@
         }
       ],
       "checkedAt": "2026-11-10"
-    },
-    {
-      "id": "ai-671825e9fc3ba0310b70",
-      "vendor": "google",
-      "name": "Gemini 4 Live",
-      "kind": "计划发布",
-      "confidence": "media",
-      "evidenceLabel": "媒体报道",
-      "status": "计划发布",
-      "dateLabel": "发布时间待定",
-      "dateDetail": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
-      "summary": "Google 推出 Gemini 4 Live 语音 AI 模型，响应速度比上一代快三倍，新增",
-      "checkedAt": "2027-01-01",
-      "sources": [
-        {
-          "title": "The Verge · AI",
-          "url": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
-          "sourceType": "media",
-          "verification": "verified",
-          "verifiedAt": "2027-01-01",
-          "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256",
-          "supports": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
-          "note": "文章日期为2026-12-02，正文明确提及 Gemini 4 Live 已上线 Gemini app 和 Search Live，并新增 proactive video 功能面向开发者开放。因 sourceType 为 media，按规则仅可返回 forecast 类型。",
-          "quote": "Gemini 4 Live is now available in the Gemini app and Search Live, while Gemini 4 Live Translate is coming to the Google Translate app on Android and iOS."
-        }
-      ],
-      "changes": [
-        {
-          "date": "2027-01-01",
-          "text": "媒体来源（The Verge），正文确认 Gemini 4 Live 已在 Gemini app、Search Live 及 AI Studio/Gemini Live API 中可用，发布日期明确为2026年12月2日。按 media sourceType 规则只能返回 forecast。模型名称与 existing 记录不重复。"
-        }
-      ],
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-d7a4a1e1febff055c340",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T10:34:01.789Z",
-        "decisionHash": "5fcb2d922aac6b817a4e303a9037826acaa2568d1311cbdbff1136c068f6a708",
-        "contentHash": "b6375ef15710f7d87912c9403088b4efa26ad5daf8cd66034fc73a067bc2a6a1",
-        "policyHash": "315e663ddd0a2777b33bade7cb4b90cf279955544fa62f2c1f6504cc10513f5c",
-        "sourceId": "media-verge-ai",
-        "quotes": {
-          "modelName": "Google is launching Gemini 4 Live , the latest version of its voice AI model that the company says can respond three times faster than the previous generation.",
-          "eventType": "Gemini 4 Live is now available in the Gemini app and Search Live, while Gemini 4 Live Translate is coming to the Google Translate app on Android and iOS.",
-          "eventDate": "Dec 2, 2026, 7:01 PM UTC"
-        },
-        "sourceUrl": "https://www.theverge.com/tech/1048977/google-gemini-4-live-launch",
-        "recordHash": "235159586ff7689de8299aab1b20674201f17fe4d3fe980f9e220bb5a03888ed"
-      }
     }
   ]
 }

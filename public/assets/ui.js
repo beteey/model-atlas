@@ -45,11 +45,18 @@ function initReveal(targets) {
   const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
     if (!entry.isIntersecting) return;
     entry.target.classList.add('in'); io.unobserve(entry.target);
-  }), { rootMargin: '0px 0px -8% 0px' });
+  }), { rootMargin: '0px' });
+  const pending = [];
   targets.forEach((el) => {
     if (el.getBoundingClientRect().top < innerHeight) return; // 首屏内容不藏
-    el.classList.add('rv'); io.observe(el);
+    el.classList.add('rv'); io.observe(el); pending.push(el);
   });
+  const flushNearBottom = () => {
+    if (scrollY + innerHeight < document.documentElement.scrollHeight - 40) return;
+    pending.forEach((el) => { el.classList.add('in'); io.unobserve(el); });
+  };
+  addEventListener('scroll', flushNearBottom, { passive: true });
+  flushNearBottom();
 }
 
 // ---------- 时间地图：按住拖动，松手带一点惯性 ----------

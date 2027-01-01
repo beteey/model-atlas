@@ -5,8 +5,10 @@ const f = (d) => String(d).replace(/-/g, '.');
 const T = (d) => new Date(d + 'T00:00:00Z').getTime();
 const DAY = 864e5;
 const SRC_PREVIEW = 3; // 预测卡片上直接展示的来源条数，其余进详情
-const TRACK_TAIL = 220; // 时间轴右侧留白，容纳最后一个节点的标签
-const LABEL_ROWS = 4, LABEL_GAP = 10; // 时间地图每条泳道的标签行数与最小间距
+const TRACK_TAIL = 220, TRACK_PAD = 18; // 时间轴留白
+const LABEL_ROWS = 5, LABEL_GAP = 10; // 时间地图每条泳道的标签行数与最小间距
+const LEDGER_PREVIEW = 6; // 信源账本默认展示行数
+const STALE_FORECAST_DAYS = 30; // 过期超 30 天且官网未确认的旧传闻自动从预测区隐藏
 const DONE = ['已发布', '已取消', '取消'];
 const CLOSED = [...DONE, '发布暂缓', '已暂停'];
 
@@ -63,15 +65,17 @@ function init({ D, W, SITE }) {
     return d.toISOString().slice(0, 10);
   }
   const normModel = (s) => String(s || '').toLowerCase().replace(/[\s_\-\u2010-\u2015/]+/g, '');
+  const daysBetween = (from, to) => Math.round((T(to) - T(from)) / DAY);
   const forecastPublished = (x) => DONE.includes(x.status) || E.some((e) => e.vendor === x.vendor && normModel(e.name) === normModel(x.name));
+  const forecastStale = (x, today = TODAY) => Boolean(x.windowEnd && !CLOSED.includes(x.status) && daysBetween(x.windowEnd, today) > STALE_FORECAST_DAYS);
   function forecastState(x, today = TODAY) {
     const closed = CLOSED.includes(x.status);
     const overdue = Boolean(x.windowEnd && x.windowEnd < today && !closed);
     return {
       overdue,
-      status: overdue ? '窗口已过' : x.status,
+      status: overdue ? '已过期' : x.status,
       dateLabel: x.dateLabel,
-      notice: overdue ? `原窗口截止 ${f(x.windowEnd)}，官网暂无发布确认。` : '',
+      notice: overdue ? `原预测截止 ${f(x.windowEnd)}，官网暂未确认发布。` : '',
     };
   }
 
@@ -85,11 +89,11 @@ function init({ D, W, SITE }) {
     const rate = resolved ? (hit + partial * 0.5) / resolved : null;
     return { hit, partial, miss, pending, resolved, rate, enough: resolved >= minN };
   }
-  const rateText = (st) => st.resolved === 0 ? (st.pending ? `待比对 ${st.pending}` : '无记录') : st.enough ? `${Math.round(st.rate * 100)}%` : `${st.resolved}/${minN}`;
+  const rateText = (st) => st.resolved === 0 ? (st.pending ? `待比对 ${st.pending} 条` : '暂无记录') : st.enough ? `命中率 ${Math.round(st.rate * 100)}%` : `已结算 ${st.resolved} 条（满 ${minN} 条算命中率）`;
   const accountBadge = (id) => {
     const a = A[id]; if (!a) return '';
     const st = accountStats(a);
-    return `<span class="badge" title="${h(a.name)} 历史记录：命中 ${st.hit} · 部分 ${st.partial} · 未命中 ${st.miss} · 待比对 ${st.pending}">${h(a.handle || a.name)} · ${h(st.enough ? '命中率 ' + rateText(st) : rateText(st))}</span>`;
+    return `<span class="badge">${h(a.handle || a.name)}${st.enough ? ` · 命中率 ${Math.round(st.rate * 100)}%` : ''}</span>`;
   };
 
   $('#snap').textContent = f([D.checkedAt, D.historyCheckedAt, D.radarCheckedAt, W.checkedAt].filter(Boolean).sort().at(-1));
@@ -109,29 +113,45 @@ function init({ D, W, SITE }) {
   function radar() {
     $('#rf').innerHTML = RL.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${rf === k}">${t}</button>`).join('');
     const done = (x) => DONE.includes(x.status) ? 2 : CLOSED.includes(x.status) ? 1 : 0;
-    const L = D.forecasts.filter((x) => !forecastPublished(x) && (rf === 'all' || x.confidence === rf)).sort((a, b) => done(a) - done(b));
+    const L = D.forecasts.filter((x) => !forecastPublished(x) && !forecastStale(x) && (rf === 'all' || x.confidence === rf)).sort((a, b) => done(a) - done(b));
     $('#rg').innerHTML = L.length ? L.map((x, i) => {
       const state = forecastState(x), shownSources = x.sources.slice(0, SRC_PREVIEW), hidden = x.sources.length - shownSources.length;
-      const metaTime = state.overdue ? `${state.dateLabel} · 已过窗口` : state.dateLabel;
+      const metaTime = state.overdue ? `${state.dateLabel} · 已过期` : state.dateLabel;
       return `<article class="rc${done(x) === 2 ? ' closed' : ''}" style="--c:${V[x.vendor].color};--i:${i}"><details class="forecast-details"><summary><h3>${h(x.name)}</h3><div class="forecast-preview"><span>${h(V[x.vendor].name)}</span><span>${h(metaTime)}</span></div></summary><div class="forecast-body"><div class="meter">${[1, 2, 3].map((j) => `<i class="${j <= CL[x.confidence] ? 'on' : ''}"></i>`).join('')}&nbsp;${h(CONF_LABEL[x.confidence] || x.evidenceLabel)}</div><p>${h(x.summary)}</p><div class="src">${shownSources.map(forecastSrcLine).join('')}${hidden > 0 ? `<div class="more">+${hidden} 条来源</div>` : ''}</div><button class="btn" data-f="${h(x.id)}">详情</button></div></details></article>`;
-    }).join('') : '<p class="sub">暂无线索。</p>';
+    }).join('') : '<p class="sub">暂无进行中的预测线索。</p>';
   }
   $('#rf').onclick = (e) => { const k = e.target.dataset.k; if (k) { rf = k; radar(); } };
   $('#rg').onclick = (e) => { const k = e.target.dataset.f; if (k) openF(k); };
   radar();
 
-  // ---------- 观察名单 ----------
-  let wf = 'all';
+  // ---------- 观察名单（有记录的优先，默认收起空账号） ----------
+  let wf = 'all', showEmptyWatch = false;
   function watch() {
-    const vendorsInUse = D.vendors.filter((v) => (W.accounts || []).some((a) => (a.focus || []).includes(v.id)));
-    $('#wf').innerHTML = [['all', '全部账号'], ...vendorsInUse.map((v) => [v.id, v.name])].map(([k, t]) => `<button class="chip" data-w="${k}" aria-pressed="${wf === k}">${h(t)}</button>`).join('');
-    const L = (W.accounts || []).filter((a) => wf === 'all' || (a.focus || []).includes(wf));
+    const accounts = (W.accounts || []).slice().sort((p, q) => {
+      const sp = accountStats(p), sq = accountStats(q);
+      return (sq.resolved - sp.resolved) || (sq.pending - sp.pending) || ((q.trackRecord || []).length - (p.trackRecord || []).length);
+    });
+    const vendorsInUse = D.vendors.filter((v) => accounts.some((a) => (a.focus || []).includes(v.id)));
+    const emptyCount = accounts.filter((a) => !(a.trackRecord || []).length).length;
+    $('#wf').innerHTML = [
+      ['all', '全部'],
+      ...vendorsInUse.map((v) => [v.id, v.name]),
+    ].map(([k, t]) => `<button class="chip" data-w="${k}" aria-pressed="${wf === k}">${h(t)}</button>`).join('') +
+      (wf === 'all' && emptyCount > 0 ? `<button class="chip chip-ghost" data-w-empty="1" aria-pressed="${showEmptyWatch}">${showEmptyWatch ? '收起无记录账号' : `显示无记录账号（${emptyCount}）`}</button>` : '');
+    const L = accounts.filter((a) => {
+      if (wf !== 'all') return (a.focus || []).includes(wf);
+      return showEmptyWatch || (a.trackRecord || []).length > 0;
+    });
     $('#wg').innerHTML = L.length ? L.map((a, i) => {
       const st = accountStats(a);
-      return `<article class="wc" style="--i:${i}"><div class="meta"><span>${h(ACCOUNT_TYPE[a.type] || a.type)} · ${h(a.platform)}</span></div><h3>${h(a.name)}<small>${link(a.url, a.handle || a.url)}</small></h3><div class="rate"><b>${h(rateText(st))}</b><small>${st.resolved ? `${st.hit} 命中 · ${st.partial} 部分 · ${st.miss} 未中${st.pending ? ` · ${st.pending} 待比对` : ''}` : ''}</small></div><div class="focus">${(a.focus || []).map((v) => `<span style="color:${V[v]?.color || 'inherit'}">${h(V[v]?.name || v)}</span>`).join('')}</div><button class="btn" data-a="${a.id}">历史说法</button></article>`;
-    }).join('') : '<p class="sub">这一厂商暂无跟踪账号。</p>';
+      const detail = st.resolved ? `${st.hit} 命中 · ${st.partial} 部分 · ${st.miss} 未中${st.pending ? ` · ${st.pending} 待比对` : ''}` : '';
+      return `<article class="wc" style="--i:${i}"><div class="meta"><span>${h(ACCOUNT_TYPE[a.type] || a.type)} · ${h(a.platform)}</span></div><h3>${h(a.name)}<small>${link(a.url, a.handle || a.url)}</small></h3><div class="rate"><b>${h(rateText(st))}</b>${detail ? `<small>${h(detail)}</small>` : ''}</div><div class="focus">${(a.focus || []).map((v) => `<span style="color:${V[v]?.color || 'inherit'}">${h(V[v]?.name || v)}</span>`).join('')}</div><button class="btn" data-a="${a.id}">历史说法</button></article>`;
+    }).join('') : '<p class="sub">暂无跟踪账号。</p>';
   }
-  $('#wf').onclick = (e) => { const k = e.target.dataset.w; if (k) { wf = k; watch(); } };
+  $('#wf').onclick = (e) => {
+    if (e.target.dataset.wEmpty) { showEmptyWatch = !showEmptyWatch; watch(); return; }
+    const k = e.target.dataset.w; if (k) { wf = k; watch(); }
+  };
   $('#wg').onclick = (e) => { const k = e.target.dataset.a; if (k) openA(k); };
   watch();
 
@@ -149,7 +169,7 @@ function init({ D, W, SITE }) {
   function items() {
     const q = S.q.trim().toLowerCase(), start = rangeStart();
     const a = E.filter((e) => e.date >= start && (S.tier === 'all' || e.milestone || q) && shown(e.vendor) && (!q || (e.name + V[e.vendor].name + V[e.vendor].zh + e.tags.join('') + e.summary).toLowerCase().includes(q)));
-    const b = D.forecasts.filter((x) => x.windowEnd && x.windowEnd >= start && !forecastPublished(x) && shown(x.vendor) && (!q || (x.name + V[x.vendor].name).toLowerCase().includes(q)));
+    const b = D.forecasts.filter((x) => x.windowEnd && x.windowEnd >= start && !forecastPublished(x) && !forecastStale(x) && shown(x.vendor) && (!q || (x.name + V[x.vendor].name).toLowerCase().includes(q)));
     return [a, b];
   }
   const labelWidth = (s) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 12 : 6.8), 12);
@@ -163,22 +183,27 @@ function init({ D, W, SITE }) {
       return;
     }
     const s0 = rangeStart(), end = rangeEnd(), ppd = S.range === 'all' ? .9 : 2.4, x0 = T(s0);
-    const W_ = Math.round((T(end) - x0) / DAY * ppd), X = (d) => Math.round((T(d) - x0) / DAY * ppd);
+    const W_ = Math.round((T(end) - x0) / DAY * ppd), X = (d) => TRACK_PAD + Math.round((T(d) - x0) / DAY * ppd);
     let ticks = '';
     for (let yy = +s0.slice(0, 4); yy <= +end.slice(0, 4); yy++) for (const m of S.range === 'all' ? [1, 7] : [1, 4, 7, 10]) {
       const d = `${yy}-${String(m).padStart(2, '0')}-01`;
       if (d >= s0 && d <= end) ticks += `<div class="tick" style="left:${X(d)}px">${m === 1 ? yy : yy + '.' + m}</div>`;
     }
+    const shortKind = (k) => /预览|限量/.test(k) ? '预览' : /权重/.test(k) ? '权重' : /API/.test(k) ? 'API' : /宣布/.test(k) ? '官宣' : '';
     const lanes = D.vendors.filter((v) => a.some((e) => e.vendor === v.id && T(e.date) >= x0) || b.some((x) => x.vendor === v.id)).map((v) => {
+      const ve = a.filter((e) => e.vendor === v.id && T(e.date) >= x0);
+      const nameCounts = {};
+      ve.forEach((e) => { nameCounts[e.name] = (nameCounts[e.name] || 0) + 1; });
       const rowEnds = Array(LABEL_ROWS).fill(-Infinity);
       const mk = (o, cls, id, d, nm) => {
-        const x = X(d), label = id[0] === 'f' ? `${o.name} · ${forecastState(o).status}` : `${nm} ${f(d)}`;
+        const x = X(d), label = id[0] === 'f' ? `${o.name} · ${forecastState(o).status}` : `${o.name} ${f(d)} · ${o.kind}`;
         const free = rowEnds.findIndex((end) => end + LABEL_GAP <= x), lv = free >= 0 ? free : rowEnds.indexOf(Math.min(...rowEnds));
         rowEnds[lv] = x + labelWidth(nm);
-        return `<button class="ev ${cls}" style="left:${x}px;--c:${v.color};--y:${20 + lv * 19}px;--d:${Math.round(x / W_ * 500)}ms" data-${id[0]}="${id[1]}" aria-label="${h(label)}" title="${h(label)}"><i></i><span>${h(nm)}</span></button>`;
+        return `<button class="ev ${cls}" style="left:${x}px;--c:${v.color};--y:${20 + lv * 17}px;--d:${Math.round(x / W_ * 500)}ms" data-${id[0]}="${id[1]}" aria-label="${h(label)}" title="${h(label)}"><i></i><span>${h(nm)}</span></button>`;
       };
-      const evs = [...a.filter((e) => e.vendor === v.id && T(e.date) >= x0).map((e) => [e.date, e, 0]), ...b.filter((x) => x.vendor === v.id).map((x) => [x.windowEnd, x, 1])].sort((p, q) => p[0].localeCompare(q[0]));
-      return `<div class="lane"><div class="ln" style="color:${v.color}">${h(v.name)}<small>${h(v.zh)}</small></div><div class="track" style="width:${W_ + TRACK_TAIL}px">${ticks}<div class="today" style="left:${X(TODAY)}px" aria-label="今天 ${f(TODAY)}"></div>${evs.map(([d, o, fc]) => fc ? mk(o, 'fc', ['f', o.id], d, o.name + (forecastState(o).overdue ? '（已过）' : '（预期）')) : mk(o, o.audit.status === 'verified' ? '' : 'bk', ['e', o.id], d, o.name)).join('')}</div></div>`;
+      const labelOf = (e) => { const sk = nameCounts[e.name] > 1 ? shortKind(e.kind) : ''; return sk ? `${e.name}（${sk}）` : e.name; };
+      const evs = [...ve.map((e) => [e.date, e, 0]), ...b.filter((x) => x.vendor === v.id).map((x) => [x.windowEnd, x, 1])].sort((p, q) => p[0].localeCompare(q[0]));
+      return `<div class="lane"><div class="ln" style="color:${v.color}">${h(v.name)}<small>${h(v.zh)}</small></div><div class="track" style="width:${TRACK_PAD + W_ + TRACK_TAIL}px">${ticks}<div class="today" style="left:${X(TODAY)}px" aria-label="今天 ${f(TODAY)}"></div>${evs.map(([d, o, fc]) => fc ? mk(o, 'fc', ['f', o.id], d, o.name + (forecastState(o).overdue ? '（已过期）' : '（预期）')) : mk(o, o.audit.status === 'verified' ? '' : 'bk', ['e', o.id], d, labelOf(o))).join('')}</div></div>`;
     }).join('');
     $('#sc').innerHTML = lanes || '<p class="sub" style="padding:20px">没有匹配的记录。</p>';
     const sc = $('#sc'); sc.classList.toggle('anim', animate); sc.scrollLeft = X(TODAY) - sc.clientWidth * .6 + 112;
@@ -191,13 +216,17 @@ function init({ D, W, SITE }) {
   const open = (e) => { const t = e.target.closest('[data-e],[data-f]'); if (!t) return; t.dataset.e ? openE(t.dataset.e) : openF(t.dataset.f); };
   $('#sc').onclick = open; $('#ls').onclick = open; draw();
 
-  // ---------- 账本 ----------
-  let lf = 'all';
+  // ---------- 账本（默认只显示最近 6 条） ----------
+  let lf = 'all', ledgerExpanded = false;
   function ledger() {
+    const filtered = E.filter((e) => lf === 'all' || e.audit.status === lf);
+    const shown = ledgerExpanded ? filtered : filtered.slice(0, LEDGER_PREVIEW);
     $('#lf').innerHTML = [['all', '全部'], ['verified', '已核验'], ['blocked', '待复核']].map(([k, t]) => `<button class="chip" data-s="${k}" aria-pressed="${lf === k}">${t}</button>`).join('');
-    $('#lb').innerHTML = E.filter((e) => lf === 'all' || e.audit.status === lf).map((e) => `<tr data-e="${e.id}"><td>${f(e.date)}</td><td>${h(V[e.vendor].name)}</td><td><b>${h(e.name)}</b> <span style="color:var(--mute)">${h(e.kind)}${e.milestone ? ' · 重要节点' : ''}</span></td><td>${h(tier(e))}</td><td>${h(e.audit.method)}</td><td class="ck">${ck(e.audit.support)}</td><td>${e.archiveUrl ? archiveLink(e) : '<span style="color:var(--mute)">—</span>'}</td><td>${chip(e.audit.status)}</td></tr>`).join('');
+    $('#lb').innerHTML = shown.map((e) => `<tr data-e="${e.id}"><td>${f(e.date)}</td><td>${h(V[e.vendor].name)}</td><td class="model-cell"><b>${h(e.name)}</b> <span style="color:var(--mute)">${h(e.kind)}${e.milestone ? ' · 重要节点' : ''}</span></td><td>${h(tier(e))}</td><td>${chip(e.audit.status)}</td></tr>`).join('');
+    $('#lm').innerHTML = filtered.length > LEDGER_PREVIEW ? `<button class="btn-more" data-lm="1">${ledgerExpanded ? '收起' : `展开全部（${filtered.length}）`}</button>` : '';
   }
-  $('#lf').onclick = (e) => { if (e.target.dataset.s) { lf = e.target.dataset.s; ledger(); } };
+  $('#lf').onclick = (e) => { if (e.target.dataset.s) { lf = e.target.dataset.s; ledgerExpanded = false; ledger(); } };
+  $('#lm').onclick = (e) => { if (e.target.dataset.lm) { ledgerExpanded = !ledgerExpanded; ledger(); } };
   $('#lb').onclick = open; ledger();
 
   // ---------- 详情弹窗 ----------

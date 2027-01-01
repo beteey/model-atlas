@@ -7,7 +7,7 @@ const RELEASE = /\b(?:introducing|welcome|announc\w*|releas\w*|launch\w*|unveil\
 const FOUNDATION = /\b(?:(?:large )?language|foundation|reasoning|coding|multimodal) models?\b|\bnew (?:open )?models?\b|\b\d+(?:\.\d+)?[bm]\s+(?:open(?:[ -]weight)?\s+)?models?\b|大模型|语言模型|基础模型|推理模型|多模态模型/i;
 const FUTURE = /\b(?:upcoming|next[ -]gen\w*|roadmap|rumou?r\w*|leak\w*|delay\w*|expected|coming|training)\b|即将|预计|传闻|爆料|路线图|下一代|暂缓|延期|训练中/i;
 const SECONDARY = /\b(?:how\b|guide|tutorial|benchmark\w*|comparison|versus|vs\.?|fine[ -]tun\w*|system card|safely|responsibly|helps?|case stud\w*|customer stor\w*|matches?|powered by|using)\b|closing in on|指南|教程|测评|评测|对比|微调|应用案例|帮助|赋能/i;
-const NON_MODEL = /\b(?:acquir\w*|funding|raises?|invests?|hires?|hiring|joins?|office|partnership|advertis\w*|ad stack|ads|signups|conference|summit|webinar|mission|program|plugin|mini app|robot(?:ics)?|music|speech|ocr|embedding|classifier|image generation|video generation)\b|qwen[ -]?\d+(?:\.\d+)*[ -]?guard|融资|收购|招聘|任命|合作|广告|峰会|会议|办公室|插件|小程序|机器人|图像生成|视频生成|语音合成/i;
+const NON_MODEL = /\b(?:acquir\w*|funding|raises?|invests?|hires?|hiring|joins?|office|partnership|advertis\w*|ad stack|ads|signups|conference|summit|webinar|mission|program|plugin|mini app|robot(?:ics)?|music|speech|voice|audio|tts|asr|realtime|live\s+translate|ocr|embedding|classifier|image generation)\b|qwen[ -]?\d+(?:\.\d+)*[ -]?guard|融资|收购|招聘|任命|合作|广告|峰会|会议|办公室|插件|小程序|机器人|图像生成|语音|音频|实时对话|语音合成/i;
 
 function originalOfficial(candidate, registry) {
   return (candidate.sources || []).some(entry => {
