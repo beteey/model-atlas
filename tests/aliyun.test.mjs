@@ -17,6 +17,7 @@ test('credentials only go to approved HTTPS Aliyun endpoints; errors do not echo
   assert.throws(() => aliyunConfig({ DASHSCOPE_API_KEY: 'x', ALIYUN_BASE_URL: 'https://evil.example/compatible-mode/v1' }));
   assert.throws(() => aliyunConfig({ DASHSCOPE_API_KEY: 'x', ALIYUN_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1?secret=x' }));
   await assert.rejects(requestAliyun(config, 'responses', {}, async () => new Response('test-secret', { status: 401 })), e => e.message.includes('401') && !e.message.includes('test-secret'));
+  await assert.rejects(requestAliyun(config, 'responses', {}, async () => new Response(JSON.stringify({ code: 'Arrearage', message: 'test-secret' }), { status: 400 })), e => e.code === 'Arrearage' && e.message.includes('欠费') && !e.message.includes('test-secret'));
 });
 
 test('real reviewer result passes independent second read; fabricated quotes fail closed', async () => {

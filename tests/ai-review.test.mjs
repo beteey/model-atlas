@@ -160,3 +160,42 @@ test('evidence guardrail blocks hallucinated quotes and future historical dates 
   assert.equal(futureDateOut.queue.candidates[0].status, 'pending');
   assert.equal(futureDateOut.queue.candidates[0].aiReview.status, 'rejected_by_guard');
 });
+
+test('guardrail accepts equivalent Unicode hyphens and skips non-publishable community sources', async () => {
+  const html = '<article><h1>Introducing GPT\u20116.3 Astra</h1><p>GPT\u20116.3 Astra is available today through the API. Released December 11, 2026. Developers can now use it.</p></article>';
+  const out = await aiReviewCandidates(makeFixture({
+    now: new Date('2027-01-01T00:00:00Z'),
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: html }; },
+    reviewer: async ({ article, source }) => ({
+      action: 'publish',
+      mode: 'ai',
+      aiModel: 'mock-llm-v1',
+      reason: 'AI normalized Unicode hyphen to ASCII hyphen',
+      record: { id: 'ai-gpt63-astra', type: 'event', vendor: 'openai', name: 'GPT-6.3 Astra', kind: 'API 上线', date: '2026-12-11', summary: 'API available.' },
+      evidence: {
+        registryId: source.id,
+        url: article.url,
+        contentHash: article.contentHash,
+        quotes: { modelName: 'GPT\u20116.3 Astra', eventType: 'GPT-6.3 Astra is available today through the API.', eventDate: 'Released December 11, 2026.' },
+        note: 'Official announcement with non-breaking hyphen',
+        checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    }),
+  }));
+  assert.equal(out.report.published, 1);
+  assert.equal(out.report.rejectedByGuard, 0);
+
+  let called = 0;
+  const communityRegistry = {
+    sources: [{ id: 'community', name: 'Community Feed', vendor: null, sourceType: 'community', evidencePrefixes: ['https://community.example/'] }],
+  };
+  const skipped = await aiReviewCandidates(makeFixture({
+    registry: communityRegistry,
+    candidate: { canonicalUrl: 'https://community.example/post', sources: [{ registryId: 'community', url: 'https://community.example/post' }] },
+    fetchText: async () => { called++; throw new Error('should not fetch community source'); },
+    reviewer: async () => { called++; throw new Error('should not invoke reviewer for community source'); },
+  }));
+  assert.equal(called, 0);
+  assert.equal(skipped.report.skipped, 1);
+  assert.equal(skipped.queue.candidates[0].aiReview.code, 'non_publishable_source');
+});

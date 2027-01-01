@@ -17,6 +17,13 @@ const fail = message => { throw new Error(message); };
 export const today = (now = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
 export const normalize = s => String(s || '').replace(/\s+/g, ' ').trim();
+const normalizeMatch = s => normalize(s)
+  .replace(/[\u2010-\u2015\u2212\uFE58\uFE63\uFF0D]/g, '-')
+  .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+  .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+  .replace(/[\u00A0\u200B-\u200D\uFEFF]/g, ' ')
+  .replace(/\s+/g, ' ')
+  .trim();
 
 export function articleText(html) {
   let body = html.replace(/<(script|style|noscript)\b[^>]*>[\s\S]*?<\/\1>/gi, ' ');
@@ -80,14 +87,15 @@ export function applyDecision({ queue, atlas, registry, decision, evidence, acto
   for (const field of ['name', 'kind', 'summary']) if (!normalize(r[field]) || r[field].length > 2000) fail(`缺少或过长的 ${field}`);
   if (!normalize(e.note)) fail('请说明证据支持的事实');
   if (!['event', 'forecast'].includes(r.type)) fail('必须选择历史事件或未来线索');
+  const matchBody = normalizeMatch(body);
   for (const key of ['modelName', 'eventType', 'eventDate']) {
     // No date assertion is made when a forecast's window is explicitly unknown.
     if (key === 'eventDate' && r.type === 'forecast' && !r.windowStart && !r.windowEnd) continue;
     const quote = normalize(e.quotes?.[key]);
     if (e.checks?.[key] !== true || quote.length < 4 || quote.length > 1200) fail(`请核对并填写 ${key} 原文摘录`);
-    if (!body.includes(quote)) fail(`${key} 摘录不在原文中`);
+    if (!matchBody.includes(normalizeMatch(quote))) fail(`${key} 摘录不在原文中`);
   }
-  if (!normalize(e.quotes.modelName).toLowerCase().includes(normalize(r.name).toLowerCase())) fail('模型名称必须与原文摘录一致');
+  if (!normalizeMatch(e.quotes.modelName).toLowerCase().includes(normalizeMatch(r.name).toLowerCase())) fail('模型名称必须与原文摘录一致');
   if (source.sourceType === 'official' && source.vendor !== r.vendor) fail('官方原文所属厂商与模型不一致');
   const receiptMode = d.mode || (actor === 'model-atlas-ai' ? 'ai' : 'manual');
   const method = receiptMode === 'ai'
@@ -443,7 +451,11 @@ export async function aiReviewCandidates({ queue, atlas, registry, fetchText = f
       const index = cursor++;
       const { candidate, source } = tasks[index];
       if (!source) {
-        outcomes[index] = { kind: 'skipped' };
+        outcomes[index] = { kind: 'skipped', code: 'unverifiable_source', reason: '来源不在可核验原文范围内，跳过 AI 审核' };
+        continue;
+      }
+      if (!['official', 'paper', 'media'].includes(source.sourceType)) {
+        outcomes[index] = { kind: 'skipped', code: 'non_publishable_source', reason: '社区或聚合来源仅作线索发现，不直接进入 AI 发布审核' };
         continue;
       }
       const validateUrl = url => sourceFor(registry, source.id, url);
@@ -477,7 +489,7 @@ export async function aiReviewCandidates({ queue, atlas, registry, fetchText = f
     report.checked++;
 
     if (outcome.kind === 'skipped') {
-      aiPatches.set(candidate.id, stamp({ status: 'skipped', code: 'unverifiable_source', reason: '来源不在可核验原文范围内，跳过 AI 审核' }, candidate));
+      aiPatches.set(candidate.id, stamp({ status: 'skipped', code: outcome.code || 'unverifiable_source', reason: outcome.reason || '来源不在可核验原文范围内，跳过 AI 审核' }, candidate));
       report.skipped++;
       continue;
     }
