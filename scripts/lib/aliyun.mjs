@@ -24,7 +24,7 @@ export function aliyunConfig(env = process.env) {
   if (u.protocol !== 'https:' || u.username || u.password || u.port || u.search || u.hash ||
       !/^(?:dashscope(?:-intl|-us)?\.aliyuncs\.com|[a-z0-9-]+\.[a-z0-9-]+\.maas\.aliyuncs\.com)$/.test(u.hostname) ||
       u.pathname !== '/compatible-mode/v1') throw new Error('ALIYUN_BASE_URL 必须是阿里云 HTTPS OpenAI 兼容地址');
-  const reviewModels = parseModelList(env.ALIYUN_REVIEW_MODEL, env.ALIYUN_REVIEW_FALLBACK_MODELS, 'qwen-plus');
+  const reviewModels = parseModelList(env.ALIYUN_REVIEW_MODEL, env.ALIYUN_REVIEW_FALLBACK_MODELS, 'qwen4-35b-a3b');
   const searchModels = parseModelList(env.ALIYUN_SEARCH_MODEL, env.ALIYUN_SEARCH_FALLBACK_MODELS, 'qwen4-max');
   return { apiKey, baseUrl, reviewModel: reviewModels[0], reviewModels, searchModel: searchModels[0], searchModels };
 }

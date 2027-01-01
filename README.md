@@ -70,7 +70,7 @@ npm run review                # 默认只输出占位报告，不写回正式数
 
 本地人工审核页面和服务器已移除，`npm run review` 不再启动浏览器后台。`review:apply` 保留为同一命令入口的别名，不再接收旧版人工审核请求。
 
-**真实 AI 审核（阿里云百炼）**：把 `.env.example` 复制为 `.env.local` 并填写 `DASHSCOPE_API_KEY`、`ALIYUN_BASE_URL`（阿里云 HTTPS 兼容地址）后，`npm run review` 会自动改用阿里云模型审核（默认 `qwen-plus`）。`ALIYUN_REVIEW_MODEL` / `ALIYUN_SEARCH_MODEL` 支持填逗号分隔的模型列表（例如 `qwen-plus,qwen-turbo,qwen-max`），也可用 `ALIYUN_REVIEW_FALLBACK_MODELS` / `ALIYUN_SEARCH_FALLBACK_MODELS` 单独配置备用模型；当某个模型遇到限额/无权限/不存在（HTTP 403、404、429）时，本轮自动切换到下一个模型并记住已耗尽的模型，遇到临时故障（5xx）仅本次尝试切换，密钥错误（401）会立即报错不切换。没有密钥时仍是占位模式；加 `--simulate` 则始终使用本地规则模拟。云端需在仓库 Secrets 配置 `DASHSCOPE_API_KEY`，在 Variables 配置 `ALIYUN_BASE_URL` 等。无论哪种模式，AI 给出的“发布”结论都必须通过原文摘录、二次读取和日期校验才会入库。
+**真实 AI 审核（阿里云百炼）**：把 `.env.example` 复制为 `.env.local` 并填写 `DASHSCOPE_API_KEY`、`ALIYUN_BASE_URL`（阿里云 HTTPS 兼容地址）后，`npm run review` 会自动改用阿里云模型审核（默认 `qwen4-35b-a3b`）。`ALIYUN_REVIEW_MODEL` / `ALIYUN_SEARCH_MODEL` 支持填逗号分隔的模型列表（例如 `qwen4-35b-a3b,qwen4-max`），也可用 `ALIYUN_REVIEW_FALLBACK_MODELS` / `ALIYUN_SEARCH_FALLBACK_MODELS` 单独配置备用模型；当某个模型遇到限额/无权限/不存在（HTTP 403、404、429）时，本轮自动切换到下一个模型并记住已耗尽的模型，遇到临时故障（5xx）仅本次尝试切换，密钥错误（401）会立即报错不切换。没有密钥时仍是占位模式；加 `--simulate` 则始终使用本地规则模拟。云端需在仓库 Secrets 配置 `DASHSCOPE_API_KEY`，在 Variables 配置 `ALIYUN_BASE_URL` 等。无论哪种模式，AI 给出的“发布”结论都必须通过原文摘录、二次读取和日期校验才会入库。
 
 **联网补查**：`npm run search`（预览用 `npm run search:preview`）让阿里云联网搜索模型（默认 `qwen4-max`，可用 `ALIYUN_SEARCH_MODEL` 更换）搜索未结案的预测线索和最近七天的新模型。搜到的链接只有落在 `sources.json` 已登记的可核验范围内才会进入待审队列，其余直接丢弃；搜索结果本身不算证据。每轮最多 `AI_SEARCH_LIMIT`（默认 3，范围 1–12）个查询，没有密钥时云端自动跳过。
 

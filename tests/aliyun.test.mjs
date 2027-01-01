@@ -26,13 +26,13 @@ test('real reviewer result passes independent second read; fabricated quotes fai
     assert.equal(options.redirect, 'error');
     const request = JSON.parse(options.body);
     assert.equal(request.enable_search, undefined);
-    assert.equal(request.model, 'qwen-plus');
+    assert.equal(request.model, 'qwen4-35b-a3b');
     return response({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify(current) } }] });
   });
   const input = { queue, atlas, registry, reviewer, now: new Date('2026-11-17T04:00:00Z'), epochStart: '2022-11-01', fetchText: async () => { calls++; return { url, text: body }; } };
   const good = await aiReviewCandidates(input);
   assert.equal(good.report.published, 1); assert.equal(calls, 2);
-  assert.equal(good.atlas.events[0].pipelineReview.aiModel, 'qwen-plus');
+  assert.equal(good.atlas.events[0].pipelineReview.aiModel, 'qwen4-35b-a3b');
   current.evidence.quotes.eventType = 'Invented release sentence';
   const bad = await aiReviewCandidates(input);
   assert.equal(bad.report.published, 0); assert.equal(bad.report.rejectedByGuard, 1);
