@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-17",
+  "checkedAt": "2027-01-01",
   "rules": {
     "hitWindowDays": 7,
     "minResolvedForRate": 5,
@@ -62,8 +62,11 @@
           "claimUrl": "https://x.com/testingcatalog/status/2118644436917793116",
           "claimedAt": "2026-11-06",
           "windowEnd": "2026-11-13",
-          "outcome": "pending",
-          "note": "原帖带问号；11 月 6 日当天没有官方发布。"
+          "outcome": "partial",
+          "note": "模型确实存在且发布，但实际日期为 2026-11-17，距 11-06 超过 7 天。",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "eventId": "gpt62-astra-sol"
         },
         {
           "claim": "Claude Fable 5.5 “soon”",
@@ -133,16 +136,22 @@
           "claimUrl": "https://x.com/kimmonismus/status/2116846125126693368",
           "claimedAt": "2026-11-01",
           "windowEnd": "2026-11-08",
-          "outcome": "pending",
-          "note": "转述他人消息；7 天窗口内没有官方发布，待按规则在窗口过期 30 天后定案。"
+          "outcome": "partial",
+          "note": "实际发布日为 2026-11-17，超出 11-08 窗口 9 天。",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "eventId": "gpt62-astra-sol"
         },
         {
           "claim": "GPT-6.2 “今天发布”",
           "claimUrl": "https://x.com/kimmonismus/status/2118585457076248628",
           "claimedAt": "2026-11-06",
           "windowEnd": "2026-11-13",
-          "outcome": "pending",
-          "note": "11 月 6 日当天没有官方发布。"
+          "outcome": "partial",
+          "note": "模型名称一致，但实际发布日为 2026-11-17，较 11-06 晚 11 天。",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "eventId": "gpt62-astra-sol"
         }
       ]
     },
@@ -203,36 +212,49 @@
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-15",
-          "outcome": "pending"
+          "outcome": "partial",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "eventId": "gpt62-astra-sol",
+          "note": "实际发布日为 2026-11-17，超出窗口 2 天。"
         },
         {
           "claim": "GPT-6.2 Sol 在 11 月 10–15 日发布",
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-15",
-          "outcome": "pending"
+          "outcome": "partial",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "eventId": "gpt62-astra-sol",
+          "note": "实际发布日为 2026-11-17，超出窗口 2 天。"
         },
         {
           "claim": "Grok 4.8 在 11 月 19–30 日发布",
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-30",
-          "outcome": "pending"
+          "outcome": "miss",
+          "resolvedAt": "2027-01-01",
+          "note": "过期超过 30 天，官网未见 Grok 4.8 发布，已直接推出 Grok 5 Beta。"
         },
         {
           "claim": "Claude Fable 5.5 在 11 月发布，可能在 30 日前后",
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-30",
-          "outcome": "pending",
-          "note": "11 月 9 日官方发布的是 Fable 5.2。"
+          "outcome": "miss",
+          "note": "过期超过 30 天，Anthropic 官网未见 Fable 5.5 发布。",
+          "resolvedAt": "2027-01-01"
         },
         {
           "claim": "DeepSeek V4.1 Pro 在 11 月 12 日前后发布",
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-11-19",
-          "outcome": "pending"
+          "outcome": "miss",
+          "resolvedAt": "2027-01-01",
+          "note": "过期超过 30 天，DeepSeek 官方更新日志未见 V4.1 Pro 发布。"
         },
         {
           "claim": "Qwen 4 Max 在 11 月 16 日前后发布",
@@ -261,7 +283,11 @@
           "claimUrl": "https://x.com/mark_k/status/2117323044213625181",
           "claimedAt": "2026-11-03",
           "windowEnd": "2026-12-31",
-          "outcome": "pending"
+          "outcome": "hit",
+          "resolvedAt": "2027-01-01",
+          "evidenceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "eventId": "claude-opus-56",
+          "note": "Anthropic 官方于 2026-12-21 发布，命中预测窗口。"
         }
       ]
     }

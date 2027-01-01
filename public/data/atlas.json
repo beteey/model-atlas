@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-11-17",
-  "historyCheckedAt": "2026-11-11",
-  "radarCheckedAt": "2026-11-11",
+  "checkedAt": "2027-01-01",
+  "historyCheckedAt": "2027-01-01",
+  "radarCheckedAt": "2027-01-01",
   "vendors": [
     {
       "id": "openai",
@@ -82,6 +82,170 @@
     }
   ],
   "events": [
+    {
+      "id": "dsv41-flash-1214",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4.1-Flash-1214",
+      "date": "2026-12-14",
+      "kind": "正式发布 / API 上线",
+      "summary": "DeepSeek V4.1 Flash 更新至 1214 版本，强化长程 Agent 执行与并行工具调用，Web、App 与 API 同步上线。",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "sourceType": "official",
+      "tags": [
+        "API",
+        "智能体"
+      ],
+      "milestone": false,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "DeepSeek 官方更新日志（2026-12-14）确认 DeepSeek-V4.1-Flash-1214 已在 Web、App 与 API 上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 DeepSeek 官方更新日志"
+      }
+    },
+    {
+      "id": "grok5-beta",
+      "vendor": "xai",
+      "name": "Grok 5 Beta",
+      "date": "2026-12-31",
+      "kind": "预览开放",
+      "summary": "SpaceX Super Intelligence（原 xAI，x.ai 跳转至 spacexsi.com）推出 Grok 5 Beta，主打编程、工程与知识工作。",
+      "url": "https://spacexsi.com/news/grok-5",
+      "sourceType": "official",
+      "tags": [
+        "旗舰",
+        "预览"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "x.ai 跳转后的官网 spacexsi.com（日期 2026-12-31）发布 Introducing Grok 5，确认开启 Beta。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 x.ai 跳转后的官网公告正文"
+      }
+    },
+    {
+      "id": "claude-sonnet-56",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 5.6",
+      "date": "2026-12-21",
+      "kind": "正式发布 / API 上线",
+      "summary": "与 Opus 5.6 同步推出，面向高频编程与日常工作流，与 Sonnet 5.5 维持同等定价。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sourceType": "official",
+      "tags": [
+        "API",
+        "编程"
+      ],
+      "milestone": false,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "Anthropic 官方公告（2026-12-21）确认 Claude Sonnet 5.6 同步上线并维持 Sonnet 5.5 同等单价。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 Anthropic 官方公告正文"
+      }
+    },
+    {
+      "id": "claude-opus-56",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5.6",
+      "date": "2026-12-21",
+      "kind": "正式发布 / API 上线",
+      "summary": "Anthropic 旗舰升级，强化编程、视觉与空间理解能力，与 Opus 5.5 维持同等定价，同步上线 Claude Duet 与 API。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "sourceType": "official",
+      "tags": [
+        "旗舰",
+        "API",
+        "多模态"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "Anthropic 官方公告（2026-12-21）确认 Claude Opus 5.6 正式推出并按与 Opus 5.5 相同价格开放。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 Anthropic 官方公告正文"
+      }
+    },
+    {
+      "id": "gpt63-astra",
+      "vendor": "openai",
+      "name": "GPT-6.3 Astra",
+      "date": "2026-12-11",
+      "kind": "正式发布 / API 上线",
+      "summary": "OpenAI 新一代旗舰模型，在编程、视觉设计与专业任务上全面升级，并在 Codex 与 Responses API 中上线 persistent mode。",
+      "url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "sourceType": "official",
+      "tags": [
+        "旗舰",
+        "API",
+        "智能体"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "OpenAI 官方公告及 RSS（pubDate: 2026-12-11）确认 GPT-6.3 Astra 已发布并开放 API 与 Codex 持久模式。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 OpenAI 官方公告正文与 RSS"
+      }
+    },
+    {
+      "id": "gpt62-astra-sol",
+      "vendor": "openai",
+      "name": "GPT-6.2 Astra / Sol",
+      "date": "2026-11-17",
+      "kind": "正式发布 / API 上线",
+      "summary": "OpenAI 推出面向复杂专业工作的 GPT-6.2 Astra 与面向日常高效任务的 GPT-6.2 Sol，同步开放 ChatGPT Work 与 API。",
+      "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+      "sourceType": "official",
+      "tags": [
+        "旗舰",
+        "API"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-01",
+        "verifiedAt": "2027-01-01",
+        "supports": "OpenAI 官方公告及 RSS（pubDate: 2026-11-17）确认 GPT-6.2 Astra 与 GPT-6.2 Sol 已正式推出并开放 API。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 OpenAI 官方公告正文与 RSS"
+      }
+    },
     {
       "id": "chatgpt",
       "vendor": "openai",
@@ -1628,18 +1792,28 @@
     {
       "confidence": "community",
       "evidenceLabel": "社区线索 · 未证实",
-      "status": "未官宣",
-      "checkedAt": "2026-11-10",
+      "status": "已发布",
+      "checkedAt": "2027-01-01",
       "id": "gpt62",
       "vendor": "openai",
       "name": "GPT-6.2 Astra / Sol",
       "kind": "模型发布",
-      "dateLabel": "传闻 11 月中旬前",
+      "dateLabel": "已于 11 月 17 日发布",
       "dateDetail": "社区传闻：Astra 11 月 2–15 日，Sol 11 月 10–15 日；官方未确认",
       "windowStart": "2026-11-02",
       "windowEnd": "2026-11-15",
       "summary": "目前信号最密集的一条线索。11 月 1 日起有用户在 Codex 用量统计里看到 gpt-6.2-astra 这个模型 ID，TestingCatalog 判断是灰度或 A/B 测试。多个账号押 11 月 6 日发布，当天没有发生。OpenAI 没有在任何官方渠道提到 GPT-6.2，模型 ID 出现在服务端也不等于发布日期。",
       "sources": [
+        {
+          "title": "OpenAI · Introducing GPT-6.2 Astra and Sol",
+          "url": "https://openai.com/index/introducing-gpt-6-2-astra-sol/",
+          "sourceType": "official",
+          "publishedAt": "2026-11-17",
+          "verification": "verified",
+          "verifiedAt": "2027-01-01",
+          "method": "直接 HTTPS 读取 OpenAI 官方公告正文与 RSS",
+          "supports": "确认 GPT-6.2 Astra 与 Sol 已正式发布。"
+        },
         {
           "title": "TestingCatalog · GPT-6.2 Astra 出现在 Codex 用量统计",
           "url": "https://www.testingcatalog.com/gpt-6-2-astra-appears-codex-usage/",
@@ -1710,6 +1884,10 @@
         {
           "date": "2026-11-10",
           "text": "建档。四条 X 原帖与一篇 TestingCatalog 文章均已直接读取；11 月 6 日的“今天发布”说法没有兑现，已记入对应账号的历史说法。OpenAI 新闻页本次因访问限制未能读取，官方侧是否有公告以第三方转述为准，不计入证据。"
+        },
+        {
+          "date": "2027-01-01",
+          "text": "OpenAI 官方已于 2026-11-17 正式发布 GPT-6.2 Astra 与 Sol（并于 2026-12-11 发布 GPT-6.3 Astra），关闭预测。"
         }
       ]
     },
@@ -2101,18 +2279,28 @@
     {
       "confidence": "community",
       "evidenceLabel": "社区线索 · 未证实",
-      "status": "未官宣",
-      "checkedAt": "2026-11-10",
+      "status": "已取消",
+      "checkedAt": "2027-01-01",
       "id": "grok48",
       "vendor": "xai",
       "name": "Grok 4.8",
       "kind": "模型发布",
-      "dateLabel": "说法不一",
+      "dateLabel": "已跳过（直上 Grok 5）",
       "dateDetail": "一说 11 月 19–30 日，一说“短期内不会”；官方未确认",
       "windowStart": "2026-11-19",
       "windowEnd": "2026-11-30",
       "summary": "两个账号的判断相反：Mark Kretschmann 汇总的传闻窗口是 11 月 19–30 日，TestingCatalog 在 11 月 6 日写的是“not soon???”。xAI 新闻页本次无法读取，没有官方信息可对照。",
       "sources": [
+        {
+          "title": "SpaceXSI · Introducing Grok 5",
+          "url": "https://spacexsi.com/news/grok-5",
+          "sourceType": "official",
+          "publishedAt": "2026-12-31",
+          "verification": "verified",
+          "verifiedAt": "2027-01-01",
+          "method": "直接 HTTPS 读取 x.ai 跳转后的官网公告正文",
+          "supports": "确认已跳过 Grok 4.8，直接发布 Grok 5 Beta。"
+        },
         {
           "title": "Mark Kretschmann · 11 月发布窗口汇总",
           "url": "https://x.com/mark_k/status/2117323044213625181",
@@ -2144,24 +2332,38 @@
         {
           "date": "2026-11-10",
           "text": "建档。两条社区说法方向相反，一并保留；时间地图上的节点按较晚的传闻窗口截止日显示。"
+        },
+        {
+          "date": "2027-01-01",
+          "text": "x.ai（现 spacexsi.com）未公开发布 Grok 4.8，已于 2026-12-31 推出 Grok 5 Beta，关闭本条预测。"
         }
       ]
     },
     {
       "confidence": "community",
       "evidenceLabel": "社区线索 · 未证实",
-      "status": "未官宣",
-      "checkedAt": "2026-11-10",
+      "status": "已发布",
+      "checkedAt": "2027-01-01",
       "id": "opus56",
       "vendor": "anthropic",
       "name": "Claude Opus 5.6",
       "kind": "模型发布",
-      "dateLabel": "传闻 11 月底至 12 月",
+      "dateLabel": "已于 12 月 21 日发布",
       "dateDetail": "社区传闻：11 月下旬或 12 月；官方未确认",
       "windowStart": "2026-11-20",
       "windowEnd": "2026-12-31",
       "summary": "10 月中旬起有用户反映 Opus 5.5 的请求被路由到更强的新模型，名字是 Opus 5.6 还是别的并不清楚。Mark Kretschmann 汇总的传闻窗口是 11 月下旬或 12 月。Anthropic 没有提过这个型号。",
       "sources": [
+        {
+          "title": "Anthropic · Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "sourceType": "official",
+          "publishedAt": "2026-12-21",
+          "verification": "verified",
+          "verifiedAt": "2027-01-01",
+          "method": "直接 HTTPS 读取 Anthropic 官方公告正文",
+          "supports": "确认 Claude Opus 5.6 与 Sonnet 5.6 已正式发布。"
+        },
         {
           "title": "Mark Kretschmann · 11 月发布窗口汇总",
           "url": "https://x.com/mark_k/status/2117323044213625181",
@@ -2192,6 +2394,10 @@
         {
           "date": "2026-11-10",
           "text": "建档。窗口取自单一汇总帖，宽度超过一个月，可信度有限。"
+        },
+        {
+          "date": "2027-01-01",
+          "text": "Anthropic 官方已于 2026-12-21 发布 Claude Opus 5.6 与 Sonnet 5.6，关闭预测。"
         }
       ]
     },
@@ -2202,8 +2408,8 @@
       "kind": "模型发布",
       "confidence": "media",
       "evidenceLabel": "媒体报道",
-      "status": "发布暂缓",
-      "dateLabel": "新日期未知",
+      "status": "已取消",
+      "dateLabel": "已跳过（直上 6.2 / 6.3）",
       "dateDetail": "原计划 2026 年 10 月 → 新日期未知",
       "summary": "据 WIRED 报道，原定 10 月的发布因安全评估暂缓，至今没有新的发布日期。社区线索已转向 GPT-6.2 Astra，见对应条目。",
       "sources": [
@@ -2257,9 +2463,13 @@
         {
           "date": "2026-11-10",
           "text": "未找到 OpenAI 对 6.1 Astra 重新排期的公告。社区讨论已转向 GPT-6.2 Astra，另立条目跟踪；本条维持“发布暂缓”。"
+        },
+        {
+          "date": "2027-01-01",
+          "text": "OpenAI 官方未重新排期 GPT-6.1 Astra，已直接发布 GPT-6.2 Astra（11-17）与 GPT-6.3 Astra（12-11），关闭本条预测。"
         }
       ],
-      "checkedAt": "2026-11-10"
+      "checkedAt": "2027-01-01"
     },
     {
       "id": "mistral4-weights-plan",
