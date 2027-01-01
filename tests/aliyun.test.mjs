@@ -59,6 +59,8 @@ test('search accepts only real tool citations and queues registered sources with
   assert.deepEqual(merged.report, { added: 1, duplicate: 1, unregistered: 1 });
   assert.equal(merged.queue.candidates[0].status, 'pending'); assert.equal(emptyQueue.candidates.length, 0); assert.equal(atlas.events.length, 0);
   await assert.rejects(searchAliyun(config, 'test', async () => response({ status: 'completed', output: [{ type: 'message', content: [] }] })), /未完成联网搜索/);
+  const fromSources = await searchAliyun(config, 'test', async () => response({ status: 'completed', output: [{ type: 'web_search_call', status: 'completed', action: { type: 'search', sources: [{ type: 'url', url }] } }, { type: 'message', content: [{ type: 'output_text', text: 'done', annotations: [] }] }] }));
+  assert.deepEqual(fromSources, [{ url, title: url }]);
 });
 
 test('reviewer falls back to the next model on quota errors and remembers it for the run', async () => {
