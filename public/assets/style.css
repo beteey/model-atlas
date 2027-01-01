@@ -73,7 +73,8 @@ section>h1,h2{font:800 clamp(24px,3.2vw,32px)/1.25 var(--serif);margin:0 0 8px;l
 .forecast-details summary::-webkit-details-marker{display:none}
 .forecast-details summary::after{content:"";position:absolute;right:20px;top:25px;width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s}
 .forecast-details[open] summary::after{transform:rotate(225deg)}
-.forecast-details summary:focus-visible{outline:2px solid var(--acc);outline-offset:-4px;border-radius:var(--r)}
+.forecast-details summary:focus-visible{outline:0;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--acc) 45%,transparent);border-radius:var(--r)}
+.forecast-details[open] summary:focus-visible{border-radius:var(--r) var(--r) 0 0}
 .forecast-preview{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;color:var(--mute);font-size:12px}
 .forecast-preview span:first-child{color:var(--ink)}
 .forecast-body{display:flex;flex-direction:column;gap:12px;margin:0 18px;padding:16px 0 18px;border-top:1px solid var(--line)}
@@ -86,7 +87,7 @@ section>h1,h2{font:800 clamp(24px,3.2vw,32px)/1.25 var(--serif);margin:0 0 8px;l
 .meter i.on::after{content:"";position:absolute;inset:0;background:var(--c,var(--acc));transform-origin:left;animation:fill .6s var(--ease) both;animation-delay:calc(var(--i,0)*45ms + 200ms)}
 .rc p{margin:0}
 .src{border-top:1px solid var(--line);padding-top:12px;font-size:13px;display:flex;flex-direction:column;gap:8px}
-.src div{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}.src a{flex:1 1 60%;min-width:0}.src .badge{flex:none;max-width:100%}.src .arc{color:var(--mute);font-size:12px;flex:none}
+.src div{display:flex;gap:6px 10px;align-items:baseline;flex-wrap:wrap}.src a{flex:1 1 auto;min-width:0}.src .who{color:var(--mute);font-size:12px;flex:none}.src .badge{flex:none;max-width:100%}.src .arc{color:var(--mute);font-size:12px;flex:none}
 .src .more{color:var(--mute);font-size:12px}
 .tag{font-size:12px;border-radius:5px;padding:0 6px;white-space:nowrap;border:1px solid color-mix(in srgb,currentColor 45%,transparent);background:color-mix(in srgb,currentColor 8%,transparent)}
 .t-v{color:var(--ok)}.t-b{color:var(--warn)}.t-u{color:var(--bad)}.t-m{color:var(--mute)}

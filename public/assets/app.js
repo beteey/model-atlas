@@ -11,7 +11,8 @@ const DONE = ['已发布', '已取消', '取消'];
 const CLOSED = [...DONE, '发布暂缓', '已暂停'];
 
 const ST = { verified: ['已核验', 't-v'], unverified: ['未核验', 't-b'], blocked: ['待复核', 't-b'], unavailable: ['无法读取', 't-u'] };
-const chip = (s) => { const a = ST[s] || ['未知', 't-b']; return `<span class="tag ${a[1]}">${a[0]}</span>`; };
+const FST = { verified: ['已读原帖', 't-m'], unverified: ['未读', 't-b'], blocked: ['待复核', 't-b'], unavailable: ['无法读取', 't-u'] };
+const chip = (s, map = ST) => { const a = map[s] || ['未知', 't-b']; return `<span class="tag ${a[1]}">${a[0]}</span>`; };
 
 const SOURCE_TYPE = {
   official: '官方一手', paper: '论文', press_release: '厂商新闻稿', media: '媒体报道',
@@ -97,6 +98,13 @@ function init({ D, W, SITE }) {
   let rf = 'all';
   const CL = { official: 3, media: 2, estimated: 1, community: 1 };
   const RL = [['all', '全部线索'], ['official', '官方'], ['media', '媒体报道'], ['estimated', '周期推测'], ['community', '社区线索']];
+  const CONF_LABEL = { official: '官方计划', media: '媒体报道', estimated: '周期推测', community: '社区传闻' };
+  const forecastSrcLine = (s) => {
+    const a = s.watchlistId ? A[s.watchlistId] : null;
+    const who = a ? (a.handle || a.name) : '';
+    const bad = ['blocked', 'unavailable'].includes(s.verification) ? chip(s.verification) : '';
+    return `<div>${bad}${link(s.url, s.title)}${who ? `<span class="who">${h(who)}</span>` : ''}</div>`;
+  };
   const srcLine = (s) => `<div>${chip(s.verification || 'unverified')}${link(s.url, s.title)}${archiveLink(s)}${s.watchlistId ? accountBadge(s.watchlistId) : ''}</div>`;
   function radar() {
     $('#rf').innerHTML = RL.map(([k, t]) => `<button class="chip" data-k="${k}" aria-pressed="${rf === k}">${t}</button>`).join('');
@@ -104,8 +112,9 @@ function init({ D, W, SITE }) {
     const L = D.forecasts.filter((x) => !forecastPublished(x) && (rf === 'all' || x.confidence === rf)).sort((a, b) => done(a) - done(b));
     $('#rg').innerHTML = L.length ? L.map((x, i) => {
       const state = forecastState(x), shownSources = x.sources.slice(0, SRC_PREVIEW), hidden = x.sources.length - shownSources.length;
-      return `<article class="rc${done(x) === 2 ? ' closed' : ''}" style="--c:${V[x.vendor].color};--i:${i}"><details class="forecast-details"><summary><h3>${h(x.name)}</h3><div class="forecast-preview"><span>${h(state.dateLabel)}</span><span>${h(state.status)}</span></div></summary><div class="forecast-body"><div class="meta"><span>${h(V[x.vendor].name)} · ${h(x.kind)}</span></div><div class="meter" title="可信等级">${[1, 2, 3].map((i) => `<i class="${i <= CL[x.confidence] ? 'on' : ''}"></i>`).join('')}&nbsp;${h(x.evidenceLabel)}</div><p>${h(x.summary)}</p>${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}<div class="src">${shownSources.map(srcLine).join('')}${hidden > 0 ? `<div class="more">另有 ${hidden} 条来源，见证据详情</div>` : ''}</div><button class="btn" data-f="${h(x.id)}">查看证据与变更记录</button></div></details></article>`;
-    }).join('') : '<p class="sub">这一类别暂无线索。</p>';
+      const metaTime = state.overdue ? `${state.dateLabel} · 已过窗口` : state.dateLabel;
+      return `<article class="rc${done(x) === 2 ? ' closed' : ''}" style="--c:${V[x.vendor].color};--i:${i}"><details class="forecast-details"><summary><h3>${h(x.name)}</h3><div class="forecast-preview"><span>${h(V[x.vendor].name)}</span><span>${h(metaTime)}</span></div></summary><div class="forecast-body"><div class="meter">${[1, 2, 3].map((j) => `<i class="${j <= CL[x.confidence] ? 'on' : ''}"></i>`).join('')}&nbsp;${h(CONF_LABEL[x.confidence] || x.evidenceLabel)}</div><p>${h(x.summary)}</p><div class="src">${shownSources.map(forecastSrcLine).join('')}${hidden > 0 ? `<div class="more">+${hidden} 条来源</div>` : ''}</div><button class="btn" data-f="${h(x.id)}">详情</button></div></details></article>`;
+    }).join('') : '<p class="sub">暂无线索。</p>';
   }
   $('#rf').onclick = (e) => { const k = e.target.dataset.k; if (k) { rf = k; radar(); } };
   $('#rg').onclick = (e) => { const k = e.target.dataset.f; if (k) openF(k); };
@@ -213,7 +222,7 @@ function init({ D, W, SITE }) {
   function openF(id) {
     const x = D.forecasts.find((y) => y.id === id), state = forecastState(x);
     show(`<span style="color:${V[x.vendor].color};font-weight:600">${h(V[x.vendor].name)}</span> · ${h(x.evidenceLabel)} · ${h(state.status)}<h3>${h(x.name)} · ${h(x.kind)}</h3><p><b>${state.notice ? '原预计：' : ''}${h(x.dateDetail)}</b></p><p>${h(x.summary)}</p>${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}
-<h5>来源</h5>${x.sources.map((s) => `<p>${chip(s.verification || 'unverified')} ${link(s.url, s.title)} ${archiveLink(s)}<br><small>${h(SOURCE_TYPE[s.sourceType] || s.sourceType || '')}${s.method ? ' · ' + h(s.method) : ''}${s.publishedAt ? ' · 发布于 ' + f(s.publishedAt) : ''}</small>${s.watchlistId ? '<br>' + accountBadge(s.watchlistId) : ''}<br>${h(s.supports)}</p>${s.quote ? `<div class="q">“${h(s.quote)}”</div>` : ''}`).join('')}
+<h5>来源</h5>${x.sources.map((s) => `<p>${chip(s.verification || 'unverified', FST)} ${link(s.url, s.title)} ${archiveLink(s)}<br><small>${h(SOURCE_TYPE[s.sourceType] || s.sourceType || '')}${s.method ? ' · ' + h(s.method) : ''}${s.publishedAt ? ' · 发布于 ' + f(s.publishedAt) : ''}</small>${s.watchlistId ? '<br>' + accountBadge(s.watchlistId) : ''}<br>${h(s.supports)}</p>${s.quote ? `<div class="q">“${h(s.quote)}”</div>` : ''}`).join('')}
 <h5>变更记录</h5><div class="log">${x.changes.slice().reverse().map((c) => `<div><b>${f(c.date)}</b>${h(c.text)}</div>`).join('')}</div>
 <p style="margin-top:16px"><small><a href="${h(SITE.issues || 'about.html#corrections')}" target="_blank" rel="noopener noreferrer">对这条线索提交勘误</a></small></p>`, id);
   }
