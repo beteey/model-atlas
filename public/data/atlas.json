@@ -1973,6 +1973,47 @@
         "sourceUrl": "https://www.kimi.com/en/blog/kimi-k2-5",
         "recordHash": "2a76d15bc7420298525e8d245362e020d498deaae7879dcb52dbd13de395c77c"
       }
+    },
+    {
+      "id": "ai-6821326d668744ab0aa1",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.7",
+      "date": "2026-04-16",
+      "kind": "正式发布",
+      "summary": "Anthropic 发布 Claude Opus 4.7，在高级软件工程方面较 Opus 4.6 显著提升，尤其在复杂编码任务上表现突出。模型支持高分辨率图像（最高约 375 万像素）、新增 xhigh 推理档位、文件系统记忆功能，并配备网络安全防护机制。已在 Claude 全线产品、API、Amazon Bedrock、Google Cloud Vertex AI 和 Microsoft Foundry 上线，定价与 Opus 4.6 一致（输入 $5/百万 token，输出 $25/百万 token）。",
+      "url": "https://www.anthropic.com/news/claude-opus-4-7",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "文章由 Anthropic 官方于 2026 年 4 月 16 日发布，明确声明 Claude Opus 4.7 已全面可用并在 API 及多平台上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-b8af8104c423c106c246",
+        "by": "model-atlas-ai",
+        "at": "2027-01-02T03:34:10.663Z",
+        "decisionHash": "f1d9fc2b82cd9629d7bf1d32a95eabb866d11aef7b5fd8637ab4383b1b91466e",
+        "contentHash": "06b7f5d0e312c2ec45fca08cacd356a065ccc969082405972a89145cc9edaee9",
+        "policyHash": "985e110594b25f14f4e4ec5476bf08b31502d8c27671524bf36d0ba1bb9461b0",
+        "sourceId": "anthropic-news",
+        "quotes": {
+          "modelName": "Our latest model, Claude Opus 4.7, is now generally available.",
+          "eventType": "is now generally available",
+          "eventDate": "Published Apr 16, 2026"
+        },
+        "sourceUrl": "https://www.anthropic.com/news/claude-opus-4-7",
+        "recordHash": "24d92bd16b1cdfa4b41602a0e3f65afbc8ee76009573877b04357cf3d25ab88e"
+      }
     }
   ],
   "forecasts": [
