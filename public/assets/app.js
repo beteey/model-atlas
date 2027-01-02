@@ -70,7 +70,7 @@ function init({ D, W, SITE }) {
   const daysBetween = (from, to) => Math.round((T(to) - T(from)) / DAY);
   const stageMatches = (forecastKind, eventKind) => {
     if (/权重/.test(forecastKind || '')) return /权重/.test(eventKind || '');
-    if (/扩大开放/.test(forecastKind || '')) return /广泛开放|正式发布|全面开放/.test(eventKind || '');
+    if (/扩大开放|公开开放|正式版开放/.test(forecastKind || '')) return /广泛开放|正式发布|全面开放/.test(eventKind || '');
     return /正式发布|首次发布|API|上线|预览/.test(eventKind || '');
   };
   const forecastPublished = (x) =>
@@ -120,9 +120,10 @@ function init({ D, W, SITE }) {
     const metaTime = state.overdue ? `${state.dateLabel} · 已过期` : state.dateLabel;
     const vendor = V[x.vendor];
     const dots = [1, 2, 3].map((j) => `<i class="${j <= (CL[x.confidence] || 1) ? 'on' : ''}"></i>`).join('');
+    const kindBadge = x.kind && x.kind !== '模型发布' ? `<span class="kind-pill">${h(x.kind)}</span>` : '';
     return `<article class="rc forecast-details" style="--c:${safeColor(vendor?.color)};--i:${i}">
       <button type="button" class="forecast-card-btn" data-f="${h(x.id)}">
-        <h3>${h(x.name)}</h3>
+        <div class="rc-head"><h3>${h(x.name)}</h3>${kindBadge}</div>
         <div class="forecast-preview"><span>${h(vendor?.name || x.vendor)}</span><span>${h(metaTime)}</span></div>
         <div class="meter">${dots}&nbsp;${h(CONF_LABEL[x.confidence] || x.evidenceLabel)}</div>
         <p>${h(x.summary)}</p>
@@ -181,16 +182,16 @@ function init({ D, W, SITE }) {
   $('#wg').onclick = (e) => { const k = e.target.dataset.a; if (k) openA(k); };
   watch();
 
-  // ---------- 时间地图 ----------
-  const S = { range: 'all', tier: 'key', view: 'map', vendor: 'all', q: '' };
+  // ---------- 时间地图（默认近一年；搜索自动覆盖全时间范围） ----------
+  const S = { range: '1y', tier: 'key', view: 'map', vendor: 'all', q: '' };
   const shown = (v) => S.vendor === 'all' || S.vendor === v;
-  const rangeStart = () => S.range === '1y' ? shiftMonths(TODAY, -12) : EPOCH;
+  const rangeStart = () => S.q.trim() || S.range === 'all' ? EPOCH : shiftMonths(TODAY, -12);
   const rangeEnd = () => [shiftMonths(TODAY, 3), ...E.map((e) => e.date), ...D.forecasts.filter((x) => isActiveForecast(x)).map((x) => x.windowEnd)].filter(Boolean).sort().at(-1);
   const activeVendors = () => D.vendors.filter((v) => E.some((e) => e.vendor === v.id) || D.forecasts.some((x) => x.vendor === v.id && isActiveForecast(x)));
 
   function chips() {
     const q = S.q.trim();
-    renderChips($('#rng'), [['all', `${EPOCH.slice(0, 4)}.${EPOCH.slice(5, 7)} 至今`], ['1y', '近一年']], S.range, 'r');
+    renderChips($('#rng'), [['1y', '近一年'], ['all', `${EPOCH.slice(0, 4)}.${EPOCH.slice(5, 7)} 至今`]], q ? 'all' : S.range, 'r');
     renderChips($('#tr'), [['key', '重要节点'], ['all', '全部记录']], q ? 'all' : S.tier, 't');
     renderChips($('#vw'), [['map', '地图'], ['list', '列表']], S.view, 'v');
     renderChips($('#vf'), [['all', '全部厂商'], ...activeVendors().map((v) => [v.id, v.name])], S.vendor, 'c');
@@ -213,18 +214,31 @@ function init({ D, W, SITE }) {
 
   const labelWidth = (s) => [...s].reduce((w, ch) => w + (ch.charCodeAt(0) > 255 ? 12 : 6.8), 12);
 
+  const MONTH_COLORS = ['#2447f5', '#0e8a6b', '#b86b1a', '#7b4fd4', '#2a7bb8', '#b84b6b'];
+
   function renderList(a, b) {
     const forecastHtml = b.length
-      ? '<h4>预期线索</h4>' + b.map((x) => {
-        const st = forecastState(x);
-        return `<button class="row" type="button" data-f="${h(x.id)}"><small>${h(x.windowEnd ? f(x.windowEnd) : '待定')}</small><span><b>${h(x.name)}</b> <small class="row-meta">${h(V[x.vendor]?.name || x.vendor)} · ${h(x.kind)}</small></span><span class="tag t-m">${h(st.status)}</span></button>`;
-      }).join('')
+      ? `<div class="mgrp mgrp-fc"><div class="mhdr"><span>即将推出 · 预期</span><small>${b.length} 条</small></div>` + b.map((x) => {
+        const vendor = V[x.vendor];
+        return `<button class="row" type="button" data-f="${h(x.id)}"><small>${h(x.windowEnd ? f(x.windowEnd) : '待定')}</small><span class="row-main"><b>${h(x.name)}</b><span class="row-vendor" style="--c:${safeColor(vendor?.color)}"><i></i>${h(vendor?.name || x.vendor)}</span></span><span class="tag t-m">${h(x.kind || forecastState(x).status)}</span></button>`;
+      }).join('') + '</div>'
       : '';
-    const byYear = {};
-    a.forEach((e) => (byYear[e.date.slice(0, 4)] ??= []).push(e));
-    const historyHtml = Object.keys(byYear).sort().reverse().map((k) =>
-      `<h4>${h(k)}</h4>` + byYear[k].map((e) =>
-        `<button class="row" type="button" data-e="${h(e.id)}"><small>${h(f(e.date))}</small><span><b>${h(e.name)}</b> <small class="row-meta">${h(V[e.vendor]?.name || e.vendor)} · ${h(e.kind)}</small></span>${chip(e.audit.status)}</button>`).join('')).join('');
+    const byMonth = new Map();
+    a.forEach((e) => {
+      const ym = e.date.slice(0, 7);
+      if (!byMonth.has(ym)) byMonth.set(ym, []);
+      byMonth.get(ym).push(e);
+    });
+    const historyHtml = [...byMonth.entries()].map(([ym, list], idx) => {
+      const [yy, mm] = ym.split('-');
+      const mc = MONTH_COLORS[idx % MONTH_COLORS.length];
+      const rows = list.map((e) => {
+        const vendor = V[e.vendor];
+        const statusBadge = e.audit?.status && e.audit.status !== 'verified' ? chip(e.audit.status) : `<span class="row-kind">${h(e.kind)}</span>`;
+        return `<button class="row" type="button" data-e="${h(e.id)}"><small>${h(e.date.slice(5).replace('-', '.'))}</small><span class="row-main"><b>${h(e.name)}</b><span class="row-vendor" style="--c:${safeColor(vendor?.color)}"><i></i>${h(vendor?.name || e.vendor)}</span></span>${statusBadge}</button>`;
+      }).join('');
+      return `<div class="mgrp" style="--mc:${mc}"><div class="mhdr"><span>${h(yy)} 年 ${Number(mm)} 月</span><small>${list.length} 条</small></div>${rows}</div>`;
+    }).join('');
     $('#ls').innerHTML = (forecastHtml + historyHtml) || '<p class="sub">没有匹配的记录。</p>';
   }
 
@@ -233,11 +247,11 @@ function init({ D, W, SITE }) {
     const [a, b] = items();
     $('#sc').hidden = S.view !== 'map'; $('#ls').hidden = S.view !== 'list';
     if (S.view === 'list') { renderList(a, b); return; }
-    const s0 = rangeStart(), end = rangeEnd(), ppd = S.range === 'all' ? .9 : 2.4, x0 = T(s0);
+    const s0 = rangeStart(), end = rangeEnd(), ppd = S.q.trim() || S.range === 'all' ? .9 : 2.4, x0 = T(s0);
     const W_ = Math.max(1, Math.round((T(end) - x0) / DAY * ppd));
     const X = (d) => TRACK_PAD + Math.round((T(d) - x0) / DAY * ppd);
     let ticks = '';
-    for (let yy = +s0.slice(0, 4); yy <= +end.slice(0, 4); yy++) for (const m of S.range === 'all' ? [1, 7] : [1, 4, 7, 10]) {
+    for (let yy = +s0.slice(0, 4); yy <= +end.slice(0, 4); yy++) for (const m of S.q.trim() || S.range === 'all' ? [1, 7] : [1, 4, 7, 10]) {
       const d = `${yy}-${String(m).padStart(2, '0')}-01`;
       if (d >= s0 && d <= end) ticks += `<div class="tick" style="left:${X(d)}px">${m === 1 ? yy : yy + '.' + m}</div>`;
     }

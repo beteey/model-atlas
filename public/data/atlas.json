@@ -2027,14 +2027,14 @@
       "id": "gpt-ada-ga",
       "vendor": "openai",
       "name": "GPT-Ada",
-      "kind": "扩大开放",
+      "kind": "公开开放",
       "confidence": "official",
       "evidenceLabel": "官方计划",
       "status": "计划发布",
       "checkedAt": "2027-01-02",
-      "dateLabel": "企业定向测试中 · 公开时间待定",
-      "dateDetail": "2026 年 12 月 21 日通过 Voyager 计划向合作企业定向开放，官方表示后续将把能力引入广泛可用模型",
-      "summary": "OpenAI 通过邀请制 Voyager 计划推出前沿模型 GPT-Ada（用于芯片设计、长程软件工程与科研），官方明确表示后续会把相关能力带给面向大众的广泛可用模型。",
+      "dateLabel": "已向合作企业开放 · 公开时间待定",
+      "dateDetail": "2026 年 12 月 21 日已通过 Voyager 计划向合作企业定向开放，后续将把能力引入公开可用模型",
+      "summary": "已通过邀请制 Voyager 计划向企业伙伴开放，官方预告后续会将相关能力下放到公开可用的模型版本中。",
       "sources": [
         {
           "title": "OpenAI · Introducing OpenAI Voyager",
@@ -2051,7 +2051,7 @@
       "changes": [
         {
           "date": "2027-01-02",
-          "text": "读取 OpenAI Voyager 官方公告建档：GPT-Ada 处于定向企业合作阶段，公开开放时间待定。"
+          "text": "OpenAI 已向合作企业定向开放 GPT-Ada，等待面向大众公开开放的具体时间。"
         }
       ]
     },
@@ -2059,14 +2059,14 @@
       "id": "grok5-ga",
       "vendor": "xai",
       "name": "Grok 5",
-      "kind": "扩大开放",
+      "kind": "正式版开放",
       "confidence": "official",
       "evidenceLabel": "官方计划",
       "status": "计划发布",
       "checkedAt": "2027-01-02",
-      "dateLabel": "Beta 测试中 · 正式版待定",
-      "dateDetail": "2026 年 12 月 31 日开启申请制 Beta，正式版、完整模型卡与 1M 长上下文将在 Beta 结束后开放",
-      "summary": "SpaceX Super Intelligence（原 xAI）已于 2026 年底开启 Grok 5 申请制 Beta（API 半价测试），正式版全面开放、安全评估模型卡与 1M 长上下文将在测试期后上线。",
+      "dateLabel": "Beta 已开放 · 正式版待定",
+      "dateDetail": "2026 年 12 月 31 日已开启申请制 Beta，正式版全面开放与 1M 长上下文将在测试期后上线",
+      "summary": "申请制 Beta 已于 2026 年底开放测试，等待正式版全面开放、完整安全评估模型卡与 1M 长上下文上线。",
       "sources": [
         {
           "title": "SpaceXSI · Introducing Grok 5",
@@ -2083,7 +2083,7 @@
       "changes": [
         {
           "date": "2027-01-02",
-          "text": "依据官网公告建档：Grok 5 处于申请制 Beta 阶段，跟踪后续全面开放与模型卡发布。"
+          "text": "Grok 5 已开启申请制 Beta，等待测试结束后的正式版全面开放。"
         }
       ]
     },
@@ -2098,9 +2098,9 @@
       "checkedAt": "2027-01-02",
       "windowStart": "2027-01-02",
       "windowEnd": "2027-01-31",
-      "dateLabel": "预计 2027 年 1 月",
-      "dateDetail": "官方于 2026 年 12 月 22 日宣布将在数周内陆续开放 API 与开源权重",
-      "summary": "Kimi K3.2 Flash 已在 Kimi 应用端上线，月之暗面官方明确表示将在发布后的数周内陆续开放 API 接入与开源模型权重。",
+      "dateLabel": "应用端已发布 · 预计 1 月开放接口与权重",
+      "dateDetail": "模型已在 Kimi 网页与 App 上线；官方于 2026 年 12 月 22 日预告数周内开放开发者接口（API）与开源模型文件",
+      "summary": "模型本体已在 Kimi 网页与客户端发布，本条只追踪官方预告的开发者接口（API）与开源权重何时上线。",
       "sources": [
         {
           "title": "Kimi · Meet Kimi K3.2 Flash",
@@ -2117,7 +2117,7 @@
       "changes": [
         {
           "date": "2027-01-02",
-          "text": "依据 Kimi 官方博客建档：跟踪 K3.2 Flash 的 API 与开放权重落地。"
+          "text": "模型已在 Kimi 应用端发布，官方预告数周内开放开发者接口与模型下载，等待正式上线。"
         }
       ]
     },
@@ -2132,9 +2132,9 @@
       "checkedAt": "2027-01-02",
       "windowStart": "2027-01-02",
       "windowEnd": "2027-01-31",
-      "dateLabel": "预计 2027 年 1 月",
-      "dateDetail": "官方于 2026 年 12 月 4 日表示完成内部及第三方安全评估后数周内开源权重",
-      "summary": "MiniMax M4 已上线 API，官方表示在完成内部及第三方安全评估后，希望在数周内继续开源模型权重。",
+      "dateLabel": "模型已发布 · 预计 1 月开放权重",
+      "dateDetail": "MiniMax M4 已于 2026 年 12 月 4 日上线 API；官方表示安全评估完成后数周内开源模型权重",
+      "summary": "模型本体已正式发布并开放 API，本条只追踪官方承诺的开源模型权重下载何时放出。",
       "sources": [
         {
           "title": "MiniMax · MiniMax M4",
@@ -2151,7 +2151,7 @@
       "changes": [
         {
           "date": "2027-01-02",
-          "text": "依据 MiniMax 官方博客建档：跟踪 M4 模型权重开源进度。"
+          "text": "模型已上线 API，官方预告安全评估完成后数周内开源模型文件，等待正式放出。"
         }
       ]
     },
