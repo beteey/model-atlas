@@ -23742,7 +23742,7 @@
       "lastSeenAt": "2027-01-02T03:31:23.088Z",
       "publishedAt": null,
       "vendor": "minimax",
-      "status": "deferred",
+      "status": "duplicate",
       "sources": [
         {
           "registryId": "minimax-blog",
@@ -23756,10 +23756,11 @@
       "review": {
         "by": "model-atlas-ai",
         "at": "2027-01-01T06:45:55.387Z",
-        "action": "defer",
-        "reason": "缺少实际开放证据（如API上线、权重发布、正式发布等具体事件日期及可验证的开放状态），正文仅提及'将在未来几周内开源模型权重'，属计划性表述，未提供明确窗口期或已发生的发布动作；同时未说明是首次宣布、预览开放、API上线还是权重发布等可收录的事件类型",
+        "action": "duplicate",
+        "reason": "已直读官网核验并收录至正式库",
         "mode": "ai",
-        "aiModel": "qwen-plus"
+        "aiModel": "qwen-plus",
+        "recordId": "minimax-m4"
       },
       "autoReview": {
         "status": "needs_review",

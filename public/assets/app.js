@@ -21,12 +21,6 @@ const SOURCE_TYPE = {
   vendor_community: '厂商社区文章', community: '社区账号', aggregator: '第三方整理',
 };
 const tier = (e) => SOURCE_TYPE[e.sourceType] || '来源待核实';
-const shortMethod = (m) => {
-  const s = String(m || '');
-  if (/AI\s*审核/.test(s)) return 'AI 二次核验原文';
-  if (/官网规则自动核验/.test(s)) return '官网规则二次核验';
-  return s;
-};
 
 const ACCOUNT_TYPE = { leaker: '爆料', 'reverse-engineer': '逆向分析', analyst: '行业分析', aggregator: '资讯聚合', commentator: '评论解读', reporter: '记者' };
 const OUTCOME = { hit: ['命中', 't-v'], partial: ['部分命中', 't-b'], miss: ['未命中', 't-u'], pending: ['待比对', 't-m'] };
@@ -158,12 +152,10 @@ function init({ D, W, SITE }) {
   function renderWatchCard(a, i) {
     const st = accountStats(a);
     const detail = st.resolved ? `${st.hit} 命中 · ${st.partial} 部分 · ${st.miss} 未中${st.pending ? ` · ${st.pending} 待比对` : ''}` : '';
-    const focus = (a.focus || []).map((v) => `<span style="color:${safeColor(V[v]?.color)}">${h(V[v]?.name || v)}</span>`).join('');
     return `<article class="wc" style="--i:${i}">
       <div class="meta"><span>${h(ACCOUNT_TYPE[a.type] || a.type)} · ${h(a.platform)}</span></div>
       <h3>${h(a.name)}<small>${link(a.url, a.handle || a.url)}</small></h3>
       <div class="rate"><b>${h(rateText(st))}</b>${detail ? `<small>${h(detail)}</small>` : ''}</div>
-      <div class="focus">${focus}</div>
       <button class="btn" type="button" data-a="${h(a.id)}">历史说法</button>
     </article>`;
   }
@@ -282,14 +274,19 @@ function init({ D, W, SITE }) {
   const open = (e) => { const t = e.target.closest('[data-e],[data-f]'); if (!t) return; t.dataset.e ? openE(t.dataset.e) : openF(t.dataset.f); };
   $('#sc').onclick = open; $('#ls').onclick = open; draw();
 
-  // ---------- 账本（默认只显示最近 6 条，模型名用按钮支持键盘访问） ----------
+  // ---------- 账本（默认只显示最近 6 条，全部已核验时不显示多余的状态列和筛选） ----------
   let lf = 'all', ledgerExpanded = false;
   function ledger() {
+    const hasPending = E.some((e) => e.audit?.status !== 'verified');
+    if (!hasPending) lf = 'all';
     const filtered = E.filter((e) => lf === 'all' || e.audit.status === lf);
     const visible = ledgerExpanded ? filtered : filtered.slice(0, LEDGER_PREVIEW);
-    renderChips($('#lf'), [['all', '全部'], ['verified', '已核验'], ['blocked', '待复核']], lf, 's');
+    $('#lf').hidden = !hasPending;
+    if (hasPending) renderChips($('#lf'), [['all', '全部'], ['verified', '已核验'], ['blocked', '待复核']], lf, 's');
+    const lh = $('#lh');
+    if (lh) lh.innerHTML = `<th>日期</th><th>厂商</th><th>模型 / 事件</th><th>来源</th>${hasPending ? '<th>状态</th>' : ''}`;
     $('#lb').innerHTML = visible.map((e) =>
-      `<tr data-e="${h(e.id)}"><td>${h(f(e.date))}</td><td>${h(V[e.vendor]?.name || e.vendor)}</td><td class="model-cell"><button type="button" class="row-link" data-e="${h(e.id)}"><b>${h(e.name)}</b></button> <span style="color:var(--mute)">${h(e.kind)}${e.milestone ? ' · 重要节点' : ''}</span></td><td>${h(tier(e))}</td><td>${chip(e.audit.status)}</td></tr>`).join('');
+      `<tr data-e="${h(e.id)}"><td>${h(f(e.date))}</td><td>${h(V[e.vendor]?.name || e.vendor)}</td><td class="model-cell"><button type="button" class="row-link" data-e="${h(e.id)}"><b>${h(e.name)}</b></button> <span style="color:var(--mute)">${h(e.kind)}${e.milestone ? ' · 重要节点' : ''}</span></td><td>${h(tier(e))}</td>${hasPending ? `<td>${chip(e.audit.status)}</td>` : ''}</tr>`).join('');
     $('#lm').innerHTML = filtered.length > LEDGER_PREVIEW ? `<button class="btn-more" type="button" data-lm="1">${ledgerExpanded ? '收起' : `展开全部（${filtered.length}）`}</button>` : '';
   }
   $('#lf').onclick = (e) => { if (e.target.dataset.s) { lf = e.target.dataset.s; ledgerExpanded = false; ledger(); } };
@@ -309,30 +306,24 @@ function init({ D, W, SITE }) {
   function openE(id) {
     const e = E.find((x) => x.id === id);
     if (!e) return;
-    const a = e.audit, s = a.support, L = ['名称', '日期', '类型'], K = ['modelName', 'eventDate', 'eventType'];
-    const checks = K.map((k, i) => `<span>${s[k] === true ? '<span style="color:var(--ok)">✓</span>' : s[k] === false ? '<span style="color:var(--bad)">✗</span>' : '<span style="color:var(--warn)">≈</span>'} ${L[i]}${typeof s[k] === 'string' ? '（回溯命名）' : ''}</span>`).join('');
-    const extras = (e.extraSources || []).map((x) => `<p>${link(x.url, x.title)} ${archiveLink(x)}<br><small>${h(x.note)}</small></p>`).join('');
-    const timeNote = `${a.verifiedAt ? '核验于 ' + f(a.verifiedAt) : '尚未核验'} · 最近检查 ${f(a.checkedAt)}`;
+    const extras = (e.extraSources || []).map((x) => `<p>${link(x.url, x.title)} ${archiveLink(x)}${x.note ? `<br><small>${h(x.note)}</small>` : ''}</p>`).join('');
     show(`<span style="color:${safeColor(V[e.vendor]?.color)};font-weight:600">${h(V[e.vendor]?.name || e.vendor)}</span> · ${h(f(e.date))} · ${h(e.kind)}
 <h3>${h(e.name)}</h3>
 <p>${h(e.summary)}</p>
 ${e.tags?.length ? `<p>${e.tags.map((t) => `<span class="tag">${h(t)}</span>`).join(' ')}</p>` : ''}
-<h5>核验结论 ${chip(a.status)}</h5>
-<div class="chk">${checks}</div>
-<p style="margin-top:8px">${h(a.supports)}</p>
-${a.note ? `<p style="color:var(--warn)">${h(a.note)}</p>` : ''}
-<h5>来源与核验（${h(tier(e))} · ${h(shortMethod(a.method))}）</h5>
-<p>${link(e.url, e.url)} ${archiveLink(e)}</p>${extras}
-<p><small>${h(timeNote)}</small></p>
-<p style="margin-top:16px"><small><a href="${h(SITE.issues || 'about.html#corrections')}" target="_blank" rel="noopener noreferrer">对这条记录提交勘误</a></small></p>`);
+<h5>来源</h5>
+<p>${link(e.url, e.url)} ${archiveLink(e)}</p>${extras}`);
   }
 
   function openF(id) {
     const x = D.forecasts.find((y) => y.id === id);
     if (!x) return;
     const state = forecastState(x);
-    const sourcesHtml = x.sources.map((s) =>
-      `<p>${chip(s.verification || 'unverified', FST)} ${link(s.url, s.title)} ${archiveLink(s)}<br><small>${h(SOURCE_TYPE[s.sourceType] || s.sourceType || '')}${s.method ? ' · ' + h(shortMethod(s.method)) : ''}${s.publishedAt ? ' · 发布于 ' + h(f(s.publishedAt)) : ''}</small>${s.watchlistId ? '<br>' + accountBadge(s.watchlistId) : ''}<br>${h(s.supports)}</p>${s.quote ? `<div class="q">“${h(s.quote)}”</div>` : ''}`).join('');
+    const sourcesHtml = x.sources.map((s) => {
+      const warnTag = ['blocked', 'unavailable'].includes(s.verification) ? chip(s.verification, FST) + ' ' : '';
+      const meta = [SOURCE_TYPE[s.sourceType] || s.sourceType || '', s.publishedAt ? f(s.publishedAt) : ''].filter(Boolean).join(' · ');
+      return `<p>${warnTag}${link(s.url, s.title)} ${archiveLink(s)}${meta ? `<br><small>${h(meta)}</small>` : ''}${s.watchlistId ? '<br>' + accountBadge(s.watchlistId) : ''}${s.supports ? `<br>${h(s.supports)}` : ''}</p>${s.quote ? `<div class="q">“${h(s.quote)}”</div>` : ''}`;
+    }).join('');
     const changesHtml = x.changes.slice().reverse().map((c) => `<div><b>${h(f(c.date))}</b>${h(c.text)}</div>`).join('');
     show(`<span style="color:${safeColor(V[x.vendor]?.color)};font-weight:600">${h(V[x.vendor]?.name || x.vendor)}</span> · ${h(x.evidenceLabel)} · ${h(state.status)}
 <h3>${h(x.name)} · ${h(x.kind)}</h3>
@@ -340,8 +331,7 @@ ${a.note ? `<p style="color:var(--warn)">${h(a.note)}</p>` : ''}
 <p>${h(x.summary)}</p>
 ${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}
 <h5>来源</h5>${sourcesHtml}
-<h5>变更记录</h5><div class="log">${changesHtml}</div>
-<p style="margin-top:16px"><small><a href="${h(SITE.issues || 'about.html#corrections')}" target="_blank" rel="noopener noreferrer">对这条线索提交勘误</a></small></p>`, id);
+<h5>变更记录</h5><div class="log">${changesHtml}</div>`, id);
   }
 
   function openA(id) {
@@ -354,14 +344,13 @@ ${state.notice ? `<p class="notice">${h(state.notice)}</p>` : ''}
         const o = OUTCOME[r.outcome] || OUTCOME.pending;
         return `<div><b>${h(f(r.claimedAt || '—'))}</b><span class="tag ${o[1]}">${o[0]}</span> ${h(r.claim)}${r.claimUrl ? ' ' + link(r.claimUrl, '原帖') : ''}${r.resolvedAt ? `<br><small>比对于 ${h(f(r.resolvedAt))}${r.evidenceUrl ? ' · ' + link(r.evidenceUrl, '官方依据') : ''}${r.note ? ' · ' + h(r.note) : ''}</small>` : ''}</div>`;
       }).join('')}</div>`
-      : '<p class="sub">尚未录入。建档方法见 <a href="about.html#watchlist">关于页</a>，欢迎通过仓库提交带原帖链接的说法记录。</p>';
-    show(`<span>${h(ACCOUNT_TYPE[a.type] || a.type)} · ${h(a.platform)} · ${a.profileCheckedAt ? '账号核对于 ' + h(f(a.profileCheckedAt)) : '账号待核对'}</span>
+      : '<p class="sub">暂无历史说法记录。</p>';
+    show(`<span>${h(ACCOUNT_TYPE[a.type] || a.type)} · ${h(a.platform)}</span>
 <h3>${h(a.name)}</h3>
 <p>${link(a.url, a.handle || a.url)}</p>
 <p>${h(a.note || '')}</p>
 <h5>命中统计</h5>
 <p><b>${h(rateText(st))}</b> · 命中 ${st.hit} · 部分命中 ${st.partial} · 未命中 ${st.miss} · 待比对 ${st.pending}</p>
-<p><small>命中率 = (命中 + 0.5 × 部分命中) ÷ 已比对数；已比对不足 ${h(minN)} 条时不显示百分比。判定规则见 <a href="about.html#watchlist">关于页</a>。</small></p>
 <h5>历史说法（${rec.length}）</h5>${recHtml}`);
   }
 

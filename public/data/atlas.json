@@ -262,6 +262,34 @@
       }
     },
     {
+      "id": "minimax-m4",
+      "vendor": "minimax",
+      "name": "MiniMax M4",
+      "date": "2026-12-04",
+      "kind": "正式发布 / API 上线",
+      "summary": "MiniMax 推出 2.74 万亿参数原生多模态 MoE 旗舰模型（每次激活 66B 参数），支持 1M 上下文，主打编程、长程智能体、芯片设计与复杂专业任务。",
+      "url": "https://www.minimax.io/blog/m4",
+      "sourceType": "official",
+      "tags": [
+        "旗舰",
+        "API",
+        "多模态"
+      ],
+      "milestone": true,
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "MiniMax 官方博客（2026-12-04）正式介绍 MiniMax M4，确认 2.74T/66B 激活参数与 1M 上下文。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "直接 HTTPS 读取 MiniMax 官方公告正文"
+      }
+    },
+    {
       "id": "ai-42b5631818791ceaaad9",
       "vendor": "google",
       "name": "Gemini 4 Neon",
@@ -815,26 +843,26 @@
       "vendor": "qwen",
       "name": "Qwen3.8-Max",
       "date": "2026-08-03",
-      "kind": "API 上线",
-      "summary": "此前收录的 Qwen3.8-Max 线索。本轮未能读取发布正文，模型名称、日期和开放范围均待复核。",
-      "url": "https://qwen.ai/blog?id=qwen3.8",
+      "kind": "正式发布 / API 上线",
+      "summary": "阿里云推出 Qwen3.8-Max 旗舰多模态 MoE 模型（总参数 2.4 万亿、支持 1M 上下文），面向编程、视觉理解与长程复杂任务。",
+      "url": "https://www.alibabacloud.com/en/press-room/alibaba-unveils-qwen3-8-max",
       "sourceType": "official",
       "tags": [
+        "旗舰",
         "编程",
         "长任务"
       ],
       "audit": {
-        "status": "blocked",
-        "checkedAt": "2026-10-18",
-        "verifiedAt": null,
-        "supports": "直接请求返回页面外壳，正文约 5 字符，暂未读取到发布正文，无法核验名称、日期或上线状态。",
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "阿里云新闻中心官方公告（August 3, 2026）确认正式发布 Qwen3.8-Max（2.4T 参数、1M 上下文）。",
         "support": {
-          "modelName": false,
-          "eventDate": false,
-          "eventType": false
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
         },
-        "method": "官方正文交叉复核",
-        "note": "本轮只能读取到官网页面外壳，无法核对模型名称、2026 年 8 月 3 日日期或 API 上线状态。该条暂不计入已核验记录。"
+        "method": "直接 HTTPS 读取阿里云官方公告正文"
       },
       "milestone": true
     },
@@ -1995,6 +2023,138 @@
     }
   ],
   "forecasts": [
+    {
+      "id": "gpt-ada-ga",
+      "vendor": "openai",
+      "name": "GPT-Ada",
+      "kind": "扩大开放",
+      "confidence": "official",
+      "evidenceLabel": "官方计划",
+      "status": "计划发布",
+      "checkedAt": "2027-01-02",
+      "dateLabel": "企业定向测试中 · 公开时间待定",
+      "dateDetail": "2026 年 12 月 21 日通过 Voyager 计划向合作企业定向开放，官方表示后续将把能力引入广泛可用模型",
+      "summary": "OpenAI 通过邀请制 Voyager 计划推出前沿模型 GPT-Ada（用于芯片设计、长程软件工程与科研），官方明确表示后续会把相关能力带给面向大众的广泛可用模型。",
+      "sources": [
+        {
+          "title": "OpenAI · Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager/",
+          "sourceType": "official",
+          "publishedAt": "2026-12-21",
+          "verification": "verified",
+          "verifiedAt": "2027-01-02",
+          "method": "直接 HTTPS 读取 OpenAI 官方公告正文",
+          "supports": "确认 GPT-Ada 目前通过 Voyager 计划向合作企业提供，并计划将诸多能力带给广泛可用模型。",
+          "quote": "As our research advances, we’ll continue to bring new models and capabilities to Voyager partners. We also plan to bring many of these capabilities to our broadly available models."
+        }
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "text": "读取 OpenAI Voyager 官方公告建档：GPT-Ada 处于定向企业合作阶段，公开开放时间待定。"
+        }
+      ]
+    },
+    {
+      "id": "grok5-ga",
+      "vendor": "xai",
+      "name": "Grok 5",
+      "kind": "扩大开放",
+      "confidence": "official",
+      "evidenceLabel": "官方计划",
+      "status": "计划发布",
+      "checkedAt": "2027-01-02",
+      "dateLabel": "Beta 测试中 · 正式版待定",
+      "dateDetail": "2026 年 12 月 31 日开启申请制 Beta，正式版、完整模型卡与 1M 长上下文将在 Beta 结束后开放",
+      "summary": "SpaceX Super Intelligence（原 xAI）已于 2026 年底开启 Grok 5 申请制 Beta（API 半价测试），正式版全面开放、安全评估模型卡与 1M 长上下文将在测试期后上线。",
+      "sources": [
+        {
+          "title": "SpaceXSI · Introducing Grok 5",
+          "url": "https://spacexsi.com/news/grok-5",
+          "sourceType": "official",
+          "publishedAt": "2026-12-31",
+          "verification": "verified",
+          "verifiedAt": "2027-01-02",
+          "method": "直接 HTTPS 读取官网公告正文",
+          "supports": "确认当前为申请制 Beta，并预告正式期后的 1M 长上下文定价与即将发布的模型卡。",
+          "quote": "Long context (1M) will be available at 3x the standard price after the beta period."
+        }
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "text": "依据官网公告建档：Grok 5 处于申请制 Beta 阶段，跟踪后续全面开放与模型卡发布。"
+        }
+      ]
+    },
+    {
+      "id": "kimi-k32-api-weights",
+      "vendor": "kimi",
+      "name": "Kimi K3.2 Flash",
+      "kind": "API 与权重开放",
+      "confidence": "official",
+      "evidenceLabel": "官方计划",
+      "status": "计划发布",
+      "checkedAt": "2027-01-02",
+      "windowStart": "2027-01-02",
+      "windowEnd": "2027-01-31",
+      "dateLabel": "预计 2027 年 1 月",
+      "dateDetail": "官方于 2026 年 12 月 22 日宣布将在数周内陆续开放 API 与开源权重",
+      "summary": "Kimi K3.2 Flash 已在 Kimi 应用端上线，月之暗面官方明确表示将在发布后的数周内陆续开放 API 接入与开源模型权重。",
+      "sources": [
+        {
+          "title": "Kimi · Meet Kimi K3.2 Flash",
+          "url": "https://www.kimi.com/en/blog/kimi-k3-2-flash",
+          "sourceType": "official",
+          "publishedAt": "2026-12-22",
+          "verification": "verified",
+          "verifiedAt": "2027-01-02",
+          "method": "直接 HTTPS 读取 Kimi 官方博客正文",
+          "supports": "明确说明将在未来几周内开放 API 与模型权重。",
+          "quote": "We'll roll out API access and open the model weights in the coming weeks."
+        }
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "text": "依据 Kimi 官方博客建档：跟踪 K3.2 Flash 的 API 与开放权重落地。"
+        }
+      ]
+    },
+    {
+      "id": "minimax-m4-weights",
+      "vendor": "minimax",
+      "name": "MiniMax M4",
+      "kind": "权重开放",
+      "confidence": "official",
+      "evidenceLabel": "官方计划",
+      "status": "计划发布",
+      "checkedAt": "2027-01-02",
+      "windowStart": "2027-01-02",
+      "windowEnd": "2027-01-31",
+      "dateLabel": "预计 2027 年 1 月",
+      "dateDetail": "官方于 2026 年 12 月 4 日表示完成内部及第三方安全评估后数周内开源权重",
+      "summary": "MiniMax M4 已上线 API，官方表示在完成内部及第三方安全评估后，希望在数周内继续开源模型权重。",
+      "sources": [
+        {
+          "title": "MiniMax · MiniMax M4",
+          "url": "https://www.minimax.io/blog/m4",
+          "sourceType": "official",
+          "publishedAt": "2026-12-04",
+          "verification": "verified",
+          "verifiedAt": "2027-01-02",
+          "method": "直接 HTTPS 读取 MiniMax 官方博客正文",
+          "supports": "官方明确计划在安全评估完成后数周内开源 M4 模型权重。",
+          "quote": "Following the completion of internal and third-party safety evaluations, we will continue to open-source the model weights. We hope to complete this within the next few weeks."
+        }
+      ],
+      "changes": [
+        {
+          "date": "2027-01-02",
+          "text": "依据 MiniMax 官方博客建档：跟踪 M4 模型权重开源进度。"
+        }
+      ]
+    },
     {
       "confidence": "community",
       "evidenceLabel": "已发布（原社区线索）",
