@@ -2,11 +2,12 @@
   "checkedAt": "2027-01-02",
   "rules": {
     "hitWindowDays": 7,
+    "missGraceDays": 10,
     "minResolvedForRate": 5,
     "outcomes": {
       "hit": "给出明确时间窗时，官方事件落在窗口内即算命中；给出单日或模糊日期时，±7 天内算命中；反向预测在约定观察期内未发布即算命中。",
       "partial": "模型名称一致但超出上述时间窗或 ±7 天容差，或日期一致但名称 / 事件类型与官方不符。",
-      "miss": "时间窗过期后 30 天内没有对应官方事件，或官方明确否认/跳过该版本。",
+      "miss": "时间窗过期后 10 天内没有对应官方事件，或官方明确否认/跳过该版本。",
       "pending": "时间窗尚未结束，或尚未到达比对节点。"
     }
   },
@@ -73,8 +74,9 @@
           "claimUrl": "https://x.com/testingcatalog/status/2118644436917793116",
           "claimedAt": "2026-11-06",
           "windowEnd": "2026-12-06",
-          "outcome": "pending",
-          "note": "原帖未给日期，按 30 天窗口比对。11 月 9 日官方发布的是 Fable 5.2。"
+          "outcome": "miss",
+          "resolvedAt": "2027-01-02",
+          "note": "原帖未给日期，按 30 天窗口比对。11 月 9 日官方发布的是 Fable 5.2；时间窗过期超过 10 天后 Anthropic 官网仍未公布 Fable 5.5。"
         },
         {
           "claim": "Gemini 4 Carbon “soon”（扩大开放）",

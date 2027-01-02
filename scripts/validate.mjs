@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { checkModelScope, sourceFor } from './lib/policy.mjs';
 import { recordFingerprint, validateAiReceipt } from './lib/review.mjs';
 import { validateAutomaticReceipt } from './lib/auto-publish.mjs';
-import { normalize, today as todayTaipei, validDate as isDate } from './lib/shared.mjs';
+import { STALE_FORECAST_DAYS, normalize, today as todayTaipei, validDate as isDate } from './lib/shared.mjs';
 
 const read = p => JSON.parse(fs.readFileSync(new URL(`../public/data/${p}`, import.meta.url), 'utf8'));
 const atlas = process.env.ATLAS_FILE ? JSON.parse(fs.readFileSync(process.env.ATLAS_FILE, 'utf8')) : read('atlas.json');
@@ -192,6 +192,10 @@ for (const a of watch.accounts) {
       if (!isDate(r.resolvedAt)) err(rw, '已比对的说法必须有 resolvedAt');
       if (r.outcome !== 'miss' && !isHttps(r.evidenceUrl)) err(rw, '命中 / 部分命中必须附官方依据 evidenceUrl');
       if (r.eventId && !atlas.events.some(e => e.id === r.eventId)) err(rw, `eventId 不存在：${r.eventId}`);
+    } else if (r.windowEnd && isDate(r.windowEnd)) {
+      const grace = Number.isInteger(watch.rules?.missGraceDays) ? watch.rules.missGraceDays : STALE_FORECAST_DAYS;
+      const overdue = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${r.windowEnd}T00:00:00Z`)) / 86_400_000);
+      if (overdue > grace) warn(rw, `时间窗已过期超过 ${grace} 天仍为 pending，建议结算为 miss`);
     }
   });
 }

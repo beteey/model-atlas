@@ -128,7 +128,7 @@ npm run review                # 默认只输出占位报告，不写回正式数
 }
 ```
 
-原帖没有给日期（如只说 “soon”）时，`windowEnd` 取发帖后 30 天并在 `note` 里写明。时间窗结束后改 `outcome`（`hit` / `partial` / `miss`），并补 `resolvedAt`、`evidenceUrl`，有对应历史事件时填 `eventId`。判定规则见 `about.html#watchlist`。
+原帖没有给日期（如只说 “soon”）时，`windowEnd` 取发帖后 30 天并在 `note` 里写明。时间窗过期超过 10 天仍无对应官方事件即判为 `miss`；时间窗结束后更新 `outcome`（`hit` / `partial` / `miss`），并补 `resolvedAt`、`evidenceUrl`，有对应历史事件时填 `eventId`。具体判定口径见 `public/data/watchlist.json` 中的 `rules`。
 
 把一条社区说法挂到未来线索上：在 forecast 的 `sources` 中加一条 `"sourceType": "community"`，并填 `"watchlistId": "账号 id"`。
 
