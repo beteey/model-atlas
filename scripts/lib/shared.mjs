@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 
 export const FORECAST_DONE = ['已发布', '已取消', '取消'];
 export const FORECAST_CLOSED = [...FORECAST_DONE, '发布暂缓', '已暂停', '已过期'];
-export const STALE_FORECAST_DAYS = 30;
+export const STALE_FORECAST_DAYS = 10;
 const DAY_MS = 86_400_000;
 
 export const hash = value => createHash('sha256').update(typeof value === 'string' ? value : JSON.stringify(value)).digest('hex');

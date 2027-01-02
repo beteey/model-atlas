@@ -480,3 +480,31 @@ test('P1-09 & P1-06: dedupes before limitPerSource so item 13 enters on next run
   assert.equal(second.report.added, 1);
   assert.equal(second.queue.candidates.at(-1).canonicalUrl, 'https://example.com/item-13');
 });
+
+test('collection title pre-filter drops lawsuits, hiring, customer stories, voice models, and off-topic arXiv papers at ingest', async () => {
+  const mediaSrc = source({ id: 'verge', sourceType: 'media', vendor: null, url: 'https://news.example/feed' });
+  const paperSrc = source({ id: 'arxiv', sourceType: 'paper', vendor: null, url: 'https://arxiv.example/feed' });
+  const officialSrc = source({ id: 'openai', sourceType: 'official', vendor: 'openai', url: 'https://openai.com/feed' });
+  const mediaXml = rss([
+    item('https://news.example/1', 'Parents sue OpenAI over chatbot lawsuit'),
+    item('https://news.example/2', 'Anthropic loses product lead to rival'),
+    item('https://news.example/3', 'Google launches Gemini 4 Live real-time voice model'),
+    item('https://news.example/4', 'OpenAI plans GPT-6.4 Astra release next month'),
+  ].join(''));
+  const paperXml = rss([
+    item('https://arxiv.example/abs/1', 'Evaluation of Cooking Utensil Reasoning in Large Language Models'),
+    item('https://arxiv.example/abs/2', 'DeepSeek-V5 Technical Report'),
+  ].join(''));
+  const officialXml = rss([
+    item('https://openai.com/business/customer-stories/mozilla', 'How Mozilla used GPT-6 to find bugs'),
+    item('https://openai.com/index/office-canada', 'Opening an OpenAI Office in Canada'),
+    item('https://openai.com/index/gpt-6-4', 'Introducing GPT-6.4 Astra'),
+  ].join(''));
+  const { queue } = await run([mediaSrc, paperSrc, officialSrc], async (url) =>
+    response(url.includes('news.example') ? mediaXml : url.includes('arxiv.example') ? paperXml : officialXml));
+  assert.deepEqual(queue.candidates.map(c => c.canonicalUrl).sort(), [
+    'https://arxiv.example/abs/2',
+    'https://news.example/4',
+    'https://openai.com/index/gpt-6-4',
+  ]);
+});

@@ -20,6 +20,12 @@ const CONTENT_DECODERS = new Map([['gzip', createGunzip], ['br', createBrotliDec
 const UA = 'model-atlas-collector/1.0 (+https://github.com/beteey/model-atlas; candidate discovery only)';
 const SOURCE_TYPES = new Set(['official', 'paper', 'press_release', 'media', 'vendor_community', 'community', 'aggregator']);
 const MODEL_WORDS = /model|llm\b|gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|deepseek|qwen|kimi|moonshot|glm|z[.\s-]?ai\b|grok|xai|llama|mistral|minimax|muse\s?spark|sora\b|veo\b|kling\b|wan\s*\d|seedance|hailuo|cogvideo|vidu\b|pixverse|runway|luma|video\s*generat|text[- ]to[- ]video|模型|视频生成|文生视频|发布|预览|release|launch|preview|introduc|announc/i;
+const TRACKED_MODEL_TITLE = /\b(?:gpt[ -]?(?:oss[ -])?\d|gpt[ -]ada|o[1-9](?:\b|[ -])|claude[ -](?:(?:opus|sonnet|haiku|fable|mythos)[ -])?\d|gemini[ -]?\d|gemini[ -](?:argon|carbon|hydrogen|neon|helium)|gemma[ -]?\d|deepseek[ -]?[vr]\d|qwen[ -]?\d|kimi[ -]?k\d|glm[ -]?\d|grok[ -]?\d|llama[ -]?\d|mistral[ -](?:large|medium|small|\d)|mixtral[ -]?\d|minimax[ -]?m\d|muse[ -](?:spark|wonder|ember)|sora[ -]?\d|veo[ -]?\d|wan[ -]?\d|happywan|seedance[ -]?\d|kling[ -]?\d|hailuo[ -]?\d|cogvideox?(?:[ -]?\d)?|vidu[ -]?\d|pixverse[ -]?v?\d|gen[ -]?[34](?:\.\d+)?)\b|通义千问\s*\d|智谱\s*\d|可灵\s*\d|即梦\s*\d|海螺\s*\d/i;
+const EXCLUDE_TITLE = /\b(?:funding|raises?\s+\$|invests?\s+\$|acquir\w*|hires?|hiring|joins?\s+the|office\s+in|opening\s+an?\s+office|partnership\s+with|advertis\w*|ad\s+stack|conference|summit|webinar|lawsuit|sues?|sued|court\s+order|fbi|police|data\s+leak|hackers?|privacy\s+opt|usage\s+policy|holiday\s+trends|prompts?\s+to\s+try|customer\s+stor\w*|case\s+stud\w*|apple\s+watch|text[- ]to[- ]speech|speech[- ]to[- ]text|real[- ]?time\s+(?:voice|audio|speech)|voice\s+(?:ai\s+)?model|live\s+translate|gemini[ -]?\d+(?:\.\d+)*[ -]?live\b|qwen[ -]?image|image\s+(?:generation|editing)\s+model|text[- ]to[- ]image|music\s+generation|robotics?|embedding\s+model|protein[- ]design|cell[- ]free\s+protein)\b|融资|收购|招聘|任命|办公室|诉讼|起诉|峰会|广告|客户案例|数据泄露|语音模型|实时语音|语音合成|语音识别|图像生成|图像编辑|音乐生成|机器人|蛋白质设计/i;
+const MEDIA_NOISE_TITLE = /\b(?:how\s+to\b|tutorial|guide\b|tips\b|critics\s+say|opinion\b|podcast|quoting\b|advent\s+day|running\s+local|bans?\s+|copyright|discloses?\b|unintentionally\b|mid-conversation\s+instructions|explore\s+page|work\s+minis|comics\s+powered)\b|教程|指南|观点|播客|起诉|泄露|禁令/i;
+const MODEL_RELEASE_SIGNAL = /\b(?:(?:new|next|upcoming|open[- ]?weight|foundation|language|reasoning|video(?:\s+generation)?)\s+models?|(?:introduc\w*|announc\w*|releas\w*|launch\w*|unveil\w*|debut\w*|rolls?\s+out|preview|coming\s+soon|rumou?r|leak\w*|spotted|testing))\b|大模型|语言模型|视频生成|新模型|发布|推出|上线|预告|爆料/i;
+const PAPER_RELEASE_CUE = /\b(?:technical\s+report|model\s+card|introducing|open[- ]?weights?|foundation\s+model|v\d|r\d|k\d|m\d)\b/i;
+const PAPER_APP_NOISE = /\b(?:ablation|clinical|depression|cooking|utensil|mouse\s+movement|fungal|japanese\s+reading|telemetry|story\s+adaptation|knowledge\s+graph|edge\s+devices|introspective|biomedical|survey\s+of|benchmarking|evaluating)\b/i;
 const ASSET = /\.(?:png|jpe?g|gif|svg|webp|ico|css|js|mjs|woff2?|ttf|map|mp[34]|zip|xml|json|pdf)$/i;
 const NAVIGATION = /\/(?:tags?|categor(?:y|ies)|authors?|page|search|login|signin|feeds?)(?:\/|$)/i;
 
@@ -382,9 +388,20 @@ export function parseWebList(text, source, baseUrl) {
   });
 }
 
-function relevant(entry, source) {
-  return MODEL_WORDS.test(`${entry.title} ${new URL(entry.url).pathname}`) ||
-    (source.vendor === 'glm' && /\/release-notes\/\d{4}-\d{2}-\d{2}(?:\/|$)/.test(new URL(entry.url).pathname));
+export function relevant(entry, source) {
+  const title = String(entry.title || '').trim();
+  const path = new URL(entry.url).pathname;
+  const text = `${title} ${path}`;
+  if (EXCLUDE_TITLE.test(title) || /\/customer-stories\//i.test(path)) return false;
+  if (source.vendor === 'glm' && /\/release-notes\/\d{4}-\d{2}-\d{2}(?:\/|$)/.test(path)) return true;
+  if (source.sourceType === 'paper') {
+    return TRACKED_MODEL_TITLE.test(title) && PAPER_RELEASE_CUE.test(title) && !PAPER_APP_NOISE.test(title);
+  }
+  if (['media', 'community', 'aggregator'].includes(source.sourceType)) {
+    if (MEDIA_NOISE_TITLE.test(title)) return false;
+    return TRACKED_MODEL_TITLE.test(text) || (MODEL_WORDS.test(text) && MODEL_RELEASE_SIGNAL.test(title));
+  }
+  return MODEL_WORDS.test(text);
 }
 
 function sourceSkip(source, selection) {

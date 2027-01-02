@@ -8,7 +8,7 @@ const DAY = 864e5;
 const TRACK_TAIL = 220, TRACK_PAD = 18;
 const LABEL_ROWS = 5, LABEL_GAP = 10;
 const LEDGER_PREVIEW = 6;
-const STALE_FORECAST_DAYS = 30;
+const STALE_FORECAST_DAYS = 10; // 过期超 10 天且官网未确认的旧传闻自动从预测区隐藏
 const DONE = ['已发布', '已取消', '取消'];
 const CLOSED = [...DONE, '发布暂缓', '已暂停', '已过期'];
 

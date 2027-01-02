@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cleanupQueue } from '../scripts/lib/queue-cleanup.mjs';
+import { isForecastStale, STALE_FORECAST_DAYS } from '../scripts/lib/shared.mjs';
 
 const registry = { sources: [{ id: 'official', vendor: 'openai', sourceType: 'official', evidencePrefixes: ['https://openai.com/index/'] }] };
 const now = new Date('2026-12-31T00:00:00Z');
@@ -41,4 +42,10 @@ test('P1-06: video generation model clues retain high relevance and are not arch
   assert.equal(byId.wan4.status, 'pending');
   assert.equal(byId.seedance.status, 'pending');
   assert.equal(byId.voice.status, 'archived');
+});
+
+test('forecast stale cutoff is 10 days after windowEnd', () => {
+  assert.equal(STALE_FORECAST_DAYS, 10);
+  assert.equal(isForecastStale({ status: '未官宣', windowEnd: '2027-01-01' }, '2027-01-11'), false);
+  assert.equal(isForecastStale({ status: '未官宣', windowEnd: '2027-01-01' }, '2027-01-12'), true);
 });
