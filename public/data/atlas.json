@@ -2020,6 +2020,129 @@
         "sourceUrl": "https://www.anthropic.com/news/claude-opus-4-7",
         "recordHash": "24d92bd16b1cdfa4b41602a0e3f65afbc8ee76009573877b04357cf3d25ab88e"
       }
+    },
+    {
+      "id": "ai-5c58aa43ae7bd46af7ed",
+      "vendor": "google",
+      "name": "Gemini 3.7 Flash",
+      "date": "2026-08-13",
+      "kind": "正式发布",
+      "summary": "Google 发布 Gemini 3.7 Flash，面向编码与智能体工作流进行了显著提升，在软件工程、知识密集型任务及 Web 开发等基准上优于前代 3.6 Flash。已通过 Gemini API、AI Studio 及产品端全面开放，并提供限时优惠定价。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "官方博客文章，标题标注发布日期为 Aug 13, 2026，正文明确说明模型已上线并可通过 Gemini API、AI Studio、Android Studio 及企业平台使用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-d8531b3bebbaf6641750",
+        "by": "model-atlas-ai",
+        "at": "2027-01-02T10:59:08.357Z",
+        "decisionHash": "5323b96fcdb14ea27eead0289d6d60f2d2b2dd7ddd1426638c0ba1d4a39f2588",
+        "contentHash": "b8c66c42569d10a9ba044469384b2d4c04294f30b365490f3e3ccf83ea23ed05",
+        "policyHash": "324931bb53cf3795710c71ca0f214490e0b0980ea6ff71c35eed399f900c48fd",
+        "sourceId": "google-deepmind",
+        "quotes": {
+          "modelName": "Today, we're building on the progress of our widely used Flash series by introducing Gemini 3.7 Flash, our most intelligent workhorse model yet for coding and agents.",
+          "eventType": "Developers : Explore agent-first workflows in Google Antigravity or start building today in the Gemini API via Google AI Studio and Android Studio . Get started with our developer guide . Enterprises : Access 3.7 Flash in Gemini Enterprise Agent Platform and the Gemini Enterprise app.",
+          "eventDate": "Aug 13, 2026"
+        },
+        "sourceUrl": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-3-7-flash/",
+        "recordHash": "e758180a7f0a0ee12948e17e456c924c32e0865f1fb8e7126e67591ca0f49559"
+      }
+    },
+    {
+      "id": "ai-231a849560fcb8b6fc4e",
+      "vendor": "mistral",
+      "name": "Mistral Small 4",
+      "date": "2026-03-16",
+      "kind": "正式发布",
+      "summary": "Mistral Small 4 是 Mistral Small 系列新一代混合模型，统一了推理、多模态和代码能力于单一模型，采用 MoE 架构（128 专家、119B 总参数），支持 256k 上下文窗口，以 Apache 2.0 许可开源，已上线 API 及 Hugging Face。",
+      "url": "https://mistral.ai/news/mistral-small-4/",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "文章日期为 2026-03-16，正文明确确认 Mistral Small 4 已发布并以 Apache 2.0 开源，API、AI Studio 及 Hugging Face 均已可用。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-b071b3375367ea5044cf",
+        "by": "model-atlas-ai",
+        "at": "2027-01-02T10:59:08.357Z",
+        "decisionHash": "4afac611ae9072dd2fb92bdff35a6f3565baee9786df7782727fca56ea041d35",
+        "contentHash": "5aaeacbebc6076669924774e007afd998e078fc665aa86adc825604e36e0d246",
+        "policyHash": "324931bb53cf3795710c71ca0f214490e0b0980ea6ff71c35eed399f900c48fd",
+        "sourceId": "mistral-news",
+        "quotes": {
+          "modelName": "Today, we are announcing Mistral Small 4.",
+          "eventType": "Mistral Small 4 is released under the Apache 2.0 license, continuing our commitment to open, accessible, and customizable AI.",
+          "eventDate": "March 16, 2026"
+        },
+        "sourceUrl": "https://mistral.ai/news/mistral-small-4/",
+        "recordHash": "89be720dc3754187ecf933ff197a6b1ac5c950f94193da6dff490254bc0bac9b"
+      }
+    },
+    {
+      "id": "ai-40629f307e292a56acbb",
+      "vendor": "mistral",
+      "name": "Mistral 3",
+      "date": "2025-12-02",
+      "kind": "权重开放",
+      "summary": "Mistral AI 发布 Mistral 3 系列模型，包含 Mistral Large 3（675B 参数稀疏 MoE）及 Ministral 3（14B/8B/3B），全部以 Apache 2.0 协议开放权重，支持多模态与 40+ 语言，已在 Hugging Face、Amazon Bedrock、Azure Foundry 等平台上线。",
+      "url": "https://mistral.ai/news/mistral-3/",
+      "sourceType": "official",
+      "tags": [],
+      "audit": {
+        "status": "verified",
+        "checkedAt": "2027-01-02",
+        "verifiedAt": "2027-01-02",
+        "supports": "Mistral AI 官方博客于 2025-12-02 发布，明确宣布 Mistral 3 全系列以 Apache 2.0 开放权重，并在 Mistral AI Studio、Hugging Face、Amazon Bedrock 等多平台同步上线。",
+        "support": {
+          "modelName": true,
+          "eventDate": true,
+          "eventType": true
+        },
+        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
+      },
+      "pipelineReview": {
+        "mode": "ai",
+        "aiModel": "qwen4-35b-a3b",
+        "candidateId": "candidate-3772caab2a3ff582f266",
+        "by": "model-atlas-ai",
+        "at": "2027-01-02T10:59:08.357Z",
+        "decisionHash": "2a6a5c39bc0f1da6cf48b2abf162f023b661bd49352fdc7b9664452220d07742",
+        "contentHash": "604d4767bbf05ed486a9053668321c95077f833a12748e009b92fb43fc9f456f",
+        "policyHash": "324931bb53cf3795710c71ca0f214490e0b0980ea6ff71c35eed399f900c48fd",
+        "sourceId": "mistral-news",
+        "quotes": {
+          "modelName": "Today, we announce Mistral 3, the next generation of Mistral models.",
+          "eventType": "All models are released under the Apache 2.0 license.",
+          "eventDate": "December 2, 2025"
+        },
+        "sourceUrl": "https://mistral.ai/news/mistral-3/",
+        "recordHash": "e98e5623665452e219c6786b3be93e1add5a71eed9f0786171806dcb037de83e"
+      }
     }
   ],
   "forecasts": [
