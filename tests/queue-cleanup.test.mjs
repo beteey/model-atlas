@@ -29,3 +29,16 @@ test('decided candidates are never touched', () => {
   assert.deepEqual(out.candidates, queue.candidates);
   assert.equal(report.archived, 0);
 });
+
+test('P1-06: video generation model clues retain high relevance and are not archived in 7 days', () => {
+  const queue = { candidates: [
+    make('wan4', 'Alibaba is testing Wan 4.0 video model', 30),
+    make('seedance', 'ByteDance announced Seedance 2.6 video generation model', 30),
+    make('voice', 'Google launches Gemini 4 Live realtime voice model', 10),
+  ] };
+  const { queue: out } = cleanupQueue({ queue, registry, now });
+  const byId = Object.fromEntries(out.candidates.map(c => [c.id, c]));
+  assert.equal(byId.wan4.status, 'pending');
+  assert.equal(byId.seedance.status, 'pending');
+  assert.equal(byId.voice.status, 'archived');
+});

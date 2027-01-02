@@ -68,13 +68,13 @@ npm run review:simulate       # 抓取原文并用本地规则模拟审核，不
 npm run review                # 默认只输出占位报告，不写回正式数据或队列
 ```
 
-本地人工审核页面和服务器已移除，`npm run review` 不再启动浏览器后台。`review:apply` 保留为同一命令入口的别名，不再接收旧版人工审核请求。
+本地人工审核页面和服务器已移除，`npm run review` 直接运行批量 AI 审核。
 
-**真实 AI 审核（阿里云百炼）**：把 `.env.example` 复制为 `.env.local` 并填写 `DASHSCOPE_API_KEY`、`ALIYUN_BASE_URL`（阿里云 HTTPS 兼容地址）后，`npm run review` 会自动改用阿里云模型审核（默认 `qwen4-35b-a3b`）。`ALIYUN_REVIEW_MODEL` / `ALIYUN_SEARCH_MODEL` 支持填逗号分隔的模型列表（例如 `qwen4-35b-a3b,qwen4-max`），也可用 `ALIYUN_REVIEW_FALLBACK_MODELS` / `ALIYUN_SEARCH_FALLBACK_MODELS` 单独配置备用模型；当某个模型遇到限额/无权限/不存在（HTTP 403、404、429）时，本轮自动切换到下一个模型并记住已耗尽的模型，遇到临时故障（5xx）仅本次尝试切换，密钥错误（401）会立即报错不切换。没有密钥时仍是占位模式；加 `--simulate` 则始终使用本地规则模拟。云端需在仓库 Secrets 配置 `DASHSCOPE_API_KEY`，在 Variables 配置 `ALIYUN_BASE_URL` 等。无论哪种模式，AI 给出的“发布”结论都必须通过原文摘录、二次读取和日期校验才会入库。
+**真实 AI 审核（阿里云百炼）**：把 `.env.example` 复制为 `.env.local` 并填写 `DASHSCOPE_API_KEY`、`ALIYUN_BASE_URL`（阿里云 HTTPS 兼容地址）后，`npm run review` 会自动改用阿里云模型审核（默认双模型兜底 `qwen4-35b-a3b,qwen4-max`）。`ALIYUN_REVIEW_MODEL` / `ALIYUN_SEARCH_MODEL` 支持填逗号分隔的模型列表，也可用 `ALIYUN_REVIEW_FALLBACK_MODELS` / `ALIYUN_SEARCH_FALLBACK_MODELS` 单独配置备用模型；当某个模型遇到限额/无权限/不存在（HTTP 403、404、429）时，本轮自动切换到下一个模型并记住已耗尽的模型，任意 5xx 仅本次尝试切换，密钥错误（401）或全部模型耗尽会立即中止本轮并报错。没有密钥时仍是占位模式；加 `--simulate` 则始终使用本地规则模拟（云端 `review.yml` 启用 `simulate` 时强制仅预演）。无论哪种模式，AI 给出的“发布”结论都必须通过收录范围检查、原文摘录上下文、日期绑定和二次读取校验才会入库。
 
-**联网补查**：`npm run search`（预览用 `npm run search:preview`）让阿里云联网搜索模型（默认 `qwen4-max`，可用 `ALIYUN_SEARCH_MODEL` 更换）搜索未结案的预测线索和最近七天的新模型。搜到的链接只有落在 `sources.json` 已登记的可核验范围内才会进入待审队列，其余直接丢弃；搜索结果本身不算证据。每轮最多 `AI_SEARCH_LIMIT`（默认 3，范围 1–12）个查询，没有密钥时云端自动跳过。
+**联网补查**：`npm run search`（预览用 `npm run search:preview`）让阿里云联网搜索模型（默认 `qwen4-max`，可用 `ALIYUN_SEARCH_MODEL` 更换）搜索活跃未过期的预测线索、最近七天大语言模型及最近十四天视频生成模型发布。搜到的链接只有落在 `sources.json` 已登记的可核验范围内才会进入待审队列，其余直接丢弃；搜索结果本身不算证据。每轮最多 `AI_SEARCH_LIMIT`（默认 3，范围 1–12）个查询，没有密钥时云端自动跳过。
 
-**队列清理**：`npm run cleanup`（预览用 `npm run cleanup:preview`）把长期无人处理的待审线索压缩成只保留链接和标题的归档记录，这样采集仍能去重，但队列文件不再无限变大。保留期按相关性分：0 分 7 天、1 分 60 天、2 分 180 天、3 分 365 天。已发布、已忽略、暂缓和重复的记录不受影响。采集工作流每轮在提交前自动执行一次。
+**队列清理**：`npm run cleanup`（预览用 `npm run cleanup:preview`）把长期无人处理的待审线索压缩成只保留核心去重字段的精简归档记录，这样采集仍能去重，但队列文件不再无限变大。保留期按相关性分：0 分 7 天、1 分 60 天、2 分 180 天、3 分 365 天。已发布、已忽略、暂缓和重复的记录不受影响。采集工作流每轮在提交前自动执行一次，并在推送前联合校验 `atlas.json` 与 `queue.json`。
 
 | 参数 | 当前行为 |
 | --- | --- |
@@ -83,9 +83,9 @@ npm run review                # 默认只输出占位报告，不写回正式数
 | `--write-placeholder` | 非预演时允许写回占位结果到队列；默认不持久化纯占位结果 |
 | `AI_REVIEW_LIMIT` | AI 审核批次上限，默认 24，允许 1–120；CLI 并发固定为 3 |
 
-非预演时，有发布、拒绝、暂缓、抓取失败或门禁拦截结果才自动写回队列；一轮只有占位或跳过结果时，需显式指定 `--write-placeholder` 才保存。暂缓状态不会因重试时间到期自动重新进入审核；只有仍为 `pending` 的候选参与筛选。
+非预演时，有发布、拒绝、暂缓、跳过、抓取失败或门禁拦截结果会自动写回队列；纯占位结果需显式指定 `--write-placeholder` 才保存。社区/聚合来源在审核前先过滤打冷却标记，不占用每轮 24 条审核额度；`deferred` 暂缓候选在冷却时间到期后会自动重试（同一修订最多重试 3 次）。
 
-本地工作流配置已在采集后追加联网补查（配置了密钥才运行，`AI_SEARCH_LIMIT` 为 6）、AI 审核（无密钥时为占位模式，`AI_REVIEW_LIMIT` 为 24）与队列清理步骤。手动审核工作流的 `simulate`、`dry_run` 默认均为 `false`；若要在云端模拟预演，需同时启用两项。工作流修改提交并推送后才会生效。
+云端采集工作流会按步骤限制超时，并在提交前执行最终一致性校验；补部署脚本（`scripts/ensure-deployment.mjs`）会比对整个 `public/` 目录树指纹，避免页面资源更新后漏补部署。手动审核工作流启用 `simulate` 时强制走 `--dry-run`。
 
 - [采集运行记录](https://github.com/beteey/model-atlas/actions/workflows/collect.yml)
 - [AI 审核运行记录](https://github.com/beteey/model-atlas/actions/workflows/review.yml)

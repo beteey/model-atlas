@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
     inputs:
       simulate:
-        description: '是否使用本地规则模拟（关闭时使用已配置的阿里云模型）'
+        description: '使用本地规则模拟（云端强制仅预演，不写入正式数据）'
         required: false
         default: false
         type: boolean
@@ -28,7 +28,9 @@ jobs:
       DASHSCOPE_API_KEY: ${{ secrets.DASHSCOPE_API_KEY }}
       ALIYUN_BASE_URL: ${{ vars.ALIYUN_BASE_URL }}
       ALIYUN_REVIEW_MODEL: ${{ vars.ALIYUN_REVIEW_MODEL }}
+      ALIYUN_REVIEW_FALLBACK_MODELS: ${{ vars.ALIYUN_REVIEW_FALLBACK_MODELS }}
       ALIYUN_SEARCH_MODEL: ${{ vars.ALIYUN_SEARCH_MODEL }}
+      ALIYUN_SEARCH_FALLBACK_MODELS: ${{ vars.ALIYUN_SEARCH_FALLBACK_MODELS }}
       AI_REVIEW_LIMIT: '24'
       AI_SEARCH_LIMIT: '6'
     steps:
@@ -41,14 +43,17 @@ jobs:
       - run: npm test
       - id: review
         name: 执行 AI 审核
+        timeout-minutes: 8
         env:
           AI_REVIEW_SIMULATE: ${{ inputs.simulate }}
         run: |
-          if [ "${{ inputs.dry_run }}" = "true" ]; then
+          if [ "${{ inputs.dry_run }}" = "true" ] || [ "${{ inputs.simulate }}" = "true" ]; then
             node scripts/review.mjs --dry-run
           else
             node scripts/review.mjs
           fi
+      - name: 提交前最终一致性校验
+        run: npm run validate
       - name: 提交 AI 审核结果
         run: |
           git config user.name 'github-actions[bot]'

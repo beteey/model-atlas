@@ -4,8 +4,8 @@ import { relevanceScore } from './review-order.mjs';
 export const RETENTION_DAYS = { 0: 7, 1: 60, 2: 180, 3: 365 };
 
 /**
- * Collapse stale pending candidates into small tombstones. Tombstones keep the URL so collection
- * still de-duplicates, but drop review detail so queue.json stops growing without bound.
+ * Collapse stale pending candidates into compact tombstones. Tombstones keep the canonical URL
+ * so collection still de-duplicates, while dropping verbose fields so queue.json stays lean.
  * Published, rejected, deferred and duplicate records are never touched.
  */
 export function cleanupQueue({ queue, registry, now = new Date() }) {
@@ -19,11 +19,13 @@ export function cleanupQueue({ queue, registry, now = new Date() }) {
     if (ageDays <= RETENTION_DAYS[score]) { report.kept++; return candidate; }
     report.archived++; report.byScore[score]++;
     return {
-      id: candidate.id, canonicalUrl: candidate.canonicalUrl, title: candidate.title,
-      discoveredAt: candidate.discoveredAt, lastSeenAt: candidate.lastSeenAt, publishedAt: candidate.publishedAt ?? null,
-      vendor: candidate.vendor ?? null, status: 'archived',
-      sources: (candidate.sources || []).map(({ registryId, url, sourceType }) => ({ registryId, url, sourceType })),
-      archive: { at: now.toISOString(), reason: `相关性 ${score} 分，超过 ${RETENTION_DAYS[score]} 天未被处理` },
+      id: candidate.id,
+      canonicalUrl: candidate.canonicalUrl,
+      discoveredAt: candidate.discoveredAt,
+      lastSeenAt: candidate.lastSeenAt,
+      vendor: candidate.vendor ?? null,
+      status: 'archived',
+      archive: { at: now.toISOString(), score, reason: `相关性 ${score} 分，超过 ${RETENTION_DAYS[score]} 天` },
     };
   });
   return { queue: { ...queue, candidates }, report };

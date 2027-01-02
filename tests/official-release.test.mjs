@@ -250,3 +250,14 @@ test('an explicit separate extension rollout does not restrict the released mode
   const result = extract(html(released + "<p>And we've made the Claude for Chrome extension available to Max users who joined the waitlist last month.</p>"));
   assert.equal(result.eligible, true, JSON.stringify(result));
 });
+
+test('P0-02 & P1-06: rejects dedicated voice models while accepting video generation models and spacexsi.com', () => {
+  reject(html('<p>Today we are releasing Gemini 4 Live, our real-time voice AI model.</p>', { title: 'Introducing Gemini 4 Live' }), { source: sources.google, url: 'https://deepmind.google/blog/gemini-4-live' });
+  const videoRes = extract(html('<p>Today we are releasing Veo 3, our latest video generation model for creators.</p>', { title: 'Introducing Veo 3', date: '2026-05-20' }), { source: sources.google, url: 'https://deepmind.google/blog/veo-3' });
+  assert.equal(videoRes.eligible, true, JSON.stringify(videoRes));
+  assert.equal(videoRes.record.name, 'Veo 3');
+  const xaiSource = { sourceType: 'official', vendor: 'xai', evidencePrefixes: ['https://spacexsi.com/news/'] };
+  const xaiRes = extract(html('<p>Today we are releasing Grok 5 as a public beta preview.</p>', { title: 'Introducing Grok 5', date: '2026-10-20' }), { source: xaiSource, url: 'https://spacexsi.com/news/grok-5' });
+  assert.equal(xaiRes.eligible, true, JSON.stringify(xaiRes));
+  assert.equal(xaiRes.record.name, 'Grok 5');
+});

@@ -13,7 +13,6 @@
     "auto-publish": "node scripts/auto-publish.mjs",
     "review": "node scripts/review.mjs",
     "review:simulate": "node scripts/review.mjs --simulate --dry-run",
-    "review:apply": "node scripts/review.mjs",
     "cleanup": "node scripts/cleanup-queue.mjs",
     "cleanup:preview": "node scripts/cleanup-queue.mjs --dry-run",
     "search": "node scripts/search.mjs",

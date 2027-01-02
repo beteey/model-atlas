@@ -1,28 +1,31 @@
-import { articleText, normalize, today } from './review.mjs';
+import { articleText, extractDatesFromText, normalize, today } from './shared.mjs';
+import { checkModelScope } from './policy.mjs';
 
 export const AUTO_REVIEW_VERSION = 'official-release-v1';
 const HOSTS = {
-  openai: ['openai.com'], anthropic: ['anthropic.com', 'www.anthropic.com'],
+  openai: ['openai.com'], anthropic: ['anthropic.com', 'www.anthropic.com', 'claude.com'],
   google: ['deepmind.google', 'blog.google', 'research.google'], mistral: ['mistral.ai'],
-  meta: ['ai.meta.com'], xai: ['x.ai'], deepseek: ['www.deepseek.com', 'deepseek.com', 'api-docs.deepseek.com'],
-  qwen: ['qwenlm.github.io', 'qwen.ai'], kimi: ['www.kimi.com', 'kimi.com'],
+  meta: ['ai.meta.com'], xai: ['x.ai', 'spacexsi.com'], deepseek: ['www.deepseek.com', 'deepseek.com', 'api-docs.deepseek.com'],
+  qwen: ['qwenlm.github.io', 'qwen.ai', 'www.alibabacloud.com'], kimi: ['www.kimi.com', 'kimi.com'],
   glm: ['docs.z.ai', 'z.ai'], minimax: ['www.minimax.io', 'minimax.io'],
+  bytedance: ['seed.bytedance.com'],
 };
 const MODEL_PATTERNS = {
-  openai: /\b(?:GPT[ -]?\d+(?:\.\d+)*(?:o)?(?:[ -](?:mini|nano|pro|thinking|instant|turbo))?|o[1-9](?:[ -](?:mini|pro))?)/gi,
+  openai: /\b(?:GPT[ -]?\d+(?:\.\d+)*(?:o)?(?:[ -](?:mini|nano|pro|thinking|instant|turbo|astra|sol))?|o[1-9](?:[ -](?:mini|pro))?|Sora[ -]?\d+(?:\.\d+)*)/gi,
   anthropic: /\bClaude[ -](?:(?:Opus|Sonnet|Haiku|Fable)[ -]\d+(?:\.\d+)*|\d+(?:\.\d+)*(?:[ -](?:Opus|Sonnet|Haiku))?)/gi,
-  google: /\b(?:Gemini[ -]\d+(?:\.\d+)*(?:[ -](?:Flash(?:[ -]Lite)?|Pro|Ultra|Nano|Argon|Live(?:[ -]Extended[ -]Thinking)?|Deep[ -]Think))?|Gemma[ -]\d+(?:\.\d+)*(?:[ -]\d+B)?)/gi,
+  google: /\b(?:Gemini[ -]\d+(?:\.\d+)*(?:[ -](?:Flash(?:[ -]Lite)?|Pro|Ultra|Nano|Argon|Carbon|Hydrogen|Neon|Deep[ -]Think))?|Gemma[ -]\d+(?:\.\d+)*(?:[ -]\d+B)?|Veo[ -]?\d+(?:\.\d+)*)/gi,
   mistral: /\b(?:Mistral[ -](?:Large|Medium|Small)[ -]\d+(?:\.\d+)*|Mixtral[ -]\d+x\d+B)/gi,
   meta: /\bLlama[ -]\d+(?:\.\d+)*(?:[ -](?:Scout|Maverick|Behemoth))?/gi,
   xai: /\bGrok[ -]\d+(?:\.\d+)*(?:[ -](?:Fast|Heavy|mini))?/gi,
   deepseek: /\bDeepSeek[ -](?:V\d+(?:\.\d+)*(?:-(?:Terminus|Exp|Pro|Flash))?|R\d+(?:-\d{4})?)/gi,
-  qwen: /\bQwen[ -]?\d+(?:\.\d+)*(?:-(?:Max|Plus|Turbo|Omni|VL|\d+B(?:-A\d+B)?))?/gi,
-  kimi: /\bKimi[ -]K\d+(?:\.\d+)*(?:[ -]Thinking)?/gi,
-  glm: /\bGLM[ -]\d+(?:\.\d+)*(?:[ -](?:Air|Flash|Plus))?/gi,
-  minimax: /\bMiniMax[ -]M\d+(?:\.\d+)*(?:[ -](?:Flash|Lightning))?/gi,
+  qwen: /\b(?:Qwen[ -]?\d+(?:\.\d+)*(?:-(?:Max|Plus|Turbo|Omni|VL|\d+B(?:-A\d+B)?))?|Wan[ -]?\d+(?:\.\d+)*)/gi,
+  kimi: /\bKimi[ -]K\d+(?:\.\d+)*(?:[ -](?:Thinking|Flash|Pro))?/gi,
+  glm: /\b(?:GLM[ -]\d+(?:\.\d+)*(?:[ -](?:Air|Flash|Plus))?|CogVideoX?(?:[ -]?\d+(?:\.\d+)*)?)/gi,
+  minimax: /\b(?:MiniMax[ -]M\d+(?:\.\d+)*(?:[ -](?:Flash|Lightning))?|Hailuo[ -]?\d+(?:\.\d+)*)/gi,
+  bytedance: /\b(?:Seedance[ -]?\d+(?:\.\d+)*|Doubao[ -]?\d+(?:\.\d+)*)/gi,
 };
 const UNCERTAIN = /\b(?:will|would|could|may|might|plan(?:s|ned)?|expect(?:ed)?|upcoming|soon|tomorrow|not|never|if|rumou?r|reportedly|previously|yesterday|last (?:week|month|year))\b|计划|预计|即将|将于|将在|拟于|尚未|没有|未开放|未发布|传闻|如果|去年|昨日/i;
-const AUXILIARY = /\b(?:benchmark|pricing|partnership|tutorial|guide|paper|report|system card|evaluation|integration|hardware|robotics|text.to.speech|embedding|classifier|moderation|music|video generation|image generation)\b|教程|定价|合作|论文|评测|基准|语音合成|嵌入模型|图像生成|视频生成/i;
+const AUXILIARY = /\b(?:benchmark|pricing|partnership|tutorial|guide|paper|report|system card|evaluation|integration|hardware|robotics|text.to.speech|speech.to.text|embedding|classifier|moderation|music|image generation)\b|教程|定价|合作|论文|评测|基准|语音合成|语音识别|嵌入模型|图像生成/i;
 const EXPANSION = /\b(?:expand\w*|additional|more users|more countries|new (?:partner|platform|region)|(?:now|available) (?:also|again)|existing users|access (?:update|upgrade)|to (?:all |our )?(?:free|paid|enterprise|pro|max|team) (?:users|customers|subscribers))\b|扩大|扩展|更多用户|更多国家|新增地区|访问范围/i;
 const PREVIEW = /\b(?:preview|experimental|beta|early access)\b|预览|实验性|测试版/i;
 const RESTRICTED = /\b(?:private|invitation[- ]only|invite[- ]only|waitlist|select(?:ed)? (?:customers|users|testers|partners)|requires? (?:an? )?(?:invitation|approval)|closed (?:beta|preview)|internal (?:test|preview))\b|私有预览|内测|邀请制|受邀|白名单|排队|部分客户|审核通过后|访问申请/i;
@@ -113,7 +116,7 @@ function sentences(block) {
 
 function releaseClause(sentence) {
   const trimmed = sentence.replace(/^(?:today|今日|今天)[,，]?\s*/i, '');
-  const date = dates(trimmed)[0];
+  const date = extractDatesFromText(trimmed)[0];
   if (!date) return trimmed;
   // Only remove a leading temporal adjunct; words expressing intent stay in the clause.
   return trimmed.replace(new RegExp(`^(?:On\\s+)?${escape(date.quote)}[,，]?\\s*`, 'i'), '');
@@ -157,24 +160,9 @@ function restrictedAnnouncement(blocks, primary) {
   });
 }
 
-function validDay(value) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return null;
-  const date = new Date(`${value}T00:00:00Z`);
-  return Number.isFinite(date.valueOf()) && date.toISOString().slice(0, 10) === value ? value : null;
-}
-
-function dates(text) {
-  const english = /\b(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d{2})\b/gi;
-  const months = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
-  const found = [...text.matchAll(/\b(20\d{2})-(\d{2})-(\d{2})(?:T[\d:.+-]+Z?)?/g)].map(m => ({ value: validDay(`${m[1]}-${m[2]}-${m[3]}`), quote: m[0] }));
-  for (const m of text.matchAll(english)) found.push({ value: validDay(`${m[3]}-${String(months.indexOf(m[1].slice(0, 3).toLowerCase()) + 1).padStart(2, '0')}-${m[2].padStart(2, '0')}`), quote: m[0] });
-  for (const m of text.matchAll(/(20\d{2})年\s*(\d{1,2})月\s*(\d{1,2})日/g)) found.push({ value: validDay(`${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`), quote: m[0] });
-  return found;
-}
-
 function publicationDay(raw) {
   if (typeof raw !== 'string' || !Number.isFinite(Date.parse(raw))) return null;
-  const found = dates(raw);
+  const found = extractDatesFromText(raw);
   return found.length === 1 && found[0].quote === raw ? found[0].value : null;
 }
 
@@ -196,25 +184,37 @@ function publicationDates(html, article) {
       for (const node of nodes) {
         const type = [node?.['@type']].flat();
         if (!type.some(t => ['Article', 'NewsArticle', 'BlogPosting'].includes(t)) || !node.datePublished) continue;
-        if (node.headline && normalize(node.headline) !== article.title) continue;
+        if (node.headline && article && normalize(node.headline) !== article.title) continue;
         found.push({ value: node.headline ? publicationDay(String(node.datePublished)) : null, quote: String(node.datePublished), field: 'JSON-LD Article datePublished matched by headline' });
       }
     } catch { /* Invalid structured data is not publication evidence. */ }
   }
-  const firstProse = article.blocks.find(b => b.text.length >= 50)?.offset ?? 0;
-  const beforeProse = article.body.slice(0, firstProse);
-  for (const m of beforeProse.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/gi)) {
-    const previous = plain(beforeProse.slice(Math.max(0, m.index - 100), m.index));
-    if (/updated|modified|更新|修订/i.test(previous)) continue;
-    const a = attributes(m[1]), raw = a.datetime || plain(m[2]);
-    found.push({ value: publicationDay(raw), quote: raw, field: 'article header time before release prose' });
+  if (article) {
+    const firstProse = article.blocks.find(b => b.text.length >= 50)?.offset ?? 0;
+    const beforeProse = article.body.slice(0, firstProse);
+    for (const m of beforeProse.matchAll(/<time\b([^>]*)>([\s\S]*?)<\/time>/gi)) {
+      const previous = plain(beforeProse.slice(Math.max(0, m.index - 100), m.index));
+      if (/updated|modified|更新|修订/i.test(previous)) continue;
+      const a = attributes(m[1]), raw = a.datetime || plain(m[2]);
+      found.push({ value: publicationDay(raw), quote: raw, field: 'article header time before release prose' });
+    }
   }
   return found;
 }
 
+/** Extract a single unambiguous publication date from HTML metadata/header for AI "Today" binding. */
+export function extractArticlePublicationDate(html) {
+  if (typeof html !== 'string' || !html) return null;
+  const article = content(html);
+  const dates = publicationDates(html, article);
+  if (!dates.length || dates.some(d => !d.value)) return null;
+  const unique = [...new Set(dates.map(d => d.value))];
+  return unique.length === 1 ? unique[0] : null;
+}
+
 function explicitReleaseDates(statement) {
   const { sentence, model } = statement;
-  return dates(sentence).filter(date => {
+  return extractDatesFromText(sentence).filter(date => {
     const index = sentence.indexOf(date.quote), before = sentence.slice(0, index), after = sentence.slice(index + date.quote.length);
     const beginning = /^(?:Today[,，]?\s*)?(?:On\s+)?$/i.test(before) &&
       new RegExp(`^[,，]?\\s*(?:we\\b|${escape(model.name)}|正式发布|已发布)`, 'i').test(after);
@@ -252,6 +252,9 @@ export function extractOfficialRelease({ html, url, source, now = new Date() } =
   if (AUXILIARY.test(article.title) || EXPANSION.test(article.title) || /\bhow to\b|教程|安全报告/i.test(article.title)) return denied('not_model_release', '本文主题不是新模型发布');
   const primary = primaryModel(article.title, source.vendor);
   if (!primary) return denied('ambiguous_model', '官网标题未明确唯一、完整且带版本的本厂商通用模型');
+  const text = articleText(html);
+  const scope = checkModelScope({ name: primary.name, title: article.title, text, sourceType: 'official' });
+  if (!scope.allowed) return denied(scope.code, scope.reason);
   if (restrictedAnnouncement(article.blocks, primary)) return denied('restricted_access', '公告正文存在内测、邀请或申请访问限制，需人工确认开放范围');
   const releases = releaseStatements(article.blocks);
   const matching = releases.filter(s => s.model.key === primary.key);
@@ -269,7 +272,6 @@ export function extractOfficialRelease({ html, url, source, now = new Date() } =
   if (date.value > today(now)) return denied('future_release', '官方日期仍在未来，保留人工审核');
   const kind = eventKind(date.statement.sentence, article.title);
   const statement = date.statement;
-  const text = articleText(html);
   if (!text.includes(statement.sentence) || !text.includes(statement.model.name)) return denied('unverifiable_quote', '发布摘录与标准正文不一致');
   return {
     eligible: true,

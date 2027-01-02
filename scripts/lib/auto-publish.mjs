@@ -1,10 +1,10 @@
 import { fetchSourceText } from './collect.mjs';
-import { articleText, candidateRevision, hash, normalize, policyHash, recordFingerprint, sourceFor, today } from './review.mjs';
 import { AUTO_REVIEW_VERSION, extractOfficialRelease } from './official-release.mjs';
+import { policyHash, sourceFor } from './policy.mjs';
+import { candidateRevision, recordFingerprint } from './review.mjs';
+import { articleText, hash, modelKey, normalize, runPool, today, validDate } from './shared.mjs';
 
 const KINDS = new Set(['正式发布', 'API 上线', '预览开放', '权重开放']);
-const validDate = d => /^\d{4}-\d{2}-\d{2}$/.test(d || '') && Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0, 10) === d;
-const modelKey = name => normalize(name).toLowerCase().replace(/[\s_\-\u2010-\u2015]/g, '');
 const fail = message => { throw new Error(message); };
 
 function matchesKind(existing, kind) {
@@ -128,15 +128,8 @@ export async function autoReviewCandidates({ queue, atlas, registry, fetchText =
     if (!items.length) break;
     selected.push(...items.slice(0, maxCandidates - selected.length));
   }
-  const results = new Array(selected.length);
-  let cursor = 0;
-  await Promise.all(Array.from({ length: Math.min(concurrency, selected.length) }, async () => {
-    while (cursor < selected.length) {
-      const index = cursor++;
-      const { candidate, source } = selected[index];
-      results[index] = await verify(candidate, source, registry, fetchText, extractRelease, now, epochStart);
-    }
-  }));
+  const results = await runPool(selected, concurrency, ({ candidate, source }) =>
+    verify(candidate, source, registry, fetchText, extractRelease, now, epochStart));
   let resultAtlas = structuredClone(atlas);
   const batchDates = new Map();
   for (const verified of results.filter(v => v.status === 'verified')) {

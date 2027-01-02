@@ -471,3 +471,12 @@ test('20-second deadline cancels an unfinished compressed stream and destroys it
   await new Promise(resolve => setImmediate(resolve));
   assert.equal(wire.destroyed, true);
 });
+
+test('P1-09 & P1-06: dedupes before limitPerSource so item 13 enters on next run, and captures video generation models', async () => {
+  const xml = rss(Array.from({ length: 13 }, (_, i) => item(`https://example.com/item-${i + 1}`, i === 12 ? 'Seedance 2.6 video generation debut' : `Model update ${i + 1}`)).join(''));
+  const first = await run([source()], async () => response(xml), { limitPerSource: 12 });
+  assert.equal(first.report.added, 12);
+  const second = await run([source()], async () => response(xml), { queue: first.queue, limitPerSource: 12 });
+  assert.equal(second.report.added, 1);
+  assert.equal(second.queue.candidates.at(-1).canonicalUrl, 'https://example.com/item-13');
+});

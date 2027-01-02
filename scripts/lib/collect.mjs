@@ -9,6 +9,7 @@ import { platform } from 'node:os';
 import { Transform } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
 import { createGunzip, createBrotliDecompress, createInflate } from 'node:zlib';
+import { canonicalizeUrl, runPool } from './shared.mjs';
 
 const MAX_BYTES = 2 * 1024 * 1024;
 const TIMEOUT_MS = 20_000;
@@ -18,7 +19,7 @@ const MAX_RUN_SUMMARIES = 100;
 const CONTENT_DECODERS = new Map([['gzip', createGunzip], ['br', createBrotliDecompress], ['deflate', createInflate]]);
 const UA = 'model-atlas-collector/1.0 (+https://github.com/beteey/model-atlas; candidate discovery only)';
 const SOURCE_TYPES = new Set(['official', 'paper', 'press_release', 'media', 'vendor_community', 'community', 'aggregator']);
-const MODEL_WORDS = /model|llm\b|gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|deepseek|qwen|kimi|moonshot|glm|z[.\s-]?ai\b|grok|xai|llama|mistral|minimax|muse\s?spark|模型|发布|预览|release|launch|preview|introduc|announc/i;
+const MODEL_WORDS = /model|llm\b|gpt|chatgpt|openai|claude|anthropic|gemini|deepmind|deepseek|qwen|kimi|moonshot|glm|z[.\s-]?ai\b|grok|xai|llama|mistral|minimax|muse\s?spark|sora\b|veo\b|kling\b|wan\s*\d|seedance|hailuo|cogvideo|vidu\b|pixverse|runway|luma|video\s*generat|text[- ]to[- ]video|模型|视频生成|文生视频|发布|预览|release|launch|preview|introduc|announc/i;
 const ASSET = /\.(?:png|jpe?g|gif|svg|webp|ico|css|js|mjs|woff2?|ttf|map|mp[34]|zip|xml|json|pdf)$/i;
 const NAVIGATION = /\/(?:tags?|categor(?:y|ies)|authors?|page|search|login|signin|feeds?)(?:\/|$)/i;
 
@@ -52,13 +53,8 @@ function safeUrl(raw, base) {
 
 function canonicalize(raw, base) {
   try {
-    const url = safeUrl(decodeEntities(raw).trim(), base);
-    for (const key of [...url.searchParams.keys()]) {
-      if (/^utm_/i.test(key) || /^(?:fbclid|gclid|mc_cid|mc_eid)$/i.test(key)) url.searchParams.delete(key);
-    }
-    url.searchParams.sort();
-    url.pathname = url.pathname.replace(/\/+$/, '') || '/';
-    return url.href;
+    const safe = safeUrl(decodeEntities(raw).trim(), base);
+    return canonicalizeUrl(safe.href);
   } catch { return null; }
 }
 
@@ -297,7 +293,7 @@ function decodeEntities(text = '') {
   return String(text).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (all, entity) => {
     if (entity[0] !== '#') return named[entity.toLowerCase()] ?? all;
     const value = entity[1].toLowerCase() === 'x' ? parseInt(entity.slice(2), 16) : Number(entity.slice(1));
-    return value > 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff) ? String.fromCodePoint(value) : '�';
+    return value > 0 && value <= 0x10ffff && !(value >= 0xd800 && value <= 0xdfff) ? String.fromCodePoint(value) : '\uFFFD';
   });
 }
 
@@ -337,7 +333,7 @@ function xmlBase(tag, parent) {
   try { return new URL(value, parent).href; } catch { return null; }
 }
 
-function parseFeed(text, baseUrl) {
+export function parseFeed(text, baseUrl) {
   if (!/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b/i.test(text)) throw new Error('invalid_feed: response is not RSS/Atom');
   const rootBase = xmlBase(text.match(/<(?:[\w.-]+:)?(?:rss|feed|RDF)\b[^>]*>/i)?.[0] || '', baseUrl);
   const blocks = text.match(/<(?:[\w.-]+:)?(?:item|entry)\b[^>]*>[\s\S]*?<\/(?:[\w.-]+:)?(?:item|entry)\s*>/gi) || [];
@@ -359,7 +355,11 @@ function allowedListUrl(raw, source, baseUrl, scriptPath = false) {
   if (!candidate) return null;
   const url = new URL(candidate);
   if (url.origin !== new URL(source.url).origin || candidate === canonicalize(source.url) || ASSET.test(url.pathname) || NAVIGATION.test(url.pathname)) return null;
-  const allowed = source.webList.allowUrlPrefixes.some((prefix) => {
+  const prefixes = source.webList?.allowUrlPrefixes || [];
+  if (!prefixes.length) {
+    return /\/(?:news|blog|posts?|announc|introduc|release|changelog|article)s?\//i.test(url.pathname) ? candidate : null;
+  }
+  const allowed = prefixes.some((prefix) => {
     const parsed = safeUrl(prefix);
     const root = parsed.pathname.replace(/\/+$/, '');
     return url.origin === parsed.origin && url.pathname.startsWith(`${root}/`) && url.pathname !== `${root}/`;
@@ -367,7 +367,7 @@ function allowedListUrl(raw, source, baseUrl, scriptPath = false) {
   return allowed ? candidate : null;
 }
 
-function parseWebList(text, source, baseUrl) {
+export function parseWebList(text, source, baseUrl) {
   const anchors = [...text.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a\s*>/gi)].map((m) => ({ url: allowedListUrl(attributes(m[1]).href || '', source, baseUrl), title: plainText(m[2]) }));
   // Extract string data only. Never evaluate JavaScript, JSONP or embedded instructions.
   const scriptText = [...text.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)].map((m) => m[1]).join('\n')
@@ -407,9 +407,9 @@ function emptyListDiagnostic(text, source, discovered, candidates) {
   return { reason: 'no_article_entries' };
 }
 
-async function collectSource(source, selection, fetchImpl, limit) {
+async function collectSource(source, selection, fetchImpl, limit, existingUrls, knownQueueUrls) {
   const skip = sourceSkip(source, selection);
-  if (skip) return { id: source.id, status: 'skipped', reason: skip, entries: [], filtered: 0 };
+  if (skip) return { id: source.id, status: 'skipped', reason: skip, entries: [], knownEntries: [], filtered: 0 };
   try {
     const response = await fetchSourceText(source.url, { fetchImpl, validateUrl: url => {
       if (new URL(url).origin !== new URL(source.url).origin) throw new Error('source_redirect_rejected: outside registered origin');
@@ -419,25 +419,22 @@ async function collectSource(source, selection, fetchImpl, limit) {
     for (const entry of parsed) if (!firstByUrl.has(entry.url)) firstByUrl.set(entry.url, entry);
     const unique = [...firstByUrl.values()];
     const candidates = unique.filter((entry) => relevant(entry, source));
-    const entries = candidates.slice(0, limit);
-    return { id: source.id, status: entries.length ? 'ok' : 'empty', httpStatus: response.status, entries, discovered: unique.length, filtered: unique.length - candidates.length,
-      ...(!entries.length ? emptyListDiagnostic(response.text, source, unique.length, candidates.length) : {}) };
-  } catch (error) {
-    return { id: source.id, status: 'failed', httpStatus: error.status || null, error: String(error.message || error).slice(0, 300), entries: [], filtered: 0 };
-  }
-}
-
-async function pooled(sources, fn) {
-  const results = new Array(sources.length);
-  let next = 0;
-  async function worker() {
-    while (next < sources.length) {
-      const index = next++;
-      results[index] = await fn(sources[index]);
+    // Apply limitPerSource to unseen candidates after excluding already-published and already-queued URLs.
+    const knownEntries = [];
+    const freshEntries = [];
+    let skippedExisting = 0;
+    for (const entry of candidates) {
+      if (existingUrls.has(entry.url)) { skippedExisting++; continue; }
+      if (knownQueueUrls.has(entry.url)) { knownEntries.push(entry); continue; }
+      if (freshEntries.length < limit) freshEntries.push(entry);
     }
+    const entries = [...knownEntries, ...freshEntries];
+    const totalHandled = entries.length + skippedExisting;
+    return { id: source.id, status: totalHandled ? 'ok' : 'empty', httpStatus: response.status, entries, skippedExisting, discovered: unique.length, filtered: unique.length - candidates.length,
+      ...(!totalHandled ? emptyListDiagnostic(response.text, source, unique.length, candidates.length) : {}) };
+  } catch (error) {
+    return { id: source.id, status: 'failed', httpStatus: error.status || null, error: String(error.message || error).slice(0, 300), entries: [], skippedExisting: 0, filtered: 0 };
   }
-  await Promise.all(Array.from({ length: Math.min(CONCURRENCY, sources.length) }, worker));
-  return results;
 }
 
 function atlasUrls(atlas) {
@@ -463,12 +460,14 @@ export async function collectCandidates({ registry, atlas, queue, fetchImpl = fe
   const candidates = [...original.candidates];
   const index = new Map(candidates.map((c, i) => [canonicalize(c.canonicalUrl), i]).filter(([url]) => url));
   const existing = atlasUrls(atlas);
-  const collected = await pooled(registry.sources, (s) => collectSource(s, selection, fetchImpl, limitPerSource));
+  const knownQueueUrls = new Set(index.keys());
+  const collected = await runPool(registry.sources, CONCURRENCY, (s) => collectSource(s, selection, fetchImpl, limitPerSource, existing, knownQueueUrls));
   const report = { startedAt: timestamp, added: 0, merged: 0, skippedExisting: 0, filtered: 0, failed: 0, empty: 0, sources: [] };
   for (let i = 0; i < collected.length; i++) {
-    const { entries, ...sourceReport } = collected[i];
+    const { entries, skippedExisting = 0, ...sourceReport } = collected[i];
     const source = registry.sources[i];
     report.filtered += sourceReport.filtered;
+    report.skippedExisting += skippedExisting;
     report.failed += Number(sourceReport.status === 'failed');
     report.empty += Number(sourceReport.status === 'empty');
     for (const entry of entries) {

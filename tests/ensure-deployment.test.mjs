@@ -18,7 +18,7 @@ function fixture({ runs = [], blobs = {}, gitHash = local, fail } = {}) {
     assert.equal(options.cwd, root);
     if (fail?.(command, args)) throw new Error('GitHub unavailable');
     if (command === 'git') {
-      assert.deepEqual(args, ['hash-object', 'public/data/atlas.json']);
+      assert.deepEqual(args, ['rev-parse', 'HEAD:public']);
       return { stdout: `${gitHash}\n` };
     }
     assert.equal(command, 'gh');
@@ -30,8 +30,8 @@ function fixture({ runs = [], blobs = {}, gitHash = local, fail } = {}) {
     }
     if (args[0] === 'api') {
       assert.deepEqual(args.slice(2), ['--jq', '.sha']);
-      const sha = args[1].split('?ref=')[1];
-      assert.equal(args[1], `repos/${repo}/contents/public/data/atlas.json?ref=${sha}`);
+      const sha = args[1].match(/git\/trees\/([a-f0-9]+):public$/)?.[1];
+      assert.equal(args[1], `repos/${repo}/git/trees/${sha}:public`);
       if (!(sha in blobs)) throw new Error('Missing test blob');
       return { stdout: `${blobs[sha]}\n` };
     }

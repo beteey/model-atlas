@@ -199,3 +199,225 @@ test('guardrail accepts equivalent Unicode hyphens and skips non-publishable com
   assert.equal(skipped.report.skipped, 1);
   assert.equal(skipped.queue.candidates[0].aiReview.code, 'non_publishable_source');
 });
+
+test('P0-01: guardrail blocks mismatched event date, truncated negation, and cross-model splicing', async () => {
+  const html = '<article><h1>GPT-99</h1><p>Released November 16, 2026. GPT-99 is not available through the API. Claude Opus 4.1 is available today through the API.</p></article>';
+  const baseFetch = async (url, options) => { await options.validateUrl(url); return { url, text: html }; };
+
+  const wrongDate = await aiReviewCandidates(makeFixture({
+    now: new Date('2026-11-20T00:00:00Z'),
+    candidate: { title: 'GPT-99' },
+    fetchText: baseFetch,
+    reviewer: async ({ article, source }) => ({
+      action: 'publish',
+      mode: 'ai',
+      aiModel: 'mock-llm',
+      reason: 'Date mismatch exploit',
+      record: { id: 'ai-wrong-date', type: 'event', vendor: 'openai', name: 'GPT-99', kind: 'API 上线', date: '2025-01-01', summary: 'API.' },
+      evidence: {
+        registryId: source.id,
+        url: article.url,
+        contentHash: article.contentHash,
+        quotes: { modelName: 'GPT-99', eventType: 'available through the API', eventDate: 'November 16, 2026' },
+        note: 'Mismatched date and truncated negation',
+        checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    }),
+  }));
+  assert.equal(wrongDate.report.published, 0);
+  assert.equal(wrongDate.report.rejectedByGuard, 1);
+
+  const truncatedNegation = await aiReviewCandidates(makeFixture({
+    now: new Date('2026-11-20T00:00:00Z'),
+    candidate: { title: 'GPT-99' },
+    fetchText: baseFetch,
+    reviewer: async ({ article, source }) => ({
+      action: 'publish',
+      mode: 'ai',
+      aiModel: 'mock-llm',
+      reason: 'Truncated negation exploit',
+      record: { id: 'ai-neg', type: 'event', vendor: 'openai', name: 'GPT-99', kind: 'API 上线', date: '2026-11-16', summary: 'API.' },
+      evidence: {
+        registryId: source.id,
+        url: article.url,
+        contentHash: article.contentHash,
+        quotes: { modelName: 'GPT-99', eventType: 'available through the API', eventDate: 'November 16, 2026' },
+        note: 'Truncated negation',
+        checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    }),
+  }));
+  assert.equal(truncatedNegation.report.published, 0);
+  assert.equal(truncatedNegation.report.rejectedByGuard, 1);
+
+  const crossModel = await aiReviewCandidates(makeFixture({
+    now: new Date('2026-11-20T00:00:00Z'),
+    candidate: { title: 'GPT-99' },
+    fetchText: baseFetch,
+    reviewer: async ({ article, source }) => ({
+      action: 'publish',
+      mode: 'ai',
+      aiModel: 'mock-llm',
+      reason: 'Cross model splice',
+      record: { id: 'ai-cross', type: 'event', vendor: 'openai', name: 'GPT-99', kind: 'API 上线', date: '2026-11-16', summary: 'API.' },
+      evidence: {
+        registryId: source.id,
+        url: article.url,
+        contentHash: article.contentHash,
+        quotes: { modelName: 'GPT-99', eventType: 'Claude Opus 4.1 is available today through the API.', eventDate: 'November 16, 2026' },
+        note: 'Cross model quote',
+        checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    }),
+  }));
+  assert.equal(crossModel.report.published, 0);
+  assert.equal(crossModel.report.rejectedByGuard, 1);
+});
+
+test('P0-01: Today quote requires verified article publication metadata matching record date', async () => {
+  const noMetaHtml = '<article><h1>Atlas Test Model</h1><p>Today, we are releasing Atlas Test Model through the API for all developers worldwide.</p></article>';
+  const withMetaHtml = `<meta property="article:published_time" content="2026-10-20">${noMetaHtml}`;
+  const makeRev = () => async ({ article, source }) => ({
+    action: 'publish',
+    mode: 'ai',
+    aiModel: 'mock-llm',
+    reason: 'Today release',
+    record: { id: 'ai-today-test', type: 'event', vendor: 'openai', name: 'Atlas Test Model', kind: 'API 上线', date: '2026-10-20', summary: 'API 上线。' },
+    evidence: {
+      registryId: source.id,
+      url: article.url,
+      contentHash: article.contentHash,
+      quotes: { modelName: 'Atlas Test Model', eventType: 'Today, we are releasing Atlas Test Model through the API', eventDate: 'Today, we are releasing Atlas Test Model' },
+      note: 'Today release with metadata',
+      checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+    },
+  });
+  const blocked = await aiReviewCandidates(makeFixture({
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: noMetaHtml }; },
+    reviewer: makeRev(),
+  }));
+  assert.equal(blocked.report.published, 0);
+  assert.equal(blocked.report.rejectedByGuard, 1);
+
+  const allowed = await aiReviewCandidates(makeFixture({
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: withMetaHtml }; },
+    reviewer: makeRev(),
+  }));
+  assert.equal(allowed.report.published, 1);
+  assert.equal(allowed.queue.candidates[0].review.recordHash, allowed.atlas.events[0].pipelineReview.recordHash);
+});
+
+test('P0-02: guardrail blocks voice models and application research papers', async () => {
+  const voiceHtml = '<article><h1>Gemini 4 Live</h1><p>Released November 16, 2026. Gemini 4 Live is our real-time voice AI model available today through the API.</p></article>';
+  const voiceOut = await aiReviewCandidates(makeFixture({
+    now: new Date('2026-11-20T00:00:00Z'),
+    atlas: { vendors: [{ id: 'google' }], events: [], forecasts: [] },
+    registry: { sources: [{ id: 'google', vendor: 'google', sourceType: 'official', evidencePrefixes: ['https://blog.google/'] }] },
+    candidate: { canonicalUrl: 'https://blog.google/gemini-4-live', title: 'Gemini 4 Live', vendor: 'google', sources: [{ registryId: 'google', url: 'https://blog.google/gemini-4-live' }] },
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: voiceHtml }; },
+    reviewer: async ({ article, source }) => ({
+      action: 'publish',
+      mode: 'ai',
+      aiModel: 'mock-llm',
+      reason: 'Voice release',
+      record: { id: 'ai-voice', type: 'event', vendor: 'google', name: 'Gemini 4 Live', kind: 'API 上线', date: '2026-11-16', summary: '实时语音模型。' },
+      evidence: {
+        registryId: source.id,
+        url: article.url,
+        contentHash: article.contentHash,
+        quotes: { modelName: 'Gemini 4 Live', eventType: 'Gemini 4 Live is our real-time voice AI model available today through the API.', eventDate: 'Released November 16, 2026.' },
+        note: 'Voice model',
+        checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    }),
+  }));
+  assert.equal(voiceOut.report.published, 0);
+  assert.equal(voiceOut.report.rejectedByGuard, 1);
+});
+
+test('P1-04: deferred candidates retry after cooldown expires', async () => {
+  const html = '<article><h1>Atlas Test Model</h1><p>Atlas Test Model is available today through the API. Released October 20, 2026. Developers can build with it now.</p></article>';
+  let step = 0;
+  const reviewer = async ({ article, source }) => {
+    step++;
+    if (step === 1) return { action: 'defer', mode: 'ai', aiModel: 'mock-llm', reason: '初次证据不足' };
+    return {
+      action: 'publish', mode: 'ai', aiModel: 'mock-llm', reason: '复审确认发布',
+      record: { id: 'ai-retry-ok', type: 'event', vendor: 'openai', name: 'Atlas Test Model', kind: 'API 上线', date: '2026-10-20', summary: 'API 已上线。' },
+      evidence: {
+        registryId: source.id, url: article.url, contentHash: article.contentHash,
+        quotes: { modelName: 'Atlas Test Model', eventType: 'Atlas Test Model is available today through the API.', eventDate: 'Released October 20, 2026.' },
+        note: '二次复审通过', checks: { fullTextRead: true, modelName: true, eventType: true, eventDate: true },
+      },
+    };
+  };
+  reviewer.reviewKey = 'mock:v1';
+  const f1 = makeFixture({
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: html }; },
+    reviewer,
+  });
+  const first = await aiReviewCandidates(f1);
+  assert.equal(first.report.deferred, 1);
+  assert.equal(first.queue.candidates[0].status, 'deferred');
+
+  // Before 24h retryAfter: skipped by cooldown
+  const tooSoon = await aiReviewCandidates({ ...f1, queue: first.queue, atlas: first.atlas, now: new Date(now.getTime() + 6 * 3600_000) });
+  assert.equal(tooSoon.report.checked, 0);
+
+  // After 48h: re-enters review and publishes
+  const retried = await aiReviewCandidates({ ...f1, queue: first.queue, atlas: first.atlas, now: new Date(now.getTime() + 48 * 3600_000) });
+  assert.equal(retried.report.checked, 1);
+  assert.equal(retried.report.published, 1);
+  assert.equal(retried.atlas.events.length, 1);
+});
+
+test('P1-05: non-publishable community sources never steal maxCandidates slots from official items', async () => {
+  const mixedRegistry = {
+    sources: [
+      { id: 'official', name: 'OpenAI News', vendor: 'openai', sourceType: 'official', evidencePrefixes: ['https://openai.com/index/'] },
+      { id: 'community', name: 'Community Feed', vendor: null, sourceType: 'community', evidencePrefixes: ['https://community.example/'] },
+    ],
+  };
+  const commCandidates = Array.from({ length: 5 }, (_, i) => ({
+    id: `comm-${i}`, canonicalUrl: `https://community.example/post-${i}`, title: `GPT-7 launch rumor ${i}`, vendor: 'openai', status: 'pending',
+    publishedAt: '2026-10-22', sources: [{ registryId: 'community', url: `https://community.example/post-${i}` }],
+  }));
+  const officialCandidate = {
+    id: 'off-1', canonicalUrl: officialUrl, title: 'OpenAI note', vendor: 'openai', status: 'pending',
+    publishedAt: '2026-10-20', sources: [{ registryId: 'official', url: officialUrl }],
+  };
+  const reviewed = [];
+  const out = await aiReviewCandidates(makeFixture({
+    registry: mixedRegistry,
+    queue: { schemaVersion: 1, candidates: [...commCandidates, officialCandidate], runs: [] },
+    maxCandidates: 1,
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: '<article><h1>OpenAI note</h1><p>Long enough body text for testing candidate scheduling without stealing slots.</p></article>' }; },
+    reviewer: async ({ candidate }) => { reviewed.push(candidate.id); return { action: 'defer', mode: 'ai', aiModel: 'mock', reason: '无发布' }; },
+  }));
+  assert.deepEqual(reviewed, ['off-1']);
+  assert.equal(out.report.skipped, 5);
+  assert.equal(out.report.deferred, 1);
+});
+
+test('P1-07: fatal AI auth failure aborts remaining candidates without poisoning them as source_unavailable', async () => {
+  const c1 = { id: 'c1', canonicalUrl: 'https://openai.com/index/a', title: 'GPT-7 A', vendor: 'openai', status: 'pending', sources: [{ registryId: 'official', url: 'https://openai.com/index/a' }] };
+  const c2 = { id: 'c2', canonicalUrl: 'https://openai.com/index/b', title: 'GPT-7 B', vendor: 'openai', status: 'pending', sources: [{ registryId: 'official', url: 'https://openai.com/index/b' }] };
+  let reviewerCalls = 0;
+  const out = await aiReviewCandidates(makeFixture({
+    queue: { schemaVersion: 1, candidates: [c1, c2], runs: [] },
+    concurrency: 1,
+    fetchText: async (url, options) => { await options.validateUrl(url); return { url, text: '<article><h1>GPT-7</h1><p>Long enough body text for testing fatal auth error short-circuiting across batch items.</p></article>' }; },
+    reviewer: async () => {
+      reviewerCalls++;
+      const err = new Error('阿里云 HTTP 401');
+      err.status = 401;
+      err.code = 'ai_auth_failed';
+      err.fatal = true;
+      throw err;
+    },
+  }));
+  assert.equal(reviewerCalls, 1);
+  assert.equal(out.report.fatalError?.code, 'ai_auth_failed');
+  assert.equal(out.queue.candidates[0].aiReview, undefined);
+  assert.equal(out.queue.candidates[1].aiReview, undefined);
+});

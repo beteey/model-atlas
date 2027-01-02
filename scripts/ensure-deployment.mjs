@@ -25,7 +25,7 @@ function objectHash(value) {
   return value.toLowerCase();
 }
 
-/** Retry unpublished atlas content after a failed dispatch or deployment. */
+/** Retry unpublished public/ site content after a failed dispatch or deployment. */
 export async function ensureDeployment({ execute = executeFile, root = projectRoot, repo } = {}) {
   const directory = root instanceof URL && root.protocol === 'file:' ? fileURLToPath(root) : root;
   if (typeof directory !== 'string' || !isAbsolute(directory) || typeof execute !== 'function') throw new Error('部署检查需要绝对项目路径和命令执行器');
@@ -36,7 +36,7 @@ export async function ensureDeployment({ execute = executeFile, root = projectRo
     if (typeof stdout !== 'string') throw new Error(`${file} 未返回可读取的命令结果`);
     return stdout.trim();
   };
-  const atlasHash = objectHash(await command('git', ['hash-object', 'public/data/atlas.json']));
+  const publicTreeHash = objectHash(await command('git', ['rev-parse', 'HEAD:public']));
   const raw = await command('gh', ['run', 'list', '--repo', target, '--workflow', 'deploy.yml', '--branch', 'main', '--limit', '20', '--json', 'status,conclusion,headSha,url,event']);
   let runs;
   try { runs = JSON.parse(raw); } catch { throw new Error('GitHub 部署运行列表不是有效 JSON'); }
@@ -48,19 +48,19 @@ export async function ensureDeployment({ execute = executeFile, root = projectRo
   }
   // A successful pull_request run only validates; deploy.yml skips its deploy job.
   const deployments = runs.filter(run => !run.event || ['push', 'workflow_dispatch'].includes(run.event));
-  const blobs = new Map();
+  const trees = new Map();
   const contentAt = async sha => {
-    if (!blobs.has(sha)) blobs.set(sha, objectHash(await command('gh', ['api', `repos/${target}/contents/public/data/atlas.json?ref=${sha}`, '--jq', '.sha'])));
-    return blobs.get(sha);
+    if (!trees.has(sha)) trees.set(sha, objectHash(await command('gh', ['api', `repos/${target}/git/trees/${sha}:public`, '--jq', '.sha'])));
+    return trees.get(sha);
   };
   // gh lists newest first. An older matching success cannot override a newer deployment.
   const successful = deployments.find(run => run.status === 'completed' && run.conclusion === 'success');
-  if (successful && await contentAt(successful.headSha) === atlasHash) return { status: 'current', atlasHash };
+  if (successful && await contentAt(successful.headSha) === publicTreeHash) return { status: 'current', publicTreeHash };
   for (const run of deployments.filter(run => pending.has(run.status))) {
-    if (await contentAt(run.headSha) === atlasHash) return { status: 'pending', atlasHash };
+    if (await contentAt(run.headSha) === publicTreeHash) return { status: 'pending', publicTreeHash };
   }
   await command('gh', ['workflow', 'run', 'deploy.yml', '--repo', target, '--ref', 'main']);
-  return { status: 'dispatched', atlasHash };
+  return { status: 'dispatched', publicTreeHash };
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { aliyunConfig, requestAliyun, createAliyunReviewer, searchAliyun } from '../scripts/lib/aliyun.mjs';
+import { aliyunConfig, requestAliyun, createAliyunReviewer, searchAliyun, searchAliyunDetailed } from '../scripts/lib/aliyun.mjs';
 import { aiReviewCandidates } from '../scripts/lib/review.mjs';
 import { mergeSearchResults } from '../scripts/lib/search.mjs';
 import { createPreviewServer } from '../scripts/dev-server.mjs';
@@ -96,8 +96,32 @@ test('reviewer does not switch models on authentication failure (401)', async ()
     return new Response('unauthorized', { status: 401 });
   });
   const args = { candidate: queue.candidates[0], source: registry.sources[0], article: { url, text: body, contentHash: 'h' }, atlas, now: new Date('2026-11-17T04:00:00Z'), epochStart: '2022-11-01' };
-  await assert.rejects(reviewer(args), /401/);
+  await assert.rejects(reviewer(args), e => /401/.test(e.message) && e.fatal === true && e.code === 'ai_auth_failed');
   assert.deepEqual(called, ['qwen-plus']);
+});
+
+test('P1-08: default review config includes qwen4-max fallback, handles all 5xx, and search reports actual model', async () => {
+  assert.deepEqual(config.reviewModels, ['qwen4-35b-a3b', 'qwen4-max']);
+  const called = [];
+  const reviewer = createAliyunReviewer(config, async (_endpoint, options) => {
+    const { model } = JSON.parse(options.body);
+    called.push(model);
+    if (model === 'qwen4-35b-a3b') return new Response('insufficient storage', { status: 507 });
+    return response({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({ action: 'defer', reason: '证据不足' }) } }] });
+  });
+  const args = { candidate: queue.candidates[0], source: registry.sources[0], article: { url, text: body, contentHash: 'h' }, atlas, now: new Date('2026-11-17T04:00:00Z'), epochStart: '2022-11-01' };
+  const res = await reviewer(args);
+  assert.equal(res.aiModel, 'qwen4-max');
+  assert.deepEqual(called, ['qwen4-35b-a3b', 'qwen4-max']);
+
+  const searchCfg = aliyunConfig({ DASHSCOPE_API_KEY: 'test-secret', ALIYUN_BASE_URL: 'https://dashscope.aliyuncs.com/compatible-mode/v1', ALIYUN_SEARCH_MODEL: 'model-a,model-b' });
+  const detailed = await searchAliyunDetailed(searchCfg, 'test', async (_endpoint, options) => {
+    const { model } = JSON.parse(options.body);
+    if (model === 'model-a') return new Response('quota', { status: 429 });
+    return response({ status: 'completed', output: [{ type: 'web_search_call', status: 'completed', action: { sources: [{ type: 'url', url }] } }, { type: 'message', content: [] }] });
+  });
+  assert.equal(detailed.model, 'model-b');
+  assert.equal(detailed.items.length, 1);
 });
 
 test('preview server disables caching and never exposes project secrets', async t => {

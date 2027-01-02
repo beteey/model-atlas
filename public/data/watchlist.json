@@ -1,13 +1,13 @@
 {
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "rules": {
     "hitWindowDays": 7,
     "minResolvedForRate": 5,
     "outcomes": {
-      "hit": "官方事件在说法给出的时间窗内（或日期 ±7 天内）发生，且模型名称一致。",
-      "partial": "模型名称一致但日期偏差超过 7 天，或日期一致但名称 / 事件类型与官方不符。",
-      "miss": "时间窗过期后 30 天内没有对应官方事件，或官方明确否认。",
-      "pending": "时间窗尚未结束，或尚未与官方记录比对。"
+      "hit": "给出明确时间窗时，官方事件落在窗口内即算命中；给出单日或模糊日期时，±7 天内算命中；反向预测在约定观察期内未发布即算命中。",
+      "partial": "模型名称一致但超出上述时间窗或 ±7 天容差，或日期一致但名称 / 事件类型与官方不符。",
+      "miss": "时间窗过期后 30 天内没有对应官方事件，或官方明确否认/跳过该版本。",
+      "pending": "时间窗尚未结束，或尚未到达比对节点。"
     }
   },
   "accounts": [
@@ -92,8 +92,11 @@
           "claimUrl": "https://x.com/testingcatalog/status/2118644436917793116",
           "claimedAt": "2026-11-06",
           "windowEnd": "2026-12-06",
-          "outcome": "pending",
-          "note": "反向判断：30 天内没有发布则算命中。"
+          "outcome": "hit",
+          "resolvedAt": "2027-01-02",
+          "evidenceUrl": "https://spacexsi.com/news/grok-5",
+          "eventId": "grok5-beta",
+          "note": "反向判断命中：30 天窗口内未发布 Grok 4.8，官方于 2026-12-31 跳过该版本直接发布 Grok 5 Beta。"
         }
       ]
     },

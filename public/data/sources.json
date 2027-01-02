@@ -164,18 +164,14 @@
       "id": "deepseek-api-docs-news",
       "vendor": "deepseek",
       "name": "DeepSeek API Docs News",
-      "kind": "web_list",
-      "url": "https://api-docs.deepseek.com/news/",
-      "status": "weak",
-      "note": "只稳定识别到少量链接，选择器需收紧后用。",
-      "webList": {
-        "allowUrlPrefixes": [
-          "https://api-docs.deepseek.com/news/"
-        ]
-      },
+      "kind": "manual",
+      "url": "https://api-docs.deepseek.com/updates/",
+      "status": "deferred",
+      "note": "原 /news/ 列表长期 404，官方更新日志位于 /updates/（单页）。暂停列表抓取，保留 /news/ 与 /updates/ 用于搜索/人工原文核验。",
       "sourceType": "official",
       "evidencePrefixes": [
-        "https://api-docs.deepseek.com/news/"
+        "https://api-docs.deepseek.com/news/",
+        "https://api-docs.deepseek.com/updates/"
       ],
       "autoPublish": {
         "enabled": true
@@ -229,15 +225,10 @@
       "id": "glm-release-notes",
       "vendor": "glm",
       "name": "Z.ai Release Notes",
-      "kind": "web_list",
+      "kind": "manual",
       "url": "https://docs.z.ai/release-notes/new-released",
-      "status": "weak",
-      "note": "单页更新日志：日期位于同页锚点，尚无稳定的独立文章链接。当前报告空列表，新增条目仍需人工查看原文；不拼造日期路径。",
-      "webList": {
-        "allowUrlPrefixes": [
-          "https://docs.z.ai/release-notes/"
-        ]
-      },
+      "status": "deferred",
+      "note": "单页更新日志：日期位于同页锚点，尚无独立文章链接。暂停自动列表抓取，保留前缀用于搜索与人工原文核验。",
       "sourceType": "official",
       "evidencePrefixes": [
         "https://docs.z.ai/release-notes/"
@@ -310,8 +301,8 @@
       "name": "GitHub Blog · AI & ML",
       "kind": "rss",
       "url": "https://github.blog/ai-and-ml/feed/",
-      "status": "ready",
-      "note": "来自 AIHOT 示范信源。产品/生态动态，不直接等于模型发布。",
+      "status": "deferred",
+      "note": "长期发生跨域重定向被安全策略拦截，暂停定时抓取。",
       "sourceType": "aggregator",
       "evidencePrefixes": []
     },
@@ -360,8 +351,8 @@
       "name": "MIT Technology Review · AI",
       "kind": "rss",
       "url": "https://www.technologyreview.com/topic/artificial-intelligence/feed",
-      "status": "ready",
-      "note": "媒体 RSS（AIHOT 示范）。只作线索。",
+      "status": "deferred",
+      "note": "定时抓取阶段持续因 DNS 安全校验失败，暂停自动抓取；保留原文前缀供人工/联网补查核验。",
       "sourceType": "media",
       "evidencePrefixes": [
         "https://www.technologyreview.com/"
@@ -411,8 +402,8 @@
       "name": "Import AI",
       "kind": "rss",
       "url": "https://importai.substack.com/feed",
-      "status": "ready",
-      "note": "行业通讯（AIHOT 示范）。",
+      "status": "deferred",
+      "note": "Substack 持续返回 HTTP 403，按礼貌抓取原则暂停定时采集。",
       "sourceType": "aggregator",
       "evidencePrefixes": []
     },
@@ -422,8 +413,8 @@
       "name": "Latent Space",
       "kind": "rss",
       "url": "https://www.latent.space/feed",
-      "status": "ready",
-      "note": "播客/通讯（AIHOT 示范）。",
+      "status": "deferred",
+      "note": "长期发生跨域重定向被安全策略拦截，暂停定时抓取。",
       "sourceType": "aggregator",
       "evidencePrefixes": []
     },
@@ -556,6 +547,19 @@
       "note": "图灵研究所开源镜像，跟踪 anthropic.com/research。仅用于发现线索，核验仍以官网原文为准。来源：alan-turing-institute/ai-rss-feeds。",
       "sourceType": "aggregator",
       "evidencePrefixes": []
+    },
+    {
+      "id": "bytedance-seed",
+      "vendor": "bytedance",
+      "name": "ByteDance Seed",
+      "kind": "manual",
+      "url": "https://seed.bytedance.com/en/blog",
+      "status": "ready",
+      "sourceType": "official",
+      "evidencePrefixes": [
+        "https://seed.bytedance.com/"
+      ],
+      "note": "用于联网补查发现后的字节跳动 Seed / Seedance / Doubao 官方发布核验。"
     }
   ],
   "community": {
@@ -580,5 +584,5 @@
   },
   "lastProbeAt": "2026-10-22T06:08:33.202Z",
   "probeNote": "礼貌探测（UA 标明身份、限并发、遇 403 不绕过）。完整原始结果见 tmp/source-probe-report.json。",
-  "policyVersion": 2
+  "policyVersion": 3
 }

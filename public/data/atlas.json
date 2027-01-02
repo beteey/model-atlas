@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2027-01-01",
+  "checkedAt": "2027-01-02",
   "historyCheckedAt": "2027-01-02",
-  "radarCheckedAt": "2027-01-01",
+  "radarCheckedAt": "2027-01-02",
   "vendors": [
     {
       "id": "openai",
@@ -79,6 +79,13 @@
       "zh": "稀宇科技",
       "logo": "M",
       "color": "#c57690"
+    },
+    {
+      "id": "bytedance",
+      "name": "ByteDance",
+      "zh": "字节跳动 · Seed",
+      "logo": "B",
+      "color": "#3d8bfd"
     }
   ],
   "events": [
@@ -110,7 +117,7 @@
       }
     },
     {
-      "id": "ai-5b36b26c87b43126aac6",
+      "id": "kimi-k32-flash",
       "vendor": "kimi",
       "name": "Kimi K3.2 Flash",
       "date": "2026-12-22",
@@ -130,7 +137,19 @@
           "eventType": true
         },
         "method": "直接 HTTPS 读取 Kimi 官方公告正文"
-      }
+      },
+      "revisions": [
+        {
+          "at": "2027-01-01T11:30:00.000Z",
+          "by": "maintainer",
+          "reason": "直读 Kimi 官网博客原文（datePublished: 2026-12-22），修正原 AI 初版记录（ai-5b36b26c87b43126aac6）将 Today 误判为 2027-01-01 及 API 上线的偏差。",
+          "previous": {
+            "id": "ai-5b36b26c87b43126aac6",
+            "date": "2027-01-01",
+            "kind": "API 上线"
+          }
+        }
+      ]
     },
     {
       "id": "claude-sonnet-56",
@@ -1934,47 +1953,6 @@
       }
     },
     {
-      "id": "ai-62e8bbe65c0a4aa76b92",
-      "vendor": "kimi",
-      "name": "Kimi K2.5",
-      "date": "2027-01-01",
-      "kind": "正式发布",
-      "summary": "月之暗面发布开源多模态模型 Kimi K2.5，基于 Kimi K2 在约 15T 视觉与文本混合 token 上继续预训练。该模型具备原生多模态能力，支持编码（含视觉推理）、Agent Swarm（自主编排最多 100 个子代理并行执行复杂任务）以及办公自动化等场景。已通过 Kimi.com、Kimi App、API 和 Kimi Code 全面开放使用，提供 Instant、Thinking、Agent、Agent Swarm（Beta）四种模式。",
-      "url": "https://www.kimi.com/en/blog/kimi-k2-5",
-      "sourceType": "official",
-      "tags": [],
-      "audit": {
-        "status": "verified",
-        "checkedAt": "2027-01-02",
-        "verifiedAt": "2027-01-02",
-        "supports": "官方公告明确宣布 Kimi K2.5 发布并已在多个平台上线可用，'Today' 对应文章发布日期 2027-01-01。",
-        "support": {
-          "modelName": true,
-          "eventDate": true,
-          "eventType": true
-        },
-        "method": "AI 审核原文并逐项摘录证据；发布前再次读取正文比对 SHA-256"
-      },
-      "pipelineReview": {
-        "mode": "ai",
-        "aiModel": "qwen4-35b-a3b",
-        "candidateId": "candidate-15a49a2fc36da252cd62",
-        "by": "model-atlas-ai",
-        "at": "2027-01-01T22:58:22.467Z",
-        "decisionHash": "56f67a13d0248e2e79cfdcb58ce16bb5f72be88e4a1f2f503a4fa7802e64eef6",
-        "contentHash": "9107cd30c1c20da841ac2da984d44e085ccc42f8f7d7724a74ef29f8f86b0f5d",
-        "policyHash": "985e110594b25f14f4e4ec5476bf08b31502d8c27671524bf36d0ba1bb9461b0",
-        "sourceId": "kimi-news",
-        "quotes": {
-          "modelName": "Today, we are introducing Kimi K2.5, the most powerful open-source model to date.",
-          "eventType": "Kimi K2.5 is available via Kimi.com , the Kimi App, the API , and Kimi Code .",
-          "eventDate": "Today"
-        },
-        "sourceUrl": "https://www.kimi.com/en/blog/kimi-k2-5",
-        "recordHash": "2a76d15bc7420298525e8d245362e020d498deaae7879dcb52dbd13de395c77c"
-      }
-    },
-    {
       "id": "ai-6821326d668744ab0aa1",
       "vendor": "anthropic",
       "name": "Claude Opus 4.7",
@@ -2019,18 +1997,19 @@
   "forecasts": [
     {
       "confidence": "community",
-      "evidenceLabel": "社区线索 · 未证实",
+      "evidenceLabel": "已发布（原社区线索）",
       "status": "已发布",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "id": "gpt62",
       "vendor": "openai",
       "name": "GPT-6.2 Astra / Sol",
       "kind": "模型发布",
+      "resolvedEventId": "gpt62-astra-sol",
       "dateLabel": "已于 11 月 17 日发布",
-      "dateDetail": "社区传闻：Astra 11 月 2–15 日，Sol 11 月 10–15 日；官方未确认",
+      "dateDetail": "2026 年 11 月 17 日官方正式发布（原社区传闻 11 月 2–15 日）",
       "windowStart": "2026-11-02",
       "windowEnd": "2026-11-15",
-      "summary": "目前信号最密集的一条线索。11 月 1 日起有用户在 Codex 用量统计里看到 gpt-6.2-astra 这个模型 ID，TestingCatalog 判断是灰度或 A/B 测试。多个账号押 11 月 6 日发布，当天没有发生。OpenAI 没有在任何官方渠道提到 GPT-6.2，模型 ID 出现在服务端也不等于发布日期。",
+      "summary": "OpenAI 已于 2026 年 11 月 17 日正式发布 GPT-6.2 Astra 与 Sol（后续于 12 月 11 日推出 GPT-6.3 Astra）。原 11 月上旬的灰度截图与社区传闻线索已结案，详见对应历史事件。",
       "sources": [
         {
           "title": "OpenAI · Introducing GPT-6.2 Astra and Sol",
@@ -2125,11 +2104,11 @@
       "name": "Claude Fable 5.5",
       "kind": "模型发布",
       "confidence": "community",
-      "evidenceLabel": "社区线索 · 未证实",
-      "status": "未官宣",
-      "dateLabel": "传闻 11 月内",
-      "dateDetail": "社区传闻：11 月，可能在 30 日前后；官方未确认",
-      "summary": "Anthropic 已在 11 月 9 日发布 Fable 5.2，官方至今没有提到 Fable 5.5。社区一侧，TestingCatalog 在 11 月 6 日的预测列表里写“soon”，Mark Kretschmann 汇总的传闻窗口是 11 月、可能在 30 日前后。Fable 5.2 发布后这个版本号是否还会出现并不确定，继续按社区线索处理。",
+      "evidenceLabel": "社区线索 · 已过期",
+      "status": "已过期",
+      "dateLabel": "传闻 11 月内 · 已过期",
+      "dateDetail": "原传闻窗口截止 2026 年 11 月 30 日，超期 30 天无官方确认",
+      "summary": "Anthropic 已在 11 月 9 日发布 Fable 5.2，截至 2027 年 1 月仍未公布 Fable 5.5。该条社区传闻已超过原窗口 30 天，标记为已过期并停止自动追踪。",
       "sources": [
         {
           "title": "TestingCatalog · 11 月 6 日每日简报",
@@ -2254,21 +2233,26 @@
         {
           "date": "2026-11-10",
           "text": "Anthropic 于 11 月 9 日发布 Fable 5.2，而不是传闻中的 5.5。补入直接读取的两条 X 原帖并关联观察名单账号；10 月中旬的说法没有兑现，窗口改记为社区传闻的 11 月内。"
+        },
+        {
+          "date": "2027-01-02",
+          "text": "超过原传闻窗口 30 天仍无 Anthropic 官方确认，标记为已过期并停止自动搜索追踪。"
         }
       ],
-      "checkedAt": "2026-11-10",
+      "checkedAt": "2027-01-02",
       "windowStart": "2026-11-03",
       "windowEnd": "2026-11-30"
     },
     {
       "confidence": "official",
-      "evidenceLabel": "官方计划 · 无日期",
+      "evidenceLabel": "官方已开放",
       "status": "已发布",
       "checkedAt": "2026-11-11",
       "id": "gemini4-carbon-ga",
       "vendor": "google",
       "name": "Gemini 4 Carbon",
       "kind": "扩大开放",
+      "resolvedEventId": "gemini4-carbon-open",
       "dateLabel": "已于 11 月 10 日开放",
       "dateDetail": "官方只说“尽快” → 11 月 10 日向开发者、企业和消费者开放",
       "summary": "Google 在 11 月 10 日向开发者、企业和消费者开放了 Carbon，距限量预览两周。社区“soon”和“11 月内”的判断都兑现了。",
@@ -2386,18 +2370,18 @@
     },
     {
       "confidence": "community",
-      "evidenceLabel": "社区线索 · 未证实",
-      "status": "未官宣",
-      "checkedAt": "2026-11-10",
+      "evidenceLabel": "社区线索 · 已过期",
+      "status": "已过期",
+      "checkedAt": "2027-01-02",
       "id": "dsv41-pro",
       "vendor": "deepseek",
       "name": "DeepSeek V4.1 Pro",
       "kind": "模型发布",
-      "dateLabel": "传闻 11 月 12 日前后",
-      "dateDetail": "社区传闻：11 月 12 日前后；官方未确认",
+      "dateLabel": "传闻 11 月 12 日前后 · 已过期",
+      "dateDetail": "原传闻窗口截止 2026 年 11 月 19 日，超期 30 天无官方确认",
       "windowStart": "2026-11-05",
       "windowEnd": "2026-11-19",
-      "summary": "DeepSeek 已在 9 月发布 V4.1-Flash，Pro 档还没有对应版本。社区传闻 V4.1 Pro 在 11 月 12 日前后发布，目前只有一条汇总帖提到；DeepSeek 官网新闻页没有任何 V4.1 Pro 的信息。",
+      "summary": "DeepSeek 后续在 12 月 14 日更新了 V4.1-Flash-1214，截至 2027 年 1 月官方未公布 V4.1 Pro。该条社区传闻已超过原窗口 30 天，标记为已过期并停止自动追踪。",
       "sources": [
         {
           "title": "Mark Kretschmann · 11 月发布窗口汇总",
@@ -2427,6 +2411,10 @@
         {
           "date": "2026-11-10",
           "text": "建档。窗口按观察名单规则取传闻日期前后 7 天。"
+        },
+        {
+          "date": "2027-01-02",
+          "text": "超过原传闻窗口 30 天仍无 DeepSeek 官方确认，标记为已过期并停止自动搜索追踪。"
         }
       ]
     },
@@ -2435,6 +2423,7 @@
       "vendor": "qwen",
       "name": "Qwen4-Max",
       "kind": "正式发布",
+      "resolvedEventId": "qwen4-max-release",
       "confidence": "official",
       "evidenceLabel": "官方发布",
       "status": "已发布",
@@ -2506,18 +2495,19 @@
     },
     {
       "confidence": "community",
-      "evidenceLabel": "社区线索 · 未证实",
+      "evidenceLabel": "已取消（原社区线索）",
       "status": "已取消",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "id": "grok48",
       "vendor": "xai",
       "name": "Grok 4.8",
       "kind": "模型发布",
+      "resolvedEventId": "grok5-beta",
       "dateLabel": "已跳过（直上 Grok 5）",
-      "dateDetail": "一说 11 月 19–30 日，一说“短期内不会”；官方未确认",
+      "dateDetail": "官方未发布 Grok 4.8，于 2026 年 12 月 31 日直接推出 Grok 5 Beta",
       "windowStart": "2026-11-19",
       "windowEnd": "2026-11-30",
-      "summary": "两个账号的判断相反：Mark Kretschmann 汇总的传闻窗口是 11 月 19–30 日，TestingCatalog 在 11 月 6 日写的是“not soon???”。xAI 新闻页本次无法读取，没有官方信息可对照。",
+      "summary": "xAI（现 spacexsi.com）未推出 Grok 4.8，已于 2026 年 12 月 31 日直接开放 Grok 5 Beta。原 11 月下旬社区传闻未兑现，TestingCatalog 的反向判断命中，本条预测已关闭。",
       "sources": [
         {
           "title": "SpaceXSI · Introducing Grok 5",
@@ -2569,18 +2559,19 @@
     },
     {
       "confidence": "community",
-      "evidenceLabel": "社区线索 · 未证实",
+      "evidenceLabel": "已发布（原社区线索）",
       "status": "已发布",
-      "checkedAt": "2027-01-01",
+      "checkedAt": "2027-01-02",
       "id": "opus56",
       "vendor": "anthropic",
       "name": "Claude Opus 5.6",
       "kind": "模型发布",
+      "resolvedEventId": "claude-opus-56",
       "dateLabel": "已于 12 月 21 日发布",
-      "dateDetail": "社区传闻：11 月下旬或 12 月；官方未确认",
+      "dateDetail": "2026 年 12 月 21 日官方正式发布（原社区传闻 11 月下旬或 12 月）",
       "windowStart": "2026-11-20",
       "windowEnd": "2026-12-31",
-      "summary": "10 月中旬起有用户反映 Opus 5.5 的请求被路由到更强的新模型，名字是 Opus 5.6 还是别的并不清楚。Mark Kretschmann 汇总的传闻窗口是 11 月下旬或 12 月。Anthropic 没有提过这个型号。",
+      "summary": "Anthropic 已于 2026 年 12 月 21 日正式发布 Claude Opus 5.6 与 Sonnet 5.6，命中原 11 月下旬至 12 月的社区传闻窗口，详见对应历史事件。",
       "sources": [
         {
           "title": "Anthropic · Introducing Claude Opus 5.6 and Claude Sonnet 5.6",
@@ -2634,12 +2625,13 @@
       "vendor": "openai",
       "name": "GPT-6.1 Astra",
       "kind": "模型发布",
+      "resolvedEventId": "gpt62-astra-sol",
       "confidence": "media",
-      "evidenceLabel": "媒体报道",
+      "evidenceLabel": "已取消（原媒体报道）",
       "status": "已取消",
       "dateLabel": "已跳过（直上 6.2 / 6.3）",
-      "dateDetail": "原计划 2026 年 10 月 → 新日期未知",
-      "summary": "据 WIRED 报道，原定 10 月的发布因安全评估暂缓，至今没有新的发布日期。社区线索已转向 GPT-6.2 Astra，见对应条目。",
+      "dateDetail": "原定 2026 年 10 月因安全评估暂缓，未重新排期并直上 GPT-6.2 / 6.3",
+      "summary": "OpenAI 搁置了原定 2026 年 10 月发布的 GPT-6.1 Astra，后续未再重新排期，而是直接推出 GPT-6.2 Astra 与 GPT-6.3 Astra，本条预测已关闭。",
       "sources": [
         {
           "title": "WIRED · OpenAI 推迟模型发布",
@@ -2704,6 +2696,7 @@
       "vendor": "mistral",
       "name": "Mistral Large 4",
       "kind": "开放权重",
+      "resolvedEventId": "mistral4-weights",
       "confidence": "official",
       "evidenceLabel": "官方计划",
       "status": "已发布",

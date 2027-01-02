@@ -70,9 +70,9 @@
 <table class="levels">
 <thead><tr><th>结果</th><th>判定规则</th></tr></thead>
 <tbody>
-<tr><td>命中</td><td>官方事件在说法给出的时间窗内（或指定日期 ±7 天内）发生，且模型名称一致。</td></tr>
-<tr><td>部分命中</td><td>模型名称一致但日期偏差超过 7 天；或日期一致但名称 / 事件类型与官方不符。</td></tr>
-<tr><td>未命中</td><td>时间窗过期后 30 天内没有对应官方事件，或官方明确否认。</td></tr>
+<tr><td>命中</td><td>给出明确时间窗时，官方事件落在窗口内即算命中；给出单日或模糊日期时，±7 天内算命中；反向预测在约定观察期内未发布即算命中。</td></tr>
+<tr><td>部分命中</td><td>模型名称一致但超出上述时间窗或 ±7 天容差；或日期一致但名称 / 事件类型与官方不符。</td></tr>
+<tr><td>未命中</td><td>时间窗过期后 30 天内没有对应官方事件，或官方明确否认/跳过该版本。</td></tr>
 <tr><td>待比对</td><td>时间窗尚未结束，或尚未与官方记录比对。</td></tr>
 </tbody>
 </table>
@@ -96,7 +96,7 @@
 
 <h2 id="data">数据与许可</h2>
 <ul>
-<li>全部数据以 JSON 形式公开：<a href="data/atlas.json">atlas.json</a>（历史记录与未来线索）、<a href="data/watchlist.json">watchlist.json</a>（观察名单）、<a href="data/sources.json">sources.json</a>（自动收料盯哪些入口）。</li>
+<li>全部数据以 JSON 形式公开：<a href="data/atlas.json">atlas.json</a>（历史记录与未来线索）、<a href="data/watchlist.json">watchlist.json</a>（观察名单）、<a href="data/sources.json">sources.json</a>（自动采集信源）。</li>
 <li>数据按 <a href="https://creativecommons.org/licenses/by/4.0/deed.zh-hans" rel="noopener noreferrer" target="_blank">CC BY 4.0</a> 许可，引用时注明「模型纪元」并附链接即可。页面代码按 MIT 许可。</li>
 <li>本站不使用任何统计或追踪脚本，不设 Cookie。唯一的第三方请求是网页字体。</li>
 </ul>
